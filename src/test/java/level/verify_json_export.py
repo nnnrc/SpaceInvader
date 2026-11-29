@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[4]
 
 
 def java_string(value):
@@ -51,13 +51,13 @@ def java_model(data):
 def main():
     fixtures = [
         ROOT / "examples/levels/campaign-stage-01.json",
-        ROOT / "test/level/fixtures/export-expected.json",
+        ROOT / "src/test/resources/level/fixtures/export-expected.json",
     ]
     with tempfile.TemporaryDirectory(prefix="level-export-check-") as temporary:
         build = Path(temporary)
         subprocess.run([
             "javac", "--release", "8", "-encoding", "UTF-8", "-d", str(build),
-            *map(str, sorted((ROOT / "src/level").glob("*.java"))),
+            *map(str, sorted((ROOT / "src/main/java/level").glob("*.java"))),
         ], check=True)
         for fixture in fixtures:
             expected = json.loads(fixture.read_text(encoding="utf-8"))

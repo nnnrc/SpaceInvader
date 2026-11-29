@@ -8,7 +8,8 @@ import engine.*;
 import entity.*;
 import screen.*;
 import java.lang.reflect.*;
-import java.nio.file.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 
 /** Exercises real collision handlers against the current course gameplay. */
@@ -31,7 +32,8 @@ public final class GameplayIntegrationTest {
     }
     @Test
     void gameplayUpdatesRecordsAndRunState() throws Exception {
-        Path directory = Files.createTempDirectory(Paths.get("out"), "gameplay-integration-");
+        Path outputDirectory = Files.createDirectories(Path.of("out"));
+        Path directory = Files.createTempDirectory(outputDirectory, "gameplay-integration-");
         Field global = Core.class.getDeclaredField("recordsService"); global.setAccessible(true);
         Object previous = global.get(null);
         RecordsService service = new RecordsService(directory.resolve("profile.properties"));
@@ -39,7 +41,7 @@ public final class GameplayIntegrationTest {
         try {
             for (String path : Arrays.asList("bullet", "beam", "contact")) campaign(service, path);
             infinite(service);
-            menusAndResults();
+            menusAndResults(outputDirectory);
             timingAndAbort(service);
             service.startRun("abandoned"); service.abandonRun("abandoned");
             assertTrue(!service.enemyDefeated("abandoned", "late"), "abandoned run rejects late events");
@@ -57,7 +59,7 @@ public final class GameplayIntegrationTest {
         Field f = InputManager.class.getDeclaredField("keys"); f.setAccessible(true);
         return (boolean[])f.get(null);
     }
-    private static void menusAndResults() throws Exception {
+    private static void menusAndResults(Path outputDirectory) throws Exception {
         TitleScreen title = new TitleScreen(448,520,60);
         set(title,"inputDelay",Core.getCooldown(0)); set(title,"selectionCooldown",Core.getCooldown(0));
         keys()[java.awt.event.KeyEvent.VK_I]=true;
@@ -74,7 +76,7 @@ public final class GameplayIntegrationTest {
             assertTrue((Integer)get(score,"returnCode")== (infinite ? 8 : 2),"results replay preserves mode");
             assertTrue(!(Boolean)get(score,"gameCleared"),"failed or infinite run is not campaign cleared");
             javax.imageio.ImageIO.write((java.awt.image.BufferedImage)get(Core.getDrawManager(),"backBuffer"),
-                    "png",Paths.get("out",infinite ? "infinite-results.png" : "campaign-results.png").toFile());
+                    "png",outputDirectory.resolve(infinite ? "infinite-results.png" : "campaign-results.png").toFile());
         }
         ScoreScreen cleared = new ScoreScreen(448,520,60,
                 new GameState(campaign.CampaignStageData.getTotalStages()+1,500,3,0,20),
@@ -83,7 +85,7 @@ public final class GameplayIntegrationTest {
         call(cleared,"draw");
         assertTrue((Boolean)get(cleared,"gameCleared"),"campaign victory retained with achievement list");
         javax.imageio.ImageIO.write((java.awt.image.BufferedImage)get(Core.getDrawManager(),"backBuffer"),
-                "png",Paths.get("out","campaign-cleared-results.png").toFile());
+                "png",outputDirectory.resolve("campaign-cleared-results.png").toFile());
     }
     private static void timingAndAbort(RecordsService service) throws Exception {
         service.startRun("timing"); RunSession session=new RunSession("timing");

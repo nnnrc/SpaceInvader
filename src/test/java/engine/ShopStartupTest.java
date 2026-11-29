@@ -226,7 +226,7 @@ class ShopStartupTest {
     }
 
     public static void main(String[] args) throws Exception {
-        Path expected = Paths.get(args[0]).toAbsolutePath().normalize().resolve(FileManager.ASSETS_FILENAME);
+        Path expected = Paths.get(args[0]).toRealPath().resolve(FileManager.ASSETS_FILENAME);
         Path actual = FileManager.resolveStoragePath(FileManager.ASSETS_FILENAME).toAbsolutePath().normalize();
         assertEquals(expected, actual, "Refusing to use a save outside the isolated test directory.");
 
