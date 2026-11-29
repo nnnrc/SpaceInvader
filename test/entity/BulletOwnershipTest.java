@@ -1,31 +1,21 @@
 package entity;
 
+import org.junit.jupiter.api.Test;
+
 import java.util.HashSet;
 import java.util.Set;
 
 import engine.DrawManager.SpriteType;
 
 /**
- * Standalone checks that a bullet is identified by who fired it rather than
+ * Checks that a bullet is identified by who fired it rather than
  * by the direction it happens to travel in.
  */
 public final class BulletOwnershipTest {
 
-	private BulletOwnershipTest() {
-	}
-
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
-	}
-
-	public static void main(final String[] args) {
-		checkAimedShotsStayEnemyBullets();
-		checkPoolResetsTheOwner();
-		checkSpriteFollowsTheOwner();
-		checkDefaultOwnerFromDirection();
-
-		System.out.println("Bullet ownership checks passed.");
 	}
 
 	/**
@@ -34,7 +24,8 @@ public final class BulletOwnershipTest {
 	 * the collision code would treat it as a player shot and let it destroy
 	 * the enemy that fired it.
 	 */
-	private static void checkAimedShotsStayEnemyBullets() {
+	@Test
+	void checkAimedShotsStayEnemyBullets() {
 		int[] verticalSpeeds = { 4, 0, -4 };
 		String[] labels = { "downward", "horizontal", "upward" };
 
@@ -53,7 +44,8 @@ public final class BulletOwnershipTest {
 	 * The pool hands the same object out again, so a bullet must never keep
 	 * the owner it had on its previous flight.
 	 */
-	private static void checkPoolResetsTheOwner() {
+	@Test
+	void checkPoolResetsTheOwner() {
 		Bullet enemyShot = BulletPool.getBullet(10, 10, -4,
 				Bullet.Owner.ENEMY);
 		check(enemyShot.isEnemyBullet(), "Upward enemy shot is an enemy bullet");
@@ -76,7 +68,8 @@ public final class BulletOwnershipTest {
 	}
 
 	/** An upward enemy shot must not be drawn as a player bullet. */
-	private static void checkSpriteFollowsTheOwner() {
+	@Test
+	void checkSpriteFollowsTheOwner() {
 		Bullet upwardEnemyShot = BulletPool.getBullet(10, 10, -4,
 				Bullet.Owner.ENEMY);
 		check(upwardEnemyShot.getSpriteType() == SpriteType.EnemyBullet,
@@ -94,7 +87,8 @@ public final class BulletOwnershipTest {
 	 * Callers that do not name an owner keep the old meaning of the speed
 	 * sign, so upstream code that was not changed still behaves as before.
 	 */
-	private static void checkDefaultOwnerFromDirection() {
+	@Test
+	void checkDefaultOwnerFromDirection() {
 		Bullet falling = BulletPool.getBullet(10, 10, 4);
 		check(falling.isEnemyBullet(),
 				"A downward bullet with no stated owner is an enemy bullet");

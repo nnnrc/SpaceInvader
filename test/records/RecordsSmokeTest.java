@@ -1,4 +1,13 @@
 package records;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+
 import java.util.List;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -8,28 +17,15 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 public final class RecordsSmokeTest {
-    private static int checks;
     private interface CheckedAction { void run(); }
+
+    /** Child process entry point for the shutdown-hook regression. */
     public static void main(final String[] args) throws Exception {
-        if (args.length==2 && "--shutdown-probe".equals(args[0])) { runShutdownProbe(Paths.get(args[1])); return; }
-        testRunRecordValidation();
-        testRepositoryDeduplication();
-        testRunSessionTimingAndFinish();
-        testFormatterOutput();
-        testPersonalBests();
-        testRankingOrderAndLimit();
-        testCorruptProfileRecovery();
-        testProfilePersistence();
-        testShutdownHookFlush();
-        testAchievementsAndPersistence();
-        testWriteFailureAndLifecycle();
-        testCompletionThresholdBoundary();
-        testLatestMainDefeatAdapter();
-        testRecordsPageNavigationAndRender();
-        testLatestMainMenuOrder();
-        System.out.println("RecordsSmokeTest passed: "+checks+" checks.");
+        runShutdownProbe(Paths.get(args[0]));
     }
-private static void testRunRecordValidation() {
+
+@Test
+void testRunRecordValidation() {
 		RunRecord record = new RunRecord("run-a", -100, 4, 2500, 123456);
 		assertEquals("run-a", record.getRunId(), "run id");
 		assertEquals(-100, record.getScore(), "score can follow game state");
@@ -66,7 +62,8 @@ private static void testRunRecordValidation() {
 		}, "non-positive completion time");
 	}
 
-private static void testRepositoryDeduplication() {
+@Test
+void testRepositoryDeduplication() {
 		final RunRecordRepository repository =
 				new InMemoryRunRecordRepository();
 		RunRecord first = new RunRecord("run-a", 100, 3, 2000, 10);
@@ -96,7 +93,8 @@ private static void testRepositoryDeduplication() {
 		}, "null record");
 	}
 
-private static void testRunSessionTimingAndFinish() {
+@Test
+void testRunSessionTimingAndFinish() {
 		RunSession session = new RunSession("run-timed");
 		session.startActiveSegment(1000000000L);
 		assertEquals(1000L, session.getActiveDurationMillis(2000000000L),
@@ -152,7 +150,8 @@ private static void testRunSessionTimingAndFinish() {
 		}, "session run id is required");
 	}
 
-private static void testFormatterOutput() {
+@Test
+void testFormatterOutput() {
 		RunRecord record = new RunRecord("run-output", 800, 15, 12000,
 				987654321);
 		String output = RunRecordFormatter.format(record);
@@ -171,7 +170,8 @@ private static void testFormatterOutput() {
 		}, "formatter rejects null");
 	}
 
-private static void testPersonalBests() throws Exception {
+@Test
+void testPersonalBests() throws Exception {
     RecordsService service = new RecordsService(testDirectory("personal-bests").resolve("profile.properties"));
     assertEquals(0, service.getHighestScore(), "empty score best");
     service.completeRun(new RunRecord("a", -50, 4, 9000, 1));
@@ -182,7 +182,8 @@ private static void testPersonalBests() throws Exception {
     assertEquals(9000L, service.getLongestSurvivalMillis(), "duration best and ties");
     service.close();
 }
-private static void testRankingOrderAndLimit() {
+@Test
+void testRankingOrderAndLimit() {
 		try {
 			Path profile = testDirectory("invaders-ranking-test")
 					.resolve("profile.properties");
@@ -203,7 +204,8 @@ private static void testRankingOrderAndLimit() {
 		}
 	}
 
-private static void testCorruptProfileRecovery() {
+@Test
+void testCorruptProfileRecovery() {
 		try {
 			Path directory = testDirectory("invaders-recovery-test");
 			Path profile = directory.resolve("profile.properties");
@@ -243,7 +245,8 @@ private static void testCorruptProfileRecovery() {
 		}
 	}
 
-private static void testProfilePersistence() throws Exception {
+@Test
+void testProfilePersistence() throws Exception {
     Path profile = testDirectory("profile-persistence").resolve("profile.properties");
     RecordsService service = new RecordsService(profile);
     service.completeRun(new RunRecord("persist", 100, 3, 12000, 1));
@@ -267,7 +270,8 @@ private static void testProfilePersistence() throws Exception {
     assertTrue(java.util.Arrays.equals(original, Files.readAllBytes(protectedProfile)), "backup failure preserves primary");
     assertFalse(blocked.completeRun(new RunRecord("late", 0, 0, 0, 3)), "closed service rejects completions");
 }
-private static void testShutdownHookFlush() throws Exception {
+@Test
+void testShutdownHookFlush() throws Exception {
 		Path profile = testDirectory("shutdown-probe").resolve("profile.properties")
 				.toAbsolutePath();
 		String executable = System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java";
@@ -279,8 +283,8 @@ private static void testShutdownHookFlush() throws Exception {
 			command.add(coverageAgent);
 		}
 		java.util.Collections.addAll(command, "-Djava.awt.headless=true", "-cp",
-				System.getProperty("java.class.path"), RecordsSmokeTest.class.getName(),
-				"--shutdown-probe", profile.toString());
+				System.getProperty("invaders.test.classpath", System.getProperty("java.class.path")),
+				RecordsSmokeTest.class.getName(), profile.toString());
 		Process child = new ProcessBuilder(command).redirectErrorStream(true).start();
 		if (!child.waitFor(20, java.util.concurrent.TimeUnit.SECONDS)) {
 			child.destroyForcibly();
@@ -310,7 +314,8 @@ private static void runShutdownProbe(final Path profile) throws Exception {
 		System.exit(0);
 	}
 
-private static void testAchievementsAndPersistence() {
+@Test
+void testAchievementsAndPersistence() {
 		try {
 			Path directory = testDirectory("invaders-profile-test");
 			Path profile = directory.resolve("profile.properties");
@@ -384,7 +389,8 @@ private static void testAchievementsAndPersistence() {
 		}
 	}
 
-private static void testWriteFailureAndLifecycle() {
+@Test
+void testWriteFailureAndLifecycle() {
 		try {
 			Path directory = testDirectory("invaders-write-failure");
 			Path profile = directory.resolve("profile.properties");
@@ -429,7 +435,8 @@ private static void testWriteFailureAndLifecycle() {
 		}
 	}
 
-private static void testCompletionThresholdBoundary() {
+@Test
+void testCompletionThresholdBoundary() {
 		try {
 			RecordsService service = new RecordsService(testDirectory("completion-boundary")
 					.resolve("profile.properties"));
@@ -448,7 +455,8 @@ private static void testCompletionThresholdBoundary() {
 		}
 	}
 
-private static void testLatestMainDefeatAdapter() throws Exception {
+@Test
+void testLatestMainDefeatAdapter() throws Exception {
     RecordsService service = new RecordsService(testDirectory("event-adapter").resolve("profile.properties"));
     java.lang.reflect.Field global = engine.Core.class.getDeclaredField("recordsService");
     global.setAccessible(true); Object previous = global.get(null); global.set(null,service);
@@ -466,7 +474,8 @@ private static void testLatestMainDefeatAdapter() throws Exception {
         assertTrue(service.getUnlockTime(Achievement.TWENTY_ENEMIES)!=null,"shared publisher forwards twentieth distinct defeat");
     } finally { global.set(null,previous); service.close(); }
 }
-private static void testRecordsPageNavigationAndRender() {
+@Test
+void testRecordsPageNavigationAndRender() {
 		RecordsService service = null;
 		try {
 			Path directory = Paths.get("out", "records-tests", "render");
@@ -520,7 +529,8 @@ private static void testRecordsPageNavigationAndRender() {
 		}
 	}
 
-private static void testLatestMainMenuOrder() throws Exception {
+@Test
+void testLatestMainMenuOrder() throws Exception {
     screen.TitleScreen menu = new screen.TitleScreen(432,490,60);
     java.lang.reflect.Field code = screen.Screen.class.getDeclaredField("returnCode"); code.setAccessible(true);
     java.lang.reflect.Method next = screen.TitleScreen.class.getDeclaredMethod("nextMenuItem"); next.setAccessible(true);
@@ -528,65 +538,17 @@ private static void testLatestMainMenuOrder() throws Exception {
     for (int expected : new int[]{10,11,3,9,15,4,0,2}) { next.invoke(menu); assertEquals(expected,code.getInt(menu),"forward menu includes Shop, Hangar, Records, How to Play, and Settings"); }
     for (int expected : new int[]{0,4,15,9,3,11,10,2}) { previous.invoke(menu); assertEquals(expected,code.getInt(menu),"reverse menu includes Shop, Hangar, Records, How to Play, and Settings"); }
 }
-	private static void assertTrue(final boolean actual,
-			final String message) {
-		checks++;
-		if (!actual)
-			throw new AssertionError(message);
-	}
-	private static void assertFalse(final boolean actual,
-			final String message) {
-		assertTrue(!actual, message);
-	}
-	private static void assertEquals(final int expected, final int actual,
-			final String message) {
-		checks++;
-		if (expected != actual)
-			throw new AssertionError(message + ": expected " + expected
-					+ " but was " + actual);
-	}
-	private static void assertEquals(final long expected, final long actual,
-			final String message) {
-		checks++;
-		if (expected != actual)
-			throw new AssertionError(message + ": expected " + expected
-					+ " but was " + actual);
-	}
-	private static void assertEquals(final String expected,
-			final String actual, final String message) {
-		checks++;
-		if (!expected.equals(actual))
-			throw new AssertionError(message + ": expected " + expected
-					+ " but was " + actual);
-	}
-	private static void assertSame(final Object expected, final Object actual,
-			final String message) {
-		checks++;
-		if (expected != actual)
-			throw new AssertionError(message);
-	}
 	private static void assertContains(final String actual,
 			final String expectedPart, final String message) {
-		checks++;
-		if (!actual.contains(expectedPart))
-			throw new AssertionError(message + ": missing " + expectedPart);
+		assertTrue(actual.contains(expectedPart), message + ": missing " + expectedPart);
 	}
+
 	private static void expectException(
 			final Class<? extends Throwable> expectedType,
 			final CheckedAction action, final String message) {
-		checks++;
-		try {
-			action.run();
-		} catch (Throwable actual) {
-			if (expectedType.isInstance(actual))
-				return;
-			throw new AssertionError(message + ": expected "
-					+ expectedType.getSimpleName() + " but caught "
-					+ actual.getClass().getSimpleName());
-		}
-		throw new AssertionError(message + ": expected "
-				+ expectedType.getSimpleName());
+		assertThrows(expectedType, action::run, message);
 	}
+
 	private static Path testDirectory(final String prefix) throws IOException {
 		Path root = Paths.get("out", "records-tests");
 		Files.createDirectories(root);

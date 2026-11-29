@@ -1,12 +1,11 @@
 package engine;
 
+import org.junit.jupiter.api.Test;
+
 import java.lang.reflect.Field;
 
 /** Deterministic checks for variable cooldown duration boundaries. */
 public final class CooldownVarianceTest {
-
-	private CooldownVarianceTest() {
-	}
 
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
@@ -48,7 +47,8 @@ public final class CooldownVarianceTest {
 		}
 	}
 
-	public static void main(final String[] args) throws Exception {
+	@Test
+	void samplesAndResetsCooldownsWithinTheirConfiguredRange() throws Exception {
 		checkDuration(1000, 200, 0.0, 800);
 		checkDuration(1000, 200, 0.5, 1000);
 		checkDuration(1000, 200, 1.0, 1200);
@@ -77,7 +77,5 @@ public final class CooldownVarianceTest {
 		fixedCooldown.reset();
 		check(getDuration(fixedCooldown) == 750,
 				"Reset preserves a fixed cooldown duration");
-
-		System.out.println("Cooldown variance checks passed.");
 	}
 }

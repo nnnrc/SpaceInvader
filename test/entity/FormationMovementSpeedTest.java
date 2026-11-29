@@ -1,5 +1,7 @@
 package entity;
 
+import org.junit.jupiter.api.Test;
+
 import java.lang.reflect.Field;
 import java.util.Iterator;
 
@@ -8,7 +10,7 @@ import engine.GameState;
 import screen.GameScreen;
 
 /**
- * Standalone checks that the formation's pace follows the stage setting and
+ * Checks that the formation's pace follows the stage setting and
  * the number of enemies left, and that it still starts at the pace the game
  * has today. The diagonal pattern used a fixed delay and a fixed step, so it
  * answered to neither.
@@ -29,21 +31,9 @@ public final class FormationMovementSpeedTest {
 	/** MAX_STEP / STEP_INTERVAL, the fastest the pattern goes. */
 	private static final double MAXIMUM_PACE = 16.0 / 2.0;
 
-	private FormationMovementSpeedTest() {
-	}
-
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
-	}
-
-	public static void main(final String[] args) throws Exception {
-		checkOpeningStageKeepsThePaceItHasToday();
-		checkStageSettingChangesThePace();
-		checkFormationSpeedsUpAsEnemiesAreDefeated();
-		checkPaceIsCapped();
-
-		System.out.println("Formation movement speed checks passed.");
 	}
 
 	/**
@@ -51,7 +41,8 @@ public final class FormationMovementSpeedTest {
 	 * the first stage already plays, so this pins the measured pace rather
 	 * than only its direction.
 	 */
-	private static void checkOpeningStageKeepsThePaceItHasToday()
+	@Test
+	void checkOpeningStageKeepsThePaceItHasToday()
 			throws Exception {
 		double pace = pace(60, 0);
 		check(Math.abs(pace - REFERENCE_PACE) < TOLERANCE,
@@ -60,7 +51,8 @@ public final class FormationMovementSpeedTest {
 	}
 
 	/** A stage configured to move slowly must actually move slowly. */
-	private static void checkStageSettingChangesThePace() throws Exception {
+	@Test
+	void checkStageSettingChangesThePace() throws Exception {
 		double slowest = pace(140, 0);
 		double slow = pace(90, 0);
 		double reference = pace(60, 0);
@@ -76,7 +68,8 @@ public final class FormationMovementSpeedTest {
 	}
 
 	/** The formation accelerates as it is thinned out. */
-	private static void checkFormationSpeedsUpAsEnemiesAreDefeated()
+	@Test
+	void checkFormationSpeedsUpAsEnemiesAreDefeated()
 			throws Exception {
 		double full = pace(60, 0);
 		double half = pace(60, 50);
@@ -91,7 +84,8 @@ public final class FormationMovementSpeedTest {
 	}
 
 	/** A nearly cleared formation must not jump across the screen. */
-	private static void checkPaceIsCapped() throws Exception {
+	@Test
+	void checkPaceIsCapped() throws Exception {
 		double fastest = pace(20, 90);
 		check(fastest <= MAXIMUM_PACE,
 				"The pace stays within its cap of " + MAXIMUM_PACE
@@ -145,7 +139,6 @@ public final class FormationMovementSpeedTest {
 				it.hasNext() && killed < toKill; killed++)
 			formation.destroy(it.next());
 	}
-
 
 	/**
 	 * Builds a formation attached to a real screen. GameScreen owns that

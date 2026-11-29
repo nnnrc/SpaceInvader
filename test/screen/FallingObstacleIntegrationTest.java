@@ -1,5 +1,7 @@
 package screen;
 
+import org.junit.jupiter.api.Test;
+
 import engine.DrawManager.SpriteType;
 import engine.GameSettings;
 import engine.GameState;
@@ -23,30 +25,14 @@ import entity.PlayerStatusEvent;
 /** Integration checks for falling obstacles and the existing B5 slow API. */
 public final class FallingObstacleIntegrationTest {
 
-	private FallingObstacleIntegrationTest() {
-	}
-
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
 	}
 
-	public static void main(final String[] args) throws Exception {
-		checkDedicatedObstacleSpriteResource();
-		checkObstacleMovementAndSpawn();
-		checkObstacleCollisionAppliesSlowOnlyOnce();
-		checkDestroyedShipCollisionOnlyConsumesObstacle();
-		checkBothShieldsBlockSlow();
-		checkEnergyShieldClearsActiveSlowExactlyOnce();
-		checkSpawnFrameDoesNotCollideWithChameleonShip();
-		checkObstacleRendersBehindShipAndShield();
-		checkShipMovementTypesAndChameleon();
-		checkWaveTransitionClearsObstacles();
-		System.out.println("Falling obstacle integration checks passed.");
-	}
-
 	/** Checks the sprite kind and exact number of bits consumed by the loader. */
-	private static void checkDedicatedObstacleSpriteResource() throws Exception {
+	@Test
+	void checkDedicatedObstacleSpriteResource() throws Exception {
 		FallingObstacle obstacle = new FallingObstacle(10, 10);
 		check(obstacle.getSpriteType() == SpriteType.FallingObstacle,
 				"The hazard uses its dedicated sprite type");
@@ -67,7 +53,8 @@ public final class FallingObstacleIntegrationTest {
 						+ bitCount + ")");
 	}
 
-	private static void checkObstacleMovementAndSpawn() throws Exception {
+	@Test
+	void checkObstacleMovementAndSpawn() throws Exception {
 		GameScreen game = newGame(ShipType.STANDARD);
 		makeReady(game, "inputDelay");
 		makeReady(game, "fallingObstacleCooldown");
@@ -110,7 +97,8 @@ public final class FallingObstacleIntegrationTest {
 				"The obstacle uses the red hazard color");
 	}
 
-	private static void checkObstacleCollisionAppliesSlowOnlyOnce()
+	@Test
+	void checkObstacleCollisionAppliesSlowOnlyOnce()
 			throws Exception {
 		GameScreen game = newGame(ShipType.STANDARD);
 		makeReady(game, "inputDelay");
@@ -178,7 +166,8 @@ public final class FallingObstacleIntegrationTest {
 				message);
 	}
 
-	private static void checkDestroyedShipCollisionOnlyConsumesObstacle()
+	@Test
+	void checkDestroyedShipCollisionOnlyConsumesObstacle()
 			throws Exception {
 		GameScreen game = newGame(ShipType.STANDARD);
 		makeReady(game, "inputDelay");
@@ -227,7 +216,8 @@ public final class FallingObstacleIntegrationTest {
 				"A post-recovery collision emits exactly one slow-start event");
 	}
 
-	private static void checkBothShieldsBlockSlow() throws Exception {
+	@Test
+	void checkBothShieldsBlockSlow() throws Exception {
 		GameScreen timedShieldGame = newGame(ShipType.TANK);
 		makeReady(timedShieldGame, "inputDelay");
 		PlayerStatus timedShieldStatus = timedShieldGame.getPlayerStatus();
@@ -257,7 +247,8 @@ public final class FallingObstacleIntegrationTest {
 				"Energy Shield consumes the obstacle without a penalty");
 	}
 
-	private static void checkEnergyShieldClearsActiveSlowExactlyOnce()
+	@Test
+	void checkEnergyShieldClearsActiveSlowExactlyOnce()
 			throws Exception {
 		GameScreen game = newGame(ShipType.TANK);
 		makeReady(game, "inputDelay");
@@ -314,7 +305,8 @@ public final class FallingObstacleIntegrationTest {
 	}
 
 	/** A newly created hazard cannot hit a ship overlapping its spawn point. */
-	private static void checkSpawnFrameDoesNotCollideWithChameleonShip()
+	@Test
+	void checkSpawnFrameDoesNotCollideWithChameleonShip()
 			throws Exception {
 		GameScreen game = newGame(ShipType.STANDARD);
 		makeReady(game, "inputDelay");
@@ -347,7 +339,8 @@ public final class FallingObstacleIntegrationTest {
 	}
 
 	/** The hazard must not cover opaque ship pixels or the shield outline. */
-	private static void checkObstacleRendersBehindShipAndShield()
+	@Test
+	void checkObstacleRendersBehindShipAndShield()
 			throws Exception {
 		GameScreen game = newGame(ShipType.TANK);
 		Ship ship = ship(game);
@@ -490,7 +483,8 @@ public final class FallingObstacleIntegrationTest {
 		return count;
 	}
 
-	private static void checkShipMovementTypesAndChameleon()
+	@Test
+	void checkShipMovementTypesAndChameleon()
 			throws Exception {
 		checkOneMovement(ShipType.STANDARD, 1, false);
 		checkOneMovement(ShipType.SPEEDSTER, 2, false);
@@ -520,7 +514,8 @@ public final class FallingObstacleIntegrationTest {
 						+ " moves with its expected slowed distance");
 	}
 
-	private static void checkWaveTransitionClearsObstacles()
+	@Test
+	void checkWaveTransitionClearsObstacles()
 			throws Exception {
 		List<GameSettings> waves = new ArrayList<GameSettings>();
 		waves.add(new GameSettings(5, 4, 60, 2000));

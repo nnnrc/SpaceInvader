@@ -1,5 +1,7 @@
 package entity;
 
+import org.junit.jupiter.api.Test;
+
 import java.util.Random;
 import java.util.Set;
 import java.util.TreeSet;
@@ -11,7 +13,7 @@ import boss.BossManager;
 import boss.BossSpawnRequest;
 
 /**
- * Standalone checks for the second completion condition of R4: the attack
+ * Checks for the second completion condition of R4: the attack
  * pattern changes as the boss loses HP.
  *
  * The phase is what ties the two together — the boss raises it from its
@@ -24,15 +26,13 @@ public final class BossPhaseTest {
 	/** Number of draws used to collect the patterns a phase can produce. */
 	private static final int PATTERN_SAMPLES = 500;
 
-	private BossPhaseTest() {
-	}
-
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
 	}
 
-	public static void main(final String[] args) {
+	@Test
+	void bossPhasesChangeWithHealth() {
 		for (Boss.BossType type : Boss.BossType.values()) {
 			checkABossOpensInItsFirstPhase(type);
 			checkThePhaseFollowsTheRemainingHealth(type);
@@ -40,8 +40,6 @@ public final class BossPhaseTest {
 			checkEachPhaseHasItsOwnAttackSetup(type);
 			checkLosingHealthChangesTheAttackInUse(type);
 		}
-
-		System.out.println("Boss phase checks passed.");
 	}
 
 	/** At full health a boss is in phase 1 and moves at its base speed. */

@@ -1,5 +1,7 @@
 package screen;
 
+import org.junit.jupiter.api.Test;
+
 import java.lang.reflect.Field;
 
 import engine.GameSettings;
@@ -10,32 +12,20 @@ import entity.ShipType;
 import entity.item.ShieldItem;
 
 /**
- * Standalone checks for the part of R1 that says only a shield-capable ship
+ * Checks for the part of R1 that says only a shield-capable ship
  * may hold a shield. ShipType.isShieldCapable() existed but was never read,
  * so every ship could raise one.
  */
 public final class ShipShieldRestrictionTest {
-
-	private ShipShieldRestrictionTest() {
-	}
 
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
 	}
 
-	public static void main(final String[] args) throws Exception {
-		checkOnlyTheTankIsShieldCapable();
-		checkSelectedShipDecidesWhetherAShieldCanBeRaised();
-		checkStatusWithoutAStatedCapabilityRefusesShields();
-		checkShieldItemOnlyWorksOnAShieldCapableShip();
-		checkShipRefusesAShieldItCannotHold();
-
-		System.out.println("Ship shield restriction checks passed.");
-	}
-
 	/** The capability comes from the ship table, so pin what it says. */
-	private static void checkOnlyTheTankIsShieldCapable() {
+	@Test
+	void checkOnlyTheTankIsShieldCapable() {
 		check(ShipType.TANK.isShieldCapable(),
 				"The Heavy Tank is the shield-capable ship");
 		check(!ShipType.STANDARD.isShieldCapable(),
@@ -45,7 +35,8 @@ public final class ShipShieldRestrictionTest {
 	}
 
 	/** The R1 condition, read through the screen that owns the choice. */
-	private static void checkSelectedShipDecidesWhetherAShieldCanBeRaised()
+	@Test
+	void checkSelectedShipDecidesWhetherAShieldCanBeRaised()
 			throws Exception {
 		PlayerStatus tank = statusFor(ShipType.TANK);
 		check(tank.activateShield(), "The Heavy Tank can raise a shield");
@@ -66,7 +57,8 @@ public final class ShipShieldRestrictionTest {
 	 * The two-argument constructor fails closed: a caller that does not state
 	 * the capability must not hand every ship a shield.
 	 */
-	private static void checkStatusWithoutAStatedCapabilityRefusesShields() {
+	@Test
+	void checkStatusWithoutAStatedCapabilityRefusesShields() {
 		PlayerStatus status = new PlayerStatus(3, 3);
 		check(!status.isShieldCapable(),
 				"A status built without a stated capability cannot hold a shield");
@@ -78,7 +70,8 @@ public final class ShipShieldRestrictionTest {
 	 * and it sets the shield on Ship directly rather than through
 	 * PlayerStatus, so it has to honour the same rule.
 	 */
-	private static void checkShieldItemOnlyWorksOnAShieldCapableShip() {
+	@Test
+	void checkShieldItemOnlyWorksOnAShieldCapableShip() {
 		Ship tank = new Ship(100, 100, ShipType.TANK);
 		new ShieldItem(0, 0).applyEffect(tank);
 		check(tank.isShieldActive(),
@@ -99,7 +92,8 @@ public final class ShipShieldRestrictionTest {
 	 * The guard sits in Ship.setShieldActive itself, so a future item or
 	 * buff that raises the Energy Shield cannot get round the rule.
 	 */
-	private static void checkShipRefusesAShieldItCannotHold() {
+	@Test
+	void checkShipRefusesAShieldItCannotHold() {
 		Ship standard = new Ship(100, 100, ShipType.STANDARD);
 		standard.setShieldActive(true);
 		check(!standard.isShieldActive(),

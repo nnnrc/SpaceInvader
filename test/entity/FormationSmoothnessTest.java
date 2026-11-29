@@ -1,19 +1,23 @@
 package entity;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Iterator;
-import java.util.logging.LogManager;
+
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import engine.GameSettings;
 import engine.GameState;
 import screen.GameScreen;
 
 /**
- * Standalone checks that every movement pattern moves in small, frequent
+ * Checks that every movement pattern moves in small, frequent
  * steps rather than in rare jumps, and that the stage setting and the number
  * of enemies left still change its pace.
  *
@@ -43,12 +47,6 @@ public final class FormationSmoothnessTest {
 	/** Distance the classic pattern goes down each pass. */
 	private static final int DESCENT_DISTANCE = 20;
 
-	private static final String[] PATTERNS = { "CLASSIC", "WAVE_BOUNCE",
-			"DIAGONAL_BOUNCE" };
-
-	private FormationSmoothnessTest() {
-	}
-
 	/** Result of observing one configuration. */
 	private static final class Measure {
 		int maxIdle;
@@ -59,50 +57,34 @@ public final class FormationSmoothnessTest {
 		boolean offGrid;
 	}
 
-	private static void check(final boolean condition, final String message) {
-		if (!condition)
-			throw new AssertionError(message);
-	}
-
-	public static void main(final String[] args) throws Exception {
-		LogManager.getLogManager().reset();
-		boolean report = args.length > 0 && args[0].equals("report");
-
-		for (String pattern : PATTERNS) {
-			double previousPace = -1;
-			for (int[] setting : new int[][] { { 140, 0 }, { 60, 0 },
-					{ 60, 50 }, { 60, 90 } }) {
-				Measure m = measure(pattern, setting[0], setting[1]);
-				if (report)
-					System.out.printf("%-16s base=%3d killed=%2d%%  maxIdle=%3d"
-							+ "  maxJump=%5.1f  pace=%5.2f%n", pattern,
-							setting[0], setting[1], m.maxIdle, m.maxJump,
-							m.pace);
-				else
-					assertSmooth(pattern, setting, m, previousPace);
-				previousPace = m.pace;
-			}
+	@ParameterizedTest
+	@ValueSource(strings = { "CLASSIC", "WAVE_BOUNCE", "DIAGONAL_BOUNCE" })
+	void formationMovesSmoothly(final String pattern) throws Exception {
+		double previousPace = -1;
+		for (int[] setting : new int[][] { { 140, 0 }, { 60, 0 },
+				{ 60, 50 }, { 60, 90 } }) {
+			Measure measure = measure(pattern, setting[0], setting[1]);
+			assertSmooth(pattern, setting, measure, previousPace);
+			previousPace = measure.pace;
 		}
-		if (!report)
-			System.out.println("Formation smoothness checks passed.");
 	}
 
 	private static void assertSmooth(final String pattern, final int[] setting,
 			final Measure m, final double previousPace) {
 		String where = pattern + " (base " + setting[0] + ", "
 				+ setting[1] + "% killed)";
-		check(m.maxIdle <= MAX_IDLE_FRAMES, where + " never pauses for more"
+		assertTrue(m.maxIdle <= MAX_IDLE_FRAMES, where + " never pauses for more"
 				+ " than " + MAX_IDLE_FRAMES + " frame (paused " + m.maxIdle
 				+ ")");
-		check(m.maxJump <= MAX_JUMP, where + " never jumps more than "
+		assertTrue(m.maxJump <= MAX_JUMP, where + " never jumps more than "
 				+ MAX_JUMP + " px in a frame (jumped " + m.maxJump + ")");
-		check(m.pace > previousPace, where + " is faster than the previous"
+		assertTrue(m.pace > previousPace, where + " is faster than the previous"
 				+ " setting, which is slower or has more enemies (" + m.pace
 				+ " vs " + previousPace + ")");
-		check(m.minX >= SIDE_MARGIN - 1 && m.maxRight <= SCREEN_WIDTH
+		assertTrue(m.minX >= SIDE_MARGIN - 1 && m.maxRight <= SCREEN_WIDTH
 				- SIDE_MARGIN + 1, where + " stays inside the side margins"
 				+ " (left " + m.minX + ", right " + m.maxRight + ")");
-		check(!m.offGrid, where + " only moves sideways on a descent"
+		assertTrue(!m.offGrid, where + " only moves sideways on a descent"
 				+ " altitude, so it never gets stuck going down");
 	}
 

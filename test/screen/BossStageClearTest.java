@@ -1,5 +1,7 @@
 package screen;
 
+import org.junit.jupiter.api.Test;
+
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Iterator;
@@ -11,7 +13,7 @@ import entity.EnemyShip;
 import entity.EnemyShipFormation;
 
 /**
- * Standalone checks for the first completion condition of R4: a boss stage
+ * Checks for the first completion condition of R4: a boss stage
  * cannot be cleared while its boss is alive.
  *
  * The formation is emptied on purpose, so the only thing left holding the
@@ -21,20 +23,16 @@ import entity.EnemyShipFormation;
  */
 public final class BossStageClearTest {
 
-	private BossStageClearTest() {
-	}
-
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
 	}
 
-	public static void main(final String[] args) throws Exception {
+	@Test
+	void bossStagesWaitForDefeat() throws Exception {
 		for (int level : GameScreen.BOSS_LEVELS)
 			checkABossStageWaitsForItsBoss(level);
 		checkAnOrdinaryStageIsNotHeldOpen();
-
-		System.out.println("Boss stage clear checks passed.");
 	}
 
 	/**

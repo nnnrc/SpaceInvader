@@ -1,11 +1,16 @@
 package level;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+
 import java.util.ArrayList;
 import java.util.List;
 
 /** Standalone contract checks; no test framework dependency is required. */
 public final class LevelModelTest {
-    public static void main(final String[] args) {
+    @Test
+    void levelModelPreservesItsGridAndRejectsInvalidData() {
         EnemyCell a = new EnemyCell("A", 1);
         EnemyCell c = new EnemyCell("C", 2);
         EnemyCell[][] input = {
@@ -15,18 +20,18 @@ public final class LevelModelTest {
         WaveDefinition wave = new WaveDefinition("wave-01", input, 60, 120, 0, 2000);
         input[0][0] = null;
         input[1] = new EnemyCell[] { a };
-        check(wave.getCell(0, 0) == a, "Input mutation changed the model");
-        check(wave.getRows() == 2 && wave.getColumns() == 3,
+        assertTrue(wave.getCell(0, 0) == a, "Input mutation changed the model");
+        assertTrue(wave.getRows() == 2 && wave.getColumns() == 3,
                 "Empty row or column was removed");
-        check(wave.getEnemyCount() == 2, "Gaps were counted as enemies");
-        check(wave.getCell(0, 1) == null && wave.getCell(1, 2) == null,
+        assertTrue(wave.getEnemyCount() == 2, "Gaps were counted as enemies");
+        assertTrue(wave.getCell(0, 1) == null && wave.getCell(1, 2) == null,
                 "Empty cells moved");
         EnemyCell[][] output = wave.getGrid();
         output[0][2] = null;
-        check(wave.getCell(0, 2) == c, "Getter exposed mutable grid storage");
-        check(wave.getInitialX() == 60 && wave.getInitialY() == 120,
+        assertTrue(wave.getCell(0, 2) == c, "Getter exposed mutable grid storage");
+        assertTrue(wave.getInitialX() == 60 && wave.getInitialY() == 120,
                 "Non-default placement was lost");
-        check(wave.getMovementBaseFrames() == 0,
+        assertTrue(wave.getMovementBaseFrames() == 0,
                 "Valid zero base timing was changed");
 
         List<WaveDefinition> inputWaves = new ArrayList<WaveDefinition>();
@@ -37,10 +42,10 @@ public final class LevelModelTest {
         final LevelDefinition level = new LevelDefinition(1, "stage-01", "Test",
                 inputWaves);
         inputWaves.clear();
-        check(level.getWaves().size() == 2, "Input list mutation changed the level");
-        check(level.getWaves().get(0) == wave && level.getWaves().get(1) == secondWave,
+        assertTrue(level.getWaves().size() == 2, "Input list mutation changed the level");
+        assertTrue(level.getWaves().get(0) == wave && level.getWaves().get(1) == secondWave,
                 "Wave order changed");
-        check(level.getWaves().get(1).getCell(0, 0) == null,
+        assertTrue(level.getWaves().get(1).getCell(0, 0) == null,
                 "Second-wave placement changed");
         try {
             level.getWaves().clear();
@@ -132,15 +137,8 @@ public final class LevelModelTest {
         }
         LevelFormatException formatError = new LevelFormatException(
                 "waves[0]: invalid grid", new IllegalArgumentException("ragged"));
-        check(formatError instanceof java.io.IOException && formatError.getCause() != null,
+        assertTrue(formatError instanceof java.io.IOException && formatError.getCause() != null,
                 "Format error lost its IO contract or cause");
-        System.out.println("Level model contract checks passed.");
-    }
-
-    private static void check(final boolean condition, final String message) {
-        if (!condition) {
-            throw new AssertionError(message);
-        }
     }
 
     private static void expectInvalid(final Runnable operation) {
@@ -152,6 +150,4 @@ public final class LevelModelTest {
         throw new AssertionError("Invalid definition was accepted");
     }
 
-    private LevelModelTest() {
-    }
 }

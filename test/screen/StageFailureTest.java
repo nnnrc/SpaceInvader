@@ -1,5 +1,7 @@
 package screen;
 
+import org.junit.jupiter.api.Test;
+
 import java.lang.reflect.Field;
 
 import engine.GameSettings;
@@ -8,31 +10,20 @@ import entity.EnemyShipFormation;
 import entity.PlayerStatus;
 
 /**
- * Standalone checks for the campaign rule "if the player's health reaches
+ * Checks for the campaign rule "if the player's health reaches
  * zero, the stage is failed and the game does not advance to the next
  * stage"; no test framework is required.
  */
 public final class StageFailureTest {
-
-    private StageFailureTest() {
-    }
 
     private static void check(final boolean condition, final String message) {
         if (!condition)
             throw new AssertionError(message);
     }
 
-    public static void main(final String[] args) throws Exception {
-        checkRunningStageIsNotCleared();
-        checkZeroLivesFailsTheStage();
-        checkZeroLivesWinsOverAnEmptyFormation();
-        checkEmptyFormationClearsTheStage();
-
-        System.out.println("Stage failure checks passed.");
-    }
-
     /** While the player lives and enemies remain, nothing is decided yet. */
-    private static void checkRunningStageIsNotCleared() throws Exception {
+    @Test
+    void checkRunningStageIsNotCleared() throws Exception {
         GameScreen game = newGame();
         game.advanceStageIfReady();
 
@@ -41,7 +32,8 @@ public final class StageFailureTest {
     }
 
     /** Lives at zero: the stage ends as failed, so Core must not advance. */
-    private static void checkZeroLivesFailsTheStage() throws Exception {
+    @Test
+    void checkZeroLivesFailsTheStage() throws Exception {
         GameScreen game = newGame();
         killPlayer(game);
         game.advanceStageIfReady();
@@ -51,7 +43,8 @@ public final class StageFailureTest {
     }
 
     /** Dying and killing the last enemy together still counts as a failure. */
-    private static void checkZeroLivesWinsOverAnEmptyFormation()
+    @Test
+    void checkZeroLivesWinsOverAnEmptyFormation()
             throws Exception {
         GameScreen game = newGame();
         emptyFormation(game);
@@ -63,7 +56,8 @@ public final class StageFailureTest {
     }
 
     /** Control case: a living player with no enemies left clears the stage. */
-    private static void checkEmptyFormationClearsTheStage() throws Exception {
+    @Test
+    void checkEmptyFormationClearsTheStage() throws Exception {
         GameScreen game = newGame();
         emptyFormation(game);
         game.advanceStageIfReady();

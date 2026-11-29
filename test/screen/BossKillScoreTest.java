@@ -1,5 +1,7 @@
 package screen;
 
+import org.junit.jupiter.api.Test;
+
 import java.lang.reflect.Method;
 
 import engine.GameSettings;
@@ -7,7 +9,7 @@ import engine.GameState;
 import entity.Boss;
 
 /**
- * Standalone checks that defeating a boss gives its score exactly once, and
+ * Checks that defeating a boss gives its score exactly once, and
  * that it is counted among the ships destroyed. The score used to stay the
  * same when a boss was defeated, and the count used to ignore the boss
  * although its defeat event already reached the records service — the score
@@ -16,23 +18,19 @@ import entity.Boss;
  */
 public final class BossKillScoreTest {
 
-	private BossKillScoreTest() {
-	}
-
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
 	}
 
-	public static void main(final String[] args) throws Exception {
+	@Test
+	void bossDefeatAwardsScoreOnce() throws Exception {
 		checkEachBossTypeHasAScore();
 		checkDefeatGivesTheScoreOnce(GameScreen.firstBossLevel(),
 				Boss.BossType.BOSS_A);
 		for (int level : GameScreen.BOSS_LEVELS)
 			if (level != GameScreen.firstBossLevel())
 				checkDefeatGivesTheScoreOnce(level, Boss.BossType.BOSS_B);
-
-		System.out.println("Boss kill score checks passed.");
 	}
 
 	private static void checkEachBossTypeHasAScore() {

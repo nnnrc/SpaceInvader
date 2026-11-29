@@ -1,5 +1,7 @@
 package screen;
 
+import org.junit.jupiter.api.Test;
+
 import java.awt.Color;
 import java.lang.reflect.Field;
 
@@ -8,7 +10,7 @@ import engine.GameState;
 import entity.Ship;
 
 /**
- * Standalone checks that the colour chosen in the hangar reaches the ship a
+ * Checks that the colour chosen in the hangar reaches the ship a
  * campaign stage plays with, and survives a frame of updates.
  *
  * <p>The call that applied it was lost in a merge once already, and a plain
@@ -22,22 +24,13 @@ public final class ShipCustomizationAppliedTest {
 	/** Colour the ship falls back to, from Ship.DEFAULT_COLOR. */
 	private static final Color DEFAULT_COLOR = Color.GREEN;
 
-	private ShipCustomizationAppliedTest() {
-	}
-
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
 	}
 
-	public static void main(final String[] args) throws Exception {
-		checkTheChosenColourReachesTheShip();
-		checkTheChosenColourSurvivesAnUpdate();
-
-		System.out.println("Ship customization checks passed.");
-	}
-
-	private static void checkTheChosenColourReachesTheShip()
+	@Test
+	void checkTheChosenColourReachesTheShip()
 			throws Exception {
 		Color chosen = selectColourOtherThanTheDefault();
 		Ship ship = shipOfAStage();
@@ -47,7 +40,8 @@ public final class ShipCustomizationAppliedTest {
 				+ ship.getColor() + ")");
 	}
 
-	private static void checkTheChosenColourSurvivesAnUpdate()
+	@Test
+	void checkTheChosenColourSurvivesAnUpdate()
 			throws Exception {
 		Color chosen = selectColourOtherThanTheDefault();
 		Ship ship = shipOfAStage();

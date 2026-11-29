@@ -1,26 +1,24 @@
 package screen;
 
+import org.junit.jupiter.api.Test;
+
 import entity.Ship;
 import entity.PlayerStatus;
 
-/** Standalone checks for clamped player-ship movement. */
+/** Checks for clamped player-ship movement. */
 public final class GameScreenMovementTest {
-
-	private GameScreenMovementTest() {
-	}
 
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
 	}
 
-	public static void main(final String[] args) {
+	@Test
+	void movementRespectsSpeedAndScreenBoundaries() {
 		final int screenWidth = 800;
 		checkMovementAtSpeed(2, screenWidth, "normal speed");
 		checkMovementAtSpeed(20, screenWidth, "high speed");
 		checkSlowMovementAtBoundaries(screenWidth);
-
-		System.out.println("Game screen movement checks passed.");
 	}
 
 	private static void checkSlowMovementAtBoundaries(final int screenWidth) {

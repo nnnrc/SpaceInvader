@@ -1,33 +1,25 @@
 package entity;
 
+import org.junit.jupiter.api.Test;
+
 import java.lang.reflect.Field;
 import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Standalone checks that the bullets a Rapid burst still owes are dropped,
+ * Checks that the bullets a Rapid burst still owes are dropped,
  * not merely held back, when the ship stops being allowed to shoot.
  */
 public final class BurstCancellationTest {
-
-	private BurstCancellationTest() {
-	}
 
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
 	}
 
-	public static void main(final String[] args) throws Exception {
-		checkBurstFiresWhenNothingBlocksIt();
-		checkChameleonHullCancelsTheBurst();
-		checkCancelledBurstDoesNotResume();
-
-		System.out.println("Burst cancellation checks passed.");
-	}
-
 	/** The baseline: a Rapid shot owes a second bullet and fires it. */
-	private static void checkBurstFiresWhenNothingBlocksIt() throws Exception {
+	@Test
+	void checkBurstFiresWhenNothingBlocksIt() throws Exception {
 		Ship ship = rapidShip();
 		Set<Bullet> bullets = new HashSet<Bullet>();
 
@@ -43,7 +35,8 @@ public final class BurstCancellationTest {
 	 * Picking up the Chameleon Hull inside the shot delay used to leave the
 	 * owed bullet to fire anyway, even though shoot() is blocked.
 	 */
-	private static void checkChameleonHullCancelsTheBurst() throws Exception {
+	@Test
+	void checkChameleonHullCancelsTheBurst() throws Exception {
 		Ship ship = rapidShip();
 		Set<Bullet> bullets = new HashSet<Bullet>();
 
@@ -62,7 +55,8 @@ public final class BurstCancellationTest {
 	 * The team chose cancelling over suppressing, so the owed bullet must
 	 * not come back when the transformation ends.
 	 */
-	private static void checkCancelledBurstDoesNotResume() throws Exception {
+	@Test
+	void checkCancelledBurstDoesNotResume() throws Exception {
 		Ship ship = rapidShip();
 		Set<Bullet> bullets = new HashSet<Bullet>();
 

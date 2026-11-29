@@ -1,5 +1,7 @@
 package entity;
 
+import org.junit.jupiter.api.Test;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -10,7 +12,7 @@ import boss.BossSpawnRequest;
 import boss.BossStatus;
 
 /**
- * Standalone checks for the third completion condition of R4: a defeated
+ * Checks for the third completion condition of R4: a defeated
  * boss stops moving and attacking and does not respawn.
  *
  * All three are driven by the boss entering its DEFEATED state, so each one
@@ -25,15 +27,13 @@ public final class BossDefeatTest {
 	/** Frames run when checking that nothing happens any more. */
 	private static final int FRAMES = 20;
 
-	private BossDefeatTest() {
-	}
-
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
 	}
 
-	public static void main(final String[] args) {
+	@Test
+	void defeatedBossesStopActingAndCannotBeRevived() {
 		for (Boss.BossType type : Boss.BossType.values()) {
 			checkALivingBossMoves(type);
 			checkZeroHealthDefeatsTheBoss(type);
@@ -42,8 +42,6 @@ public final class BossDefeatTest {
 			checkADefeatedBossStopsAttacking(type);
 			checkADefeatedBossDoesNotRespawn(type);
 		}
-
-		System.out.println("Boss defeat checks passed.");
 	}
 
 	/**

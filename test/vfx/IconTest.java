@@ -1,19 +1,19 @@
 package vfx;
 
+import org.junit.jupiter.api.Test;
+
 import entity.ShipType;
 
 /** Checks the UI icons and custom ship sprites are well-formed. */
 public final class IconTest {
-
-	private IconTest() {
-	}
 
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
 	}
 
-	public static void main(final String[] args) {
+	@Test
+	void iconsHaveValidDimensionsAndPixels() {
 		check(Icon.values().length == 24,
 				"HUD, menu, settings, title, permanent upgrade, lock and how to play icons are registered");
 
@@ -63,7 +63,5 @@ public final class IconTest {
 				"Other ranks have no ribbon");
 		check(!RankBadge.forRank(1)[5][6].equals(RankBadge.forRank(2)[5][6]),
 				"Gold and silver medals differ");
-
-		System.out.println("Icon checks passed.");
 	}
 }

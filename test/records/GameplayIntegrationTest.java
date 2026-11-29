@@ -1,5 +1,9 @@
 package records;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+
 import engine.*;
 import entity.*;
 import screen.*;
@@ -9,7 +13,6 @@ import java.util.*;
 
 /** Exercises real collision handlers against the current course gameplay. */
 public final class GameplayIntegrationTest {
-    private static int checks;
     private static Object get(Object target, String name) throws Exception {
         Field f = field(target.getClass(), name); return f.get(target);
     }
@@ -26,10 +29,8 @@ public final class GameplayIntegrationTest {
     private static void call(Object target, String name) throws Exception {
         Method m = target.getClass().getDeclaredMethod(name); m.setAccessible(true); m.invoke(target);
     }
-    private static void check(boolean value, String message) {
-        checks++; if (!value) throw new AssertionError(message);
-    }
-    public static void main(String[] args) throws Exception {
+    @Test
+    void gameplayUpdatesRecordsAndRunState() throws Exception {
         Path directory = Files.createTempDirectory(Paths.get("out"), "gameplay-integration-");
         Field global = Core.class.getDeclaredField("recordsService"); global.setAccessible(true);
         Object previous = global.get(null);
@@ -41,10 +42,9 @@ public final class GameplayIntegrationTest {
             menusAndResults();
             timingAndAbort(service);
             service.startRun("abandoned"); service.abandonRun("abandoned");
-            check(!service.enemyDefeated("abandoned", "late"), "abandoned run rejects late events");
-            check(service.getRecordCount() == 1, "only natural death creates a completed record");
+            assertTrue(!service.enemyDefeated("abandoned", "late"), "abandoned run rejects late events");
+            assertTrue(service.getRecordCount() == 1, "only natural death creates a completed record");
         } finally { global.set(null, previous); service.close(); }
-        System.out.println("GameplayIntegrationTest passed: " + checks + " checks.");
     }
     /** Presses and releases one key, updating the screen while it is still running. */
     private static void tapKey(InfiniteGameScreen game, int key) throws Exception {
@@ -63,7 +63,7 @@ public final class GameplayIntegrationTest {
         keys()[java.awt.event.KeyEvent.VK_I]=true;
         try { call(title,"update"); }
         finally { Arrays.fill(keys(),false); }
-        check((Integer)get(title,"returnCode")==8,"I shortcut retains upstream infinite route 8");
+        assertTrue((Integer)get(title,"returnCode")==8,"I shortcut retains upstream infinite route 8");
         for (boolean infinite : new boolean[]{false,true}) {
             ScoreScreen score = new ScoreScreen(448,520,60,new GameState(1,100,0,1,1),
                     infinite,Arrays.asList(Achievement.FIRST_ENEMY));
@@ -71,8 +71,8 @@ public final class GameplayIntegrationTest {
             keys()[java.awt.event.KeyEvent.VK_SPACE]=true;
             try { call(score,"update"); }
             finally { Arrays.fill(keys(),false); }
-            check((Integer)get(score,"returnCode")== (infinite ? 8 : 2),"results replay preserves mode");
-            check(!(Boolean)get(score,"gameCleared"),"failed or infinite run is not campaign cleared");
+            assertTrue((Integer)get(score,"returnCode")== (infinite ? 8 : 2),"results replay preserves mode");
+            assertTrue(!(Boolean)get(score,"gameCleared"),"failed or infinite run is not campaign cleared");
             javax.imageio.ImageIO.write((java.awt.image.BufferedImage)get(Core.getDrawManager(),"backBuffer"),
                     "png",Paths.get("out",infinite ? "infinite-results.png" : "campaign-results.png").toFile());
         }
@@ -81,7 +81,7 @@ public final class GameplayIntegrationTest {
                 false,Arrays.asList(Achievement.FIRST_RUN,Achievement.FIRST_ENEMY,Achievement.TWENTY_ENEMIES,
                         Achievement.SIXTY_SECONDS,Achievement.BEAT_HIGH_SCORE));
         call(cleared,"draw");
-        check((Boolean)get(cleared,"gameCleared"),"campaign victory retained with achievement list");
+        assertTrue((Boolean)get(cleared,"gameCleared"),"campaign victory retained with achievement list");
         javax.imageio.ImageIO.write((java.awt.image.BufferedImage)get(Core.getDrawManager(),"backBuffer"),
                 "png",Paths.get("out","campaign-cleared-results.png").toFile());
     }
@@ -89,31 +89,31 @@ public final class GameplayIntegrationTest {
         service.startRun("timing"); RunSession session=new RunSession("timing");
         InfiniteGameScreen game=new InfiniteGameScreen(new GameState(1,0,3,0,0),448,520,60,session);
         game.initialize(); call(game,"update");
-        check(session.getActiveDurationMillis(System.nanoTime())==0,"infinite input delay excluded");
+        assertTrue(session.getActiveDurationMillis(System.nanoTime())==0,"infinite input delay excluded");
         set(game,"inputDelay",Core.getCooldown(0));
         session.startActiveSegment(System.nanoTime()-60001000000L);
         call(game,"update");
-        check(service.getUnlockTime(Achievement.SIXTY_SECONDS)!=null,"infinite active timer unlocks sixty seconds");
+        assertTrue(service.getUnlockTime(Achievement.SIXTY_SECONDS)!=null,"infinite active timer unlocks sixty seconds");
         set(game,"isRunning",true);
         tapKey(game,java.awt.event.KeyEvent.VK_ESCAPE);
         long paused=session.getActiveDurationMillis(System.nanoTime());
-        check(game.isPaused(),"Escape opens the pause menu");
-        check(session.getActiveDurationMillis(System.nanoTime()+5000000000L)==paused,"Pause stops active timing");
+        assertTrue(game.isPaused(),"Escape opens the pause menu");
+        assertTrue(session.getActiveDurationMillis(System.nanoTime()+5000000000L)==paused,"Pause stops active timing");
         for (int key : new int[]{java.awt.event.KeyEvent.VK_DOWN,java.awt.event.KeyEvent.VK_DOWN,java.awt.event.KeyEvent.VK_SPACE,
                 java.awt.event.KeyEvent.VK_DOWN,java.awt.event.KeyEvent.VK_SPACE})
             tapKey(game,key);
         long stopped=session.getActiveDurationMillis(System.nanoTime());
-        check(game.isAbandoned(),"Quitting from the pause menu marks infinite run abandoned");
-        check(session.getActiveDurationMillis(System.nanoTime()+5000000000L)==stopped,"Quitting stops active timing");
-        check(!service.enemyDefeated("timing","late"),"Quitting invalidates active achievement events");
+        assertTrue(game.isAbandoned(),"Quitting from the pause menu marks infinite run abandoned");
+        assertTrue(session.getActiveDurationMillis(System.nanoTime()+5000000000L)==stopped,"Quitting stops active timing");
+        assertTrue(!service.enemyDefeated("timing","late"),"Quitting invalidates active achievement events");
         service.startRun("death"); RunSession deadSession=new RunSession("death");
         InfiniteGameScreen dead=new InfiniteGameScreen(new GameState(1,100,0,2,1),448,520,60,deadSession);
         dead.initialize(); set(dead,"inputDelay",Core.getCooldown(0)); call(dead,"update");
         long duration=deadSession.getActiveDurationMillis(System.nanoTime());
-        check(!dead.isAbandoned() && (Boolean)get(dead,"gameOver"),"natural death is eligible for completion");
-        check(deadSession.getActiveDurationMillis(System.nanoTime()+5000000000L)==duration,"end animation excluded");
+        assertTrue(!dead.isAbandoned() && (Boolean)get(dead,"gameOver"),"natural death is eligible for completion");
+        assertTrue(deadSession.getActiveDurationMillis(System.nanoTime()+5000000000L)==duration,"end animation excluded");
         RunRecord record=deadSession.finish(100,1,System.currentTimeMillis());
-        check(service.completeRun(record),"natural infinite death creates completed record");
+        assertTrue(service.completeRun(record),"natural infinite death creates completed record");
     }
     @SuppressWarnings("unchecked")
     private static void campaign(RecordsService service, String path) throws Exception {
@@ -140,7 +140,7 @@ public final class GameplayIntegrationTest {
         Set<Bullet> incoming = (Set<Bullet>)get(game,"bullets");
         incoming.add(BulletPool.getBullet(player.getPositionX()+4,player.getPositionY()+4,4));
         call(game,"manageCollisions");
-        check(events.isEmpty() && game.getGameState().getLivesRemaining()==3,
+        assertTrue(events.isEmpty() && game.getGameState().getLivesRemaining()==3,
                 path+" shield absorption is not an enemy defeat");
         player.setShieldActive(false);
         if (path.equals("bullet")) {
@@ -156,12 +156,12 @@ public final class GameplayIntegrationTest {
             special.setPositionX(player.getPositionX()); special.setPositionY(player.getPositionY());
             call(game,"manageBallContact"); call(game,"manageBallContact");
         }
-        check(events.size()==2, path+" reports exactly two enemy defeats");
-        check(new HashSet<String>(events).size()==2, path+" supplies distinct event IDs");
-        check(game.getGameState().getShipsDestroyed()==2, path+" preserves upstream kill totals");
+        assertTrue(events.size()==2, path+" reports exactly two enemy defeats");
+        assertTrue(new HashSet<String>(events).size()==2, path+" supplies distinct event IDs");
+        assertTrue(game.getGameState().getShipsDestroyed()==2, path+" preserves upstream kill totals");
         set(game,"levelFinished",true);
         call(game,"manageAnnihilatorBeam"); call(game,"manageCollisions");
-        check(events.size()==2,path+" does not count kills after the stage ends");
+        assertTrue(events.size()==2,path+" does not count kills after the stage ends");
     }
     @SuppressWarnings("unchecked")
     private static void infinite(RecordsService service) throws Exception {
@@ -179,17 +179,17 @@ public final class GameplayIntegrationTest {
         enemies.add(new ZigzagEnemyShip(100,100,DrawManager.SpriteType.EnemyShipA1,1));
         bullets.add(BulletPool.getBullet(104,104,-4));
         call(game,"manageCollisions"); call(game,"manageCollisions");
-        check(events.size()==1 && game.getGameState().getShipsDestroyed()==1,"infinite bullet kill is counted once");
+        assertTrue(events.size()==1 && game.getGameState().getShipsDestroyed()==1,"infinite bullet kill is counted once");
         enemies.add(new ZigzagEnemyShip(100,600,DrawManager.SpriteType.EnemyShipA1,1));
         call(game,"moveEnemies");
-        check(events.size()==1,"escaped infinite enemy does not count as defeated");
+        assertTrue(events.size()==1,"escaped infinite enemy does not count as defeated");
         Ship player=(Ship)get(game,"ship");
         enemies.add(new ZigzagEnemyShip(player.getPositionX(),player.getPositionY(),DrawManager.SpriteType.EnemyShipA1,1));
         call(game,"manageCollisions");
-        check(events.size()==1 && game.getGameState().getLivesRemaining()==2,"player contact loses life without awarding a defeat");
+        assertTrue(events.size()==1 && game.getGameState().getLivesRemaining()==2,"player contact loses life without awarding a defeat");
         set(game,"gameOver",true);
         enemies.add(new ZigzagEnemyShip(100,100,DrawManager.SpriteType.EnemyShipA1,1));
         bullets.add(BulletPool.getBullet(104,104,-4)); call(game,"manageCollisions");
-        check(events.size()==1,"infinite end animation cannot create more defeats");
+        assertTrue(events.size()==1,"infinite end animation cannot create more defeats");
     }
 }

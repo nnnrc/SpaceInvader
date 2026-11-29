@@ -1,5 +1,7 @@
 package entity;
 
+import org.junit.jupiter.api.Test;
+
 /** Deterministic checks for the timed player shield. */
 public final class PlayerStatusShieldTest {
 
@@ -33,29 +35,14 @@ public final class PlayerStatusShieldTest {
 		}
 	}
 
-	private PlayerStatusShieldTest() {
-	}
-
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
 	}
 
-	public static void main(final String[] args) {
-		checkDamageWithoutShield();
-		checkShieldAbsorbsDamage();
-		checkRemainingTime();
-		checkExpiry();
-		checkRefresh();
-		checkClearShield();
-		checkInputValidation();
-		checkRealClockShield();
-
-		System.out.println("Player shield checks passed.");
-	}
-
 	/** Without a shield, a hit still costs a life. */
-	private static void checkDamageWithoutShield() {
+	@Test
+	void checkDamageWithoutShield() {
 		PlayerStatus status = new FakeClockStatus(3, 3);
 		check(!status.isShieldActive(), "A new status has no shield");
 		check(status.takeDamage(1), "Damage applies without a shield");
@@ -63,7 +50,8 @@ public final class PlayerStatusShieldTest {
 	}
 
 	/** An active shield absorbs every damage source. */
-	private static void checkShieldAbsorbsDamage() {
+	@Test
+	void checkShieldAbsorbsDamage() {
 		PlayerStatus status = new FakeClockStatus(3, 3);
 		status.activateShield();
 		check(status.isShieldActive(), "The shield is active once granted");
@@ -79,7 +67,8 @@ public final class PlayerStatusShieldTest {
 	}
 
 	/** The remaining time counts down from the advertised duration. */
-	private static void checkRemainingTime() {
+	@Test
+	void checkRemainingTime() {
 		FakeClockStatus status = new FakeClockStatus(3, 3);
 		check(status.getShieldRemainingMillis() == 0,
 				"No shield means no remaining time");
@@ -96,7 +85,8 @@ public final class PlayerStatusShieldTest {
 	}
 
 	/** The shield lasts its full duration, then stops absorbing. */
-	private static void checkExpiry() {
+	@Test
+	void checkExpiry() {
 		FakeClockStatus status = new FakeClockStatus(3, 3);
 		status.activateShield();
 
@@ -116,7 +106,8 @@ public final class PlayerStatusShieldTest {
 	}
 
 	/** Re-activating restarts the full duration. */
-	private static void checkRefresh() {
+	@Test
+	void checkRefresh() {
 		FakeClockStatus status = new FakeClockStatus(3, 3);
 		status.activateShield();
 		status.advance(PlayerStatus.getShieldDuration() - 10);
@@ -133,7 +124,8 @@ public final class PlayerStatusShieldTest {
 	}
 
 	/** clearShield ends an active shield at once. */
-	private static void checkClearShield() {
+	@Test
+	void checkClearShield() {
 		PlayerStatus status = new FakeClockStatus(3, 3);
 		status.activateShield();
 		status.clearShield();
@@ -143,7 +135,8 @@ public final class PlayerStatusShieldTest {
 	}
 
 	/** Invalid damage and a dead player are handled before the shield. */
-	private static void checkInputValidation() {
+	@Test
+	void checkInputValidation() {
 		PlayerStatus status = new FakeClockStatus(1, 3);
 		check(!status.takeDamage(0), "Zero damage is ignored");
 		check(!status.takeDamage(-1), "Negative damage is ignored");
@@ -156,7 +149,8 @@ public final class PlayerStatusShieldTest {
 	}
 
 	/** The real game clock is wired up the same way. */
-	private static void checkRealClockShield() {
+	@Test
+	void checkRealClockShield() {
 		PlayerStatus status = new PlayerStatus(3, 3, true);
 		status.activateShield();
 		int remaining = status.getShieldRemainingMillis();

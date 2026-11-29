@@ -1,7 +1,9 @@
 package entity;
 
+import org.junit.jupiter.api.Test;
+
 /**
- * Standalone checks that the bonus shield of R5 lasts the three seconds the
+ * Checks that the bonus shield of R5 lasts the three seconds the
  * requirement promises, and that it ends on its own rather than on the first
  * hit.
  *
@@ -48,28 +50,17 @@ public final class PlayerStatusShieldDurationTest {
 		}
 	}
 
-	private PlayerStatusShieldDurationTest() {
-	}
-
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
-	}
-
-	public static void main(final String[] args) {
-		checkTheAdvertisedDurationIsThreeSeconds();
-		checkTheShieldLastsThreeSeconds();
-		checkTheRemainingTimeCountsDownFromThreeSeconds();
-		checkTheShieldOutlastsEveryHitInsideThreeSeconds();
-
-		System.out.println("Player shield duration checks passed.");
 	}
 
 	/**
 	 * The duration the HUD and the rest of the game read. R5 names three
 	 * seconds, so this is the number the requirement is judged on.
 	 */
-	private static void checkTheAdvertisedDurationIsThreeSeconds() {
+	@Test
+	void checkTheAdvertisedDurationIsThreeSeconds() {
 		check(PlayerStatus.getShieldDuration() == THREE_SECONDS,
 				"R5 promises a 3 second shield, but the game offers "
 						+ PlayerStatus.getShieldDuration() + " ms");
@@ -80,7 +71,8 @@ public final class PlayerStatusShieldDurationTest {
 	 * the boundary are checked, so a shield that is too short and one that
 	 * never ends are both caught.
 	 */
-	private static void checkTheShieldLastsThreeSeconds() {
+	@Test
+	void checkTheShieldLastsThreeSeconds() {
 		FakeClockStatus status = new FakeClockStatus();
 		check(status.activateShield(), "A shield-capable ship raises a shield");
 
@@ -100,7 +92,8 @@ public final class PlayerStatusShieldDurationTest {
 	}
 
 	/** The gauge the HUD reads starts at three seconds and counts down. */
-	private static void checkTheRemainingTimeCountsDownFromThreeSeconds() {
+	@Test
+	void checkTheRemainingTimeCountsDownFromThreeSeconds() {
 		FakeClockStatus status = new FakeClockStatus();
 		status.activateShield();
 
@@ -122,7 +115,8 @@ public final class PlayerStatusShieldDurationTest {
 	 * rather than on the first hit, so it has to survive a whole stream of
 	 * hits spread across those three seconds.
 	 */
-	private static void checkTheShieldOutlastsEveryHitInsideThreeSeconds() {
+	@Test
+	void checkTheShieldOutlastsEveryHitInsideThreeSeconds() {
 		FakeClockStatus status = new FakeClockStatus();
 		status.activateShield();
 

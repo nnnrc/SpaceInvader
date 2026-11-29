@@ -1,5 +1,7 @@
 package entity;
 
+import org.junit.jupiter.api.Test;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,27 +25,13 @@ public final class PlayerStatusSlowDebuffTest {
 		}
 	}
 
-	private PlayerStatusSlowDebuffTest() {
-	}
-
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
 	}
 
-	public static void main(final String[] args) {
-		checkShipMovementRates();
-		checkTankDirectionChanges();
-		checkDurationAndRefresh();
-		checkShieldImmunityAndCleansing();
-		checkDeadPlayerAndBaseSpeedChange();
-		checkCurrentSpeedOverrideAndBaseRestore();
-		checkShootingStatsAreUntouched();
-		checkSlowEventsMatchApplicationResults();
-		System.out.println("Player slow debuff checks passed.");
-	}
-
-	private static void checkSlowEventsMatchApplicationResults() {
+	@Test
+	void checkSlowEventsMatchApplicationResults() {
 		FakeClockStatus status = new FakeClockStatus(3, 3);
 		final List<PlayerStatusEvent> events =
 				new ArrayList<PlayerStatusEvent>();
@@ -78,7 +66,8 @@ public final class PlayerStatusSlowDebuffTest {
 				"Repeated updates do not duplicate the end event");
 	}
 
-	private static void checkShipMovementRates() {
+	@Test
+	void checkShipMovementRates() {
 		checkMovementRate(ShipType.STANDARD, 2, 1);
 		checkMovementRate(ShipType.SPEEDSTER, 4, 2);
 		checkChameleonMovementIsSlowed();
@@ -118,7 +107,8 @@ public final class PlayerStatusSlowDebuffTest {
 				type + " moves at half speed");
 	}
 
-	private static void checkTankDirectionChanges() {
+	@Test
+	void checkTankDirectionChanges() {
 		Ship tank = new Ship(100, 100, ShipType.TANK);
 		FakeClockStatus status = new FakeClockStatus(3, 5);
 		status.applySlow(tank);
@@ -134,7 +124,8 @@ public final class PlayerStatusSlowDebuffTest {
 				"Leftward movement cancels the matching rightward pixel");
 	}
 
-	private static void checkDurationAndRefresh() {
+	@Test
+	void checkDurationAndRefresh() {
 		Ship ship = new Ship(100, 100, ShipType.STANDARD);
 		FakeClockStatus status = new FakeClockStatus(3, 3);
 		check(status.applySlow(ship)
@@ -168,7 +159,8 @@ public final class PlayerStatusSlowDebuffTest {
 				"Normal STANDARD movement resumes after expiry");
 	}
 
-	private static void checkShieldImmunityAndCleansing() {
+	@Test
+	void checkShieldImmunityAndCleansing() {
 		FakeClockStatus status = new FakeClockStatus(3, 3);
 		Ship ship = new Ship(100, 100, ShipType.STANDARD);
 		status.activateShield();
@@ -191,7 +183,8 @@ public final class PlayerStatusSlowDebuffTest {
 				"Slow cleansing does not alter the B4 shield");
 	}
 
-	private static void checkDeadPlayerAndBaseSpeedChange() {
+	@Test
+	void checkDeadPlayerAndBaseSpeedChange() {
 		FakeClockStatus dead = new FakeClockStatus(1, 3);
 		dead.takeDamage(1);
 		check(dead.applySlow(new Ship(100, 100))
@@ -229,7 +222,8 @@ public final class PlayerStatusSlowDebuffTest {
 				"A base-speed change clears stale fractional movement");
 	}
 
-	private static void checkShootingStatsAreUntouched() {
+	@Test
+	void checkShootingStatsAreUntouched() {
 		Ship ship = new Ship(100, 100, ShipType.TANK);
 		ship.setShootingInterval(432);
 		ship.setBulletType(BulletType.MULTI);
@@ -243,7 +237,8 @@ public final class PlayerStatusSlowDebuffTest {
 				"Slow never changes the current bullet type");
 	}
 
-	private static void checkCurrentSpeedOverrideAndBaseRestore() {
+	@Test
+	void checkCurrentSpeedOverrideAndBaseRestore() {
 		Ship overriddenShip = new Ship(100, 100, ShipType.STANDARD);
 		FakeClockStatus overriddenStatus = new FakeClockStatus(3, 3);
 		overriddenStatus.applySlow(overriddenShip);

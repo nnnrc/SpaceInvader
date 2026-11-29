@@ -1,5 +1,7 @@
 package screen;
 
+import org.junit.jupiter.api.Test;
+
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Set;
@@ -10,26 +12,22 @@ import entity.Bullet;
 import entity.BulletPool;
 
 /**
- * Standalone checks that a bullet leaving the screen is retired whichever
+ * Checks that a bullet leaving the screen is retired whichever
  * way it leaves. An aimed enemy shot can travel almost horizontally, so the
  * vertical bounds alone are not enough.
  */
 public final class BulletCleanupTest {
-
-	private BulletCleanupTest() {
-	}
 
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
 	}
 
-	public static void main(final String[] args) throws Exception {
+	@Test
+	void offscreenBulletsAreRetired() throws Exception {
 		checkHorizontalShotIsRetired(4, "rightwards");
 		checkHorizontalShotIsRetired(-4, "leftwards");
 		checkBulletOnScreenIsKept();
-
-		System.out.println("Bullet cleanup checks passed.");
 	}
 
 	/**

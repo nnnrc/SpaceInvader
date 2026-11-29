@@ -1,3 +1,5 @@
+import org.junit.jupiter.api.Test;
+
 import java.lang.reflect.Field;
 import java.util.HashSet;
 import java.util.Set;
@@ -13,11 +15,8 @@ import entity.Ship;
 import entity.ShipType;
 import screen.GameScreen;
 
-/** Small standalone regression checks for the B2 ship-stat changes. */
+/** Small regression checks for the B2 ship-stat changes. */
 public final class PlayerStatSourceTest {
-
-	private PlayerStatSourceTest() {
-	}
 
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
@@ -192,7 +191,8 @@ public final class PlayerStatSourceTest {
 				"B1 does not apply damage after death");
 	}
 
-	public static void main(final String[] args) throws Exception {
+	@Test
+	void shipStatsAndBehaviorUseTheirConfiguredSources() throws Exception {
 		Ship ship = new Ship(100, 100);
 		check(ship.getSpeed() == 2, "Default ship speed");
 		check(ship.getBaseSpeed() == 2, "Default baseline ship speed");
@@ -262,7 +262,5 @@ public final class PlayerStatSourceTest {
 		checkShipTypesAndLives();
 		checkBulletPatterns();
 		checkPlayerLifeManagement();
-
-		System.out.println("Player stat source checks passed.");
 	}
 }

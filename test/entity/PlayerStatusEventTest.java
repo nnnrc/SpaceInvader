@@ -1,5 +1,7 @@
 package entity;
 
+import org.junit.jupiter.api.Test;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -72,9 +74,6 @@ public final class PlayerStatusEventTest {
 		}
 	}
 
-	private PlayerStatusEventTest() {
-	}
-
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
@@ -95,29 +94,9 @@ public final class PlayerStatusEventTest {
 						+ "]");
 	}
 
-	public static void main(final String[] args) {
-		checkDamageEvent();
-		checkBlockedDamageEvent();
-		checkLifeEvents();
-		checkShieldStartAndRefresh();
-		checkShieldExpiryOnUpdate();
-		checkShieldExpiryBeforeDamage();
-		checkShieldExpiryBeforeNewShield();
-		checkClearShieldEvent();
-		checkSlowStartRefreshAndExpiry();
-		checkSlowGettersAreReadOnlyAtExpiry();
-		checkSlowBlockAndShieldClear();
-		checkSlowEndsOnDeath();
-		checkExistingEventsSnapshotSlowState();
-		checkIgnoredChangesAreSilent();
-		checkEventPayload();
-		checkListenerRegistration();
-
-		System.out.println("Player status event checks passed.");
-	}
-
 	/** A hit that gets through is announced with the lives left. */
-	private static void checkDamageEvent() {
+	@Test
+	void checkDamageEvent() {
 		PlayerStatus status = new FakeClockStatus(3, 3);
 		Recorder recorder = new Recorder();
 		status.addListener(recorder);
@@ -132,7 +111,8 @@ public final class PlayerStatusEventTest {
 	}
 
 	/** A hit the shield absorbs is announced as its own kind. */
-	private static void checkBlockedDamageEvent() {
+	@Test
+	void checkBlockedDamageEvent() {
 		PlayerStatus status = new FakeClockStatus(3, 3);
 		status.activateShield();
 
@@ -149,7 +129,8 @@ public final class PlayerStatusEventTest {
 	}
 
 	/** A granted life is announced; one refused at the maximum is not. */
-	private static void checkLifeEvents() {
+	@Test
+	void checkLifeEvents() {
 		PlayerStatus status = new FakeClockStatus(2, 3);
 		Recorder recorder = new Recorder();
 		status.addListener(recorder);
@@ -165,7 +146,8 @@ public final class PlayerStatusEventTest {
 	}
 
 	/** The first shield starts, a second one refreshes. */
-	private static void checkShieldStartAndRefresh() {
+	@Test
+	void checkShieldStartAndRefresh() {
 		FakeClockStatus status = new FakeClockStatus(3, 3);
 		Recorder recorder = new Recorder();
 		status.addListener(recorder);
@@ -186,7 +168,8 @@ public final class PlayerStatusEventTest {
 	}
 
 	/** The frame tick announces an expired shield exactly once. */
-	private static void checkShieldExpiryOnUpdate() {
+	@Test
+	void checkShieldExpiryOnUpdate() {
 		FakeClockStatus status = new FakeClockStatus(3, 3);
 		status.activateShield();
 
@@ -213,7 +196,8 @@ public final class PlayerStatusEventTest {
 	}
 
 	/** The end of a shield is never announced after the hit that follows it. */
-	private static void checkShieldExpiryBeforeDamage() {
+	@Test
+	void checkShieldExpiryBeforeDamage() {
 		FakeClockStatus status = new FakeClockStatus(3, 3);
 		status.activateShield();
 
@@ -227,7 +211,8 @@ public final class PlayerStatusEventTest {
 	}
 
 	/** A shield taken after one expired reports the end before the start. */
-	private static void checkShieldExpiryBeforeNewShield() {
+	@Test
+	void checkShieldExpiryBeforeNewShield() {
 		FakeClockStatus status = new FakeClockStatus(3, 3);
 		status.activateShield();
 
@@ -240,7 +225,8 @@ public final class PlayerStatusEventTest {
 	}
 
 	/** clearShield announces the end, but only when a shield was up. */
-	private static void checkClearShieldEvent() {
+	@Test
+	void checkClearShieldEvent() {
 		PlayerStatus status = new FakeClockStatus(3, 3);
 		Recorder recorder = new Recorder();
 		status.addListener(recorder);
@@ -260,7 +246,8 @@ public final class PlayerStatusEventTest {
 	}
 
 	/** Slow lifecycle events carry one immutable state snapshot each. */
-	private static void checkSlowStartRefreshAndExpiry() {
+	@Test
+	void checkSlowStartRefreshAndExpiry() {
 		FakeClockStatus status = new FakeClockStatus(3, 3);
 		Recorder recorder = new Recorder();
 		status.addListener(recorder);
@@ -308,7 +295,8 @@ public final class PlayerStatusEventTest {
 	}
 
 	/** Reading expired slow state must not perform its transition or publish. */
-	private static void checkSlowGettersAreReadOnlyAtExpiry() {
+	@Test
+	void checkSlowGettersAreReadOnlyAtExpiry() {
 		FakeClockStatus status = new FakeClockStatus(3, 3);
 		Recorder recorder = new Recorder();
 		Ship ship = new Ship(100, 100);
@@ -336,7 +324,8 @@ public final class PlayerStatusEventTest {
 	}
 
 	/** A shield blocks new slow events and clears an active slow once. */
-	private static void checkSlowBlockAndShieldClear() {
+	@Test
+	void checkSlowBlockAndShieldClear() {
 		FakeClockStatus status = new FakeClockStatus(3, 3);
 		Recorder recorder = new Recorder();
 		status.addListener(recorder);
@@ -367,7 +356,8 @@ public final class PlayerStatusEventTest {
 	}
 
 	/** Losing the last life immediately ends slow after the damage event. */
-	private static void checkSlowEndsOnDeath() {
+	@Test
+	void checkSlowEndsOnDeath() {
 		FakeClockStatus status = new FakeClockStatus(1, 3);
 		Recorder recorder = new Recorder();
 		status.addListener(recorder);
@@ -386,7 +376,8 @@ public final class PlayerStatusEventTest {
 	}
 
 	/** Existing event kinds also carry the slow state at their creation time. */
-	private static void checkExistingEventsSnapshotSlowState() {
+	@Test
+	void checkExistingEventsSnapshotSlowState() {
 		FakeClockStatus status = new FakeClockStatus(2, 4);
 		Recorder recorder = new Recorder();
 		Ship ship = new Ship(100, 100);
@@ -426,7 +417,8 @@ public final class PlayerStatusEventTest {
 	}
 
 	/** Calls that change nothing send nothing. */
-	private static void checkIgnoredChangesAreSilent() {
+	@Test
+	void checkIgnoredChangesAreSilent() {
 		PlayerStatus status = new FakeClockStatus(1, 3);
 		Recorder recorder = new Recorder();
 		status.addListener(recorder);
@@ -447,7 +439,8 @@ public final class PlayerStatusEventTest {
 	}
 
 	/** Every event carries the whole player part of the HUD. */
-	private static void checkEventPayload() {
+	@Test
+	void checkEventPayload() {
 		FakeClockStatus status = new FakeClockStatus(2, 3);
 		Recorder recorder = new Recorder();
 		status.addListener(recorder);
@@ -467,7 +460,8 @@ public final class PlayerStatusEventTest {
 	}
 
 	/** Registration rules: no duplicates, no nulls, removal works. */
-	private static void checkListenerRegistration() {
+	@Test
+	void checkListenerRegistration() {
 		PlayerStatus status = new FakeClockStatus(3, 3);
 		final Recorder recorder = new Recorder();
 

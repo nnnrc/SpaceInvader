@@ -1,5 +1,9 @@
 package screen;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -7,9 +11,10 @@ import java.util.List;
 import engine.GameSettings;
 import engine.GameState;
 
-/** Standalone checks for wave list validation; no test framework is required. */
+/** Checks for wave list validation. */
 public final class GameScreenWavesTest {
-	public static void main(final String[] args) {
+	@Test
+	void waveListPreservesOrderAndRejectsInvalidInputs() {
 		final GameState state = new GameState(1, 0, 3, 0, 0);
 		final GameSettings first = new GameSettings(1, 1, 60, 2000);
 		final GameSettings second = new GameSettings(2, 1, 60, 2000);
@@ -21,7 +26,7 @@ public final class GameScreenWavesTest {
 
 		List<GameSettings> copy = GameScreen.copyWaves(input);
 		input.clear();
-		check(copy.size() == 2 && copy.get(0) == first && copy.get(1) == second,
+		assertTrue(copy.size() == 2 && copy.get(0) == first && copy.get(1) == second,
 				"Wave order or input isolation was not preserved");
 
 		expectInvalid(new Runnable() {
@@ -48,13 +53,6 @@ public final class GameScreenWavesTest {
 						448, 520, 60);
 			}
 		});
-		System.out.println("GameScreen wave list checks passed.");
-	}
-
-	private static void check(final boolean condition, final String message) {
-		if (!condition) {
-			throw new AssertionError(message);
-		}
 	}
 
 	private static void expectInvalid(final Runnable operation) {
@@ -66,6 +64,4 @@ public final class GameScreenWavesTest {
 		throw new AssertionError("Invalid wave list was accepted");
 	}
 
-	private GameScreenWavesTest() {
-	}
 }

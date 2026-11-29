@@ -1,5 +1,7 @@
 package screen;
 
+import org.junit.jupiter.api.Test;
+
 import java.lang.reflect.Field;
 
 import engine.GameSettings;
@@ -9,33 +11,20 @@ import entity.Ship;
 import entity.ShipType;
 
 /**
- * Standalone checks that every source of damage reaches the player through
+ * Checks that every source of damage reaches the player through
  * one path, so that a protection cannot apply to an enemy bullet and be
  * skipped by a boss bullet.
  */
 public final class PlayerDamagePathTest {
-
-	private PlayerDamagePathTest() {
-	}
 
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
 	}
 
-	public static void main(final String[] args) throws Exception {
-		checkUnprotectedHitCostsOneLife();
-		checkEnergyShieldStopsBossDamage();
-		checkChameleonHullStopsBossDamage();
-		checkTimedShieldStopsDamageAndEffects();
-		checkOverlappingBulletsCostOneLifeBetweenThem();
-		checkProtectionOutlastsTheStun();
-
-		System.out.println("Player damage path checks passed.");
-	}
-
 	/** Without a protection a hit costs exactly one life. */
-	private static void checkUnprotectedHitCostsOneLife() throws Exception {
+	@Test
+	void checkUnprotectedHitCostsOneLife() throws Exception {
 		GameScreen game = newGame();
 		PlayerStatus status = statusOf(game);
 
@@ -50,7 +39,8 @@ public final class PlayerDamagePathTest {
 	 * The collected Energy Shield lives on Ship. A boss bullet used to skip
 	 * this check entirely.
 	 */
-	private static void checkEnergyShieldStopsBossDamage() throws Exception {
+	@Test
+	void checkEnergyShieldStopsBossDamage() throws Exception {
 		// Only a shield-capable ship can hold the Energy Shield.
 		GameScreen game = newGame(ShipType.TANK);
 		PlayerStatus status = statusOf(game);
@@ -65,7 +55,8 @@ public final class PlayerDamagePathTest {
 	}
 
 	/** The Chameleon Hull makes the ship immune, bosses included. */
-	private static void checkChameleonHullStopsBossDamage() throws Exception {
+	@Test
+	void checkChameleonHullStopsBossDamage() throws Exception {
 		GameScreen game = newGame();
 		PlayerStatus status = statusOf(game);
 		shipOf(game).activateChameleonHull();
@@ -80,7 +71,8 @@ public final class PlayerDamagePathTest {
 	 * PlayerStatus owns the timed shield. When it refuses the damage, the
 	 * destruction effects must not run either.
 	 */
-	private static void checkTimedShieldStopsDamageAndEffects()
+	@Test
+	void checkTimedShieldStopsDamageAndEffects()
 			throws Exception {
 		// Only a shield-capable ship may raise one, so this case has to be
 		// played with the Heavy Tank rather than the default ship.
@@ -99,7 +91,8 @@ public final class PlayerDamagePathTest {
 	 * Several bullets can overlap the ship in the same frame. Only the first
 	 * accepted hit costs a life; the rest meet the recovery period.
 	 */
-	private static void checkOverlappingBulletsCostOneLifeBetweenThem()
+	@Test
+	void checkOverlappingBulletsCostOneLifeBetweenThem()
 			throws Exception {
 		GameScreen game = newGame();
 		PlayerStatus status = statusOf(game);
@@ -119,7 +112,8 @@ public final class PlayerDamagePathTest {
 	 * it was held at; without this margin the player would be hit there on the
 	 * very frame they regain control.
 	 */
-	private static void checkProtectionOutlastsTheStun() throws Exception {
+	@Test
+	void checkProtectionOutlastsTheStun() throws Exception {
 		GameScreen game = newGame();
 		PlayerStatus status = statusOf(game);
 		Ship ship = shipOf(game);

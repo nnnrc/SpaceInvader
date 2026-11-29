@@ -1,5 +1,7 @@
 package screen;
 
+import org.junit.jupiter.api.Test;
+
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -27,9 +29,10 @@ import level.LevelDefinition;
 import level.WaveDefinition;
 import records.RunSession;
 
-/** Standalone checks for level completion event publication. */
+/** Checks for level completion event publication. */
 public final class LevelCompletedEventTest {
-	public static void main(final String[] args) throws Exception {
+	@Test
+	void completionEventsArePublishedOnlyForClearedStages() throws Exception {
 		final int savedDifficulty = GameplayConfig.getDifficulty();
 		try {
 			clearPublishesOnce();
@@ -44,7 +47,6 @@ public final class LevelCompletedEventTest {
 		} finally {
 			GameplayConfig.setDifficulty(savedDifficulty);
 		}
-		System.out.println("Level completed event checks passed.");
 	}
 
 	private static void clearPublishesOnce() throws Exception {
@@ -251,6 +253,4 @@ public final class LevelCompletedEventTest {
 			throw new AssertionError(message);
 	}
 
-	private LevelCompletedEventTest() {
-	}
 }

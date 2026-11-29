@@ -1,11 +1,13 @@
 package entity;
 
+import org.junit.jupiter.api.Test;
+
 import engine.Cooldown;
 import engine.Core;
 import engine.DrawManager.SpriteType;
 
 /**
- * Standalone checks for the shooting cooldown R2 asks to be held per enemy
+ * Checks for the shooting cooldown R2 asks to be held per enemy
  * ship rather than per formation, so that enemies fire independently of
  * each other.
  *
@@ -20,30 +22,17 @@ public final class EnemyShootingCooldownTest {
 	/** Cooldown short enough to be waited out. */
 	private static final int SHORT_COOLDOWN = 10;
 
-	private EnemyShootingCooldownTest() {
-	}
-
 	private static void check(final boolean condition, final String message) {
 		if (!condition)
 			throw new AssertionError(message);
-	}
-
-	public static void main(final String[] args) throws Exception {
-		checkAnEnemyWithoutACooldownCannotShoot();
-		checkAnEnemyWithAnElapsedCooldownCanShoot();
-		checkFiringStartsTheCooldownAgain();
-		checkADestroyedEnemyCannotShoot();
-		checkTwoEnemiesFireOnTheirOwnCooldowns();
-		checkAnEnemyCanShootAgainOnceItsCooldownElapses();
-
-		System.out.println("Enemy shooting cooldown checks passed.");
 	}
 
 	/**
 	 * Only the bottom row of a formation is given a cooldown, so an enemy
 	 * without one must never fire.
 	 */
-	private static void checkAnEnemyWithoutACooldownCannotShoot() {
+	@Test
+	void checkAnEnemyWithoutACooldownCannotShoot() {
 		EnemyShip enemy = newEnemy();
 
 		check(enemy.getShootingCooldown() == null,
@@ -53,7 +42,8 @@ public final class EnemyShootingCooldownTest {
 	}
 
 	/** An enemy whose cooldown is over is ready to fire. */
-	private static void checkAnEnemyWithAnElapsedCooldownCanShoot() {
+	@Test
+	void checkAnEnemyWithAnElapsedCooldownCanShoot() {
 		EnemyShip enemy = newEnemy();
 		enemy.setShootingCooldown(Core.getCooldown(LONG_COOLDOWN));
 
@@ -62,7 +52,8 @@ public final class EnemyShootingCooldownTest {
 	}
 
 	/** Firing restarts the cooldown, so the same enemy cannot fire twice. */
-	private static void checkFiringStartsTheCooldownAgain() {
+	@Test
+	void checkFiringStartsTheCooldownAgain() {
 		EnemyShip enemy = newEnemy();
 		enemy.setShootingCooldown(Core.getCooldown(LONG_COOLDOWN));
 		check(enemy.canShoot(), "The enemy starts ready to shoot");
@@ -73,7 +64,8 @@ public final class EnemyShootingCooldownTest {
 	}
 
 	/** A destroyed enemy stops shooting, cooldown or not. */
-	private static void checkADestroyedEnemyCannotShoot() {
+	@Test
+	void checkADestroyedEnemyCannotShoot() {
 		EnemyShip enemy = newEnemy();
 		enemy.setShootingCooldown(Core.getCooldown(LONG_COOLDOWN));
 		check(enemy.canShoot(), "The enemy starts ready to shoot");
@@ -87,7 +79,8 @@ public final class EnemyShootingCooldownTest {
 	 * The point of R2: the cooldown belongs to the ship. One enemy firing
 	 * must leave the other one free to fire in the same frame.
 	 */
-	private static void checkTwoEnemiesFireOnTheirOwnCooldowns() {
+	@Test
+	void checkTwoEnemiesFireOnTheirOwnCooldowns() {
 		EnemyShip first = newEnemy();
 		EnemyShip second = newEnemy();
 		first.setShootingCooldown(Core.getCooldown(LONG_COOLDOWN));
@@ -110,7 +103,8 @@ public final class EnemyShootingCooldownTest {
 	}
 
 	/** Waiting out the cooldown makes an enemy ready again. */
-	private static void checkAnEnemyCanShootAgainOnceItsCooldownElapses()
+	@Test
+	void checkAnEnemyCanShootAgainOnceItsCooldownElapses()
 			throws Exception {
 		EnemyShip enemy = newEnemy();
 		Cooldown cooldown = Core.getCooldown(SHORT_COOLDOWN);
