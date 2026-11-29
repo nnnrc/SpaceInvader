@@ -16,19 +16,14 @@ selection and persistence; no second binding store is introduced.
 
 ## Regression checks
 
-From the repository root, in a fresh JVM:
+From the repository root, run:
 
 ```sh
-build_dir=$(mktemp -d)
-javac --release 8 -d "$build_dir" $(find src tests -name '*.java')
-java -Djava.awt.headless=true -cp "$build_dir:res" screen.InfiniteGameScreenControlsTest
-rm -rf "$build_dir"
+./gradlew test --tests screen.InfiniteGameScreenControlsTest
 ```
 
-The classpath separator above is for macOS/Linux; use `;` on Windows.
-
-The standalone test installs an in-memory preferences factory before any game
-settings are initialized. It does not overwrite the user's saved bindings.
+The JUnit test installs an in-memory preferences factory in a child JVM to
+keep saved player bindings isolated.
 It sends key events through the actual `InputManager` and checks default and
 remapped movement/fire, disabled old keys, both horizontal boundaries,
 destroyed-ship controls, and Escape exit.

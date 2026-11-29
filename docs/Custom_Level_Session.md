@@ -106,48 +106,39 @@ GameState customResult = customLevels.play();
 
 ## Checks and demo
 
-`test/engine/CustomLevelSessionTest.java` contains ten session checks, including
+`src/test/java/engine/CustomLevelSessionTest.java` contains ten session checks, including
 empty state, successful replacement, malformed/missing files, later-wave gameplay
 failure, expanded importer registry versus runtime support, changed settings,
 failed saves/player execution, and original-data preservation.
 
-`test/engine/CustomLevelSessionIntegrationTest.java` uses the real repository
+`src/test/java/engine/CustomLevelSessionIntegrationTest.java` uses the real repository
 sample, reader, writer, Core custom-run path, and GameScreen wave completion.
 It checks both sample formations, completes the two waves, verifies unchanged
 official unlocks, exports after playing, and reimports/exports without changing
 base data. To avoid GUI input/rendering, the test defeats enemies and invokes the
 same completion method used by the update loop. It is not a full visual playthrough.
 
-Run these classes with JUnit Jupiter 5. Both `test/` and the repository root must
-be on the runtime classpath for fixtures/sample, and `res/` for game resources.
-Production sources, the new tests, and the file demo compile with Java 8
-compatibility. The 72 relevant JUnit tests and three existing standalone model,
-wave-list, and Infinite Mode control checks passed. Existing source warnings
-are unrelated to this change. Audio playback is unavailable in the headless
-check environment; a real GUI pass remains with UI integration.
-
-For an optional visual check using actual JSON, run `manual.CustomLevelFileDemo`
-from `test/manual/CustomLevelFileDemo.java`. With no arguments it reads
-`examples/levels/campaign-stage-01.json` relative to the working directory.
-Optional arguments are `source.json` and a new `destination.json`. It plays at
-normal difficulty using existing configured controls. Export happens only when
-a destination argument is supplied; after play it exports the original and
-reimports it. The demo refuses an already-existing destination instead of asking
-for overwrite confirmation. It does not create a production menu entry.
-
-From the repository root on macOS/Linux:
+Run both session test classes from the repository root:
 
 ```sh
-build_dir=$(mktemp -d)
-javac --release 8 -encoding UTF-8 -d "$build_dir" $(find src -name '*.java') test/manual/CustomLevelFileDemo.java
-java -cp "$build_dir:res" manual.CustomLevelFileDemo
-rm -rf "$build_dir"
+./gradlew test --tests 'engine.CustomLevelSession*Test'
 ```
 
-Use `;` as the classpath separator on Windows. In IntelliJ, mark `test` as a Test
-Sources Root and keep `res` on the runtime classpath, then run the demo's `main`.
-The executable demo was compiled; its visual playthrough has not been performed
-by the automated checks.
+Gradle supplies the sample and game resources on the test classpath.
+
+For a visual check, pass the sample path to `manual.CustomLevelFileDemo` in a
+graphical desktop session:
+
+```sh
+./gradlew testClasses
+java -cp "build/classes/java/test:build/classes/java/main:build/resources/main" \
+  manual.CustomLevelFileDemo src/test/resources/examples/levels/campaign-stage-01.json
+```
+
+On Windows, use `.\gradlew.bat testClasses` and replace the classpath separators
+with semicolons. An optional second argument names a new destination JSON file.
+The demo exports the original definition after play and reimports it. Choose a
+destination that does not already exist.
 
 ## Suggested GitHub handoff comment
 

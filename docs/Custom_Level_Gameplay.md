@@ -103,7 +103,7 @@ future event/persistence integration; this change adds no achievement events.
 
 ## Verification and manual demo
 
-JUnit Jupiter checks live under `test/`:
+JUnit tests live under `src/test/java/`:
 
 - `entity.CustomFormationTest`: sparse coordinates/types/health, shooter promotion,
   inherited shooter cooldowns, bullet ownership, sparse HUD counts, explosion
@@ -116,26 +116,24 @@ JUnit Jupiter checks live under `test/`:
 - `engine.CustomLevelHandoffTest`: stub-reader handoff, official-looking IDs,
   unchanged campaign unlocks, and rejection before the active screen is changed.
 
-These 18 tests and the existing Core difficulty test passed in headless mode.
-Existing standalone model, wave-list, and Infinite Mode control checks also passed.
-Production code and these tests compile with Java 8 compatibility. Gameplay tests
-use muted audio in the headless environment; a visual playthrough is still manual.
-Tests invoke actual collision/progression methods without a rendered frame; they
-do not claim to exercise the entire rendering loop.
-
-An optional visual demo uses two in-memory custom waves, requiring no importer:
+Run the gameplay checks from the repository root:
 
 ```sh
-build_dir=$(mktemp -d)
-javac --release 8 -encoding UTF-8 -d "$build_dir" $(find src -name '*.java') test/manual/CustomLevelDemo.java
-java -cp "$build_dir:res" manual.CustomLevelDemo
-rm -rf "$build_dir"
+./gradlew test --tests entity.CustomFormationTest --tests engine.LevelGameplayAdapterTest \
+  --tests screen.CustomLevelGameScreenTest --tests engine.CustomLevelHandoffTest
 ```
 
-Run from the repository root in a graphical desktop session. On Windows use `;`
-as the runtime classpath separator. In an IDE, run `manual.CustomLevelDemo` with
-`src` and the demo compiled and `res` present on the classpath. The demo uses normal
-difficulty, existing configured controls, and a fresh session. Verify visible
+The tests exercise collision and progression methods. For a visual check, run
+the demo with two in-memory waves in a graphical desktop session:
+
+```sh
+./gradlew testClasses
+java -cp "build/classes/java/test:build/classes/java/main:build/resources/main" manual.CustomLevelDemo
+```
+
+On Windows, use `.\gradlew.bat testClasses` and replace the classpath separators
+with semicolons. In IntelliJ, run the demo's `main` in the Gradle project. The demo
+uses normal difficulty, existing configured controls, and a fresh session. Verify visible
 gaps/mixed enemies, two-hit enemies, wave order, and the final completion. It prints
 whether the stage cleared and whether the official unlock state stayed unchanged,
 then closes its window without saving a result. It does not parse JSON or expose

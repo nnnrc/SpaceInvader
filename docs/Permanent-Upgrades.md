@@ -8,9 +8,9 @@ The Shop's upper row sells three permanent upgrades in place of consumable items
 | Engine | +1 movement unit/update | +2 movement units/update | +3 movement units/update |
 | Reloader | 10% shorter shot interval | 20% shorter shot interval | 30% shorter shot interval |
 
-These are provisional balance values in [`PermanentUpgrade`](../src/currency/PermanentUpgrade.java). Bonuses are totals relative to the selected ship's original stats. The game uses lives, not a separate HP pool. Purchases apply to the next Campaign, persist across restarts, and remain in effect when moving between stages or restoring stats after temporary effects. Upgrades do not apply to Endless or custom levels.
+These are provisional balance values in [`PermanentUpgrade`](../src/main/java/currency/PermanentUpgrade.java). Bonuses are totals relative to the selected ship's original stats. The game uses lives, not a separate HP pool. Purchases apply to the next Campaign, persist across restarts, and remain in effect when moving between stages or restoring stats after temporary effects. Upgrades do not apply to Endless or custom levels.
 
-Campaign defeats award A/B/C enemies 10/15/20 Credits, bonus enemies 20, and either boss 50. Every defeat pays once. These rewards appear immediately in the HUD balance API and are settled and saved when the stage screen exits, even after a failed or interrupted stage. Amounts are defined in [`RewardSystem`](../src/currency/RewardSystem.java).
+Campaign defeats award A/B/C enemies 10/15/20 Credits, bonus enemies 20, and either boss 50. Every defeat pays once. These rewards appear immediately in the HUD balance API and are settled and saved when the stage screen exits, even after a failed or interrupted stage. Amounts are defined in [`RewardSystem`](../src/main/java/currency/RewardSystem.java).
 
 Campaign clears additionally award 50 Credits on Easy, 100 on Normal and 200 on Hard, using the difficulty captured for that stage. The clear bonus enters the balance only after the game screen and its end-of-stage delay finish. Failed stages and incomplete waves do not grant it. Custom levels and Infinite mode do not earn these Campaign rewards.
 
@@ -30,7 +30,7 @@ On macOS/Linux: `sh ./gradlew run`.
 2. Use Left/Right in the upper **Upgrades** row to select Hull, Engine or Reloader, then Space/Enter to buy the next level. Each new key press buys at most one level.
 3. Start a new Campaign to use the purchased bonuses. Exit and run the game again to check that purchased levels and the remaining balance are restored.
 
-The lower **Unlocks** row lists all three ships. Standard Ship and Heavy Tank remain free. Speedster starts locked and costs a provisional 200 Credits in [`ShopProducts`](../src/shop/ShopProducts.java). Buy it here, then select it in **Hangar > Choose ship**. Hangar blocks both keyboard and mouse selection until purchase. The `ship.speedster` unlock persists across restarts, and an existing saved unlock remains valid. The `shop.ShopPreview.main` helper retains separate sample unlocks with an isolated save.
+The lower **Unlocks** row lists all three ships. Standard Ship and Heavy Tank remain free. Speedster starts locked and costs a provisional 200 Credits in [`ShopProducts`](../src/main/java/shop/ShopProducts.java). Buy it here, then select it in **Hangar > Choose ship**. Hangar blocks both keyboard and mouse selection until purchase. The `ship.speedster` unlock persists across restarts, and an existing saved unlock remains valid. The `shop.ShopPreview.main` helper retains separate sample unlocks with an isolated save.
 
 ## Integration and checks
 

@@ -25,12 +25,13 @@ The Records page can be opened from the title menu and returns to it, preserving
 
 ## Verification
 
-Run the following commands from the game repository root:
+From the repository root on macOS or Linux, run:
 
-```powershell
-powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\build.ps1
-powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\test-records.ps1
+```sh
+./gradlew test --tests records.RecordsSmokeTest --tests records.GameplayIntegrationTest --tests screen.GameScreenWavesTest
 ```
+
+On Windows, use `.\gradlew.bat` with the same arguments.
 
 The records tests cover field validation, active-time accounting, duplicate completion handling, boundary conditions for all five achievements, ranking order and the ten-entry limit, recovery after restart, backup-recovery warnings, preservation of original files when recovery is unavailable, protection of the valid primary profile when backup writes fail, and event handling after a run has closed.
 

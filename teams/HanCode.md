@@ -68,9 +68,9 @@ Currency System. Our team is responsible for managing the in-game currency econo
 
 | Area | Implemented components | Remaining integration |
 | --- | --- | --- |
-| Shop | [ShopScreen](../src/screen/ShopScreen.java), [ShopController](../src/shop/ShopController.java), startup loading and Speedster purchase/Hangar access. Purchases report save failures separately and allow a save-only retry. | Review the provisional Speedster price. |
+| Shop | [ShopScreen](../src/main/java/screen/ShopScreen.java), [ShopController](../src/main/java/shop/ShopController.java), startup loading and Speedster purchase/Hangar access. Purchases report save failures separately and allow a save-only retry. | Review the provisional Speedster price. |
 | Permanent upgrades | HanCode implements [Hull, Engine and Reloader](../docs/Permanent-Upgrades.md) in the upper Shop row. Three purchase levels persist and apply to subsequent Campaign runs. | Review provisional prices and bonuses. |
-| Rewards | [CampaignRewards](../src/engine/CampaignRewards.java) connects typed defeats and Campaign clear bonuses, while [EndlessRewards](../src/engine/EndlessRewards.java) grants 1 Credit per defeat without a clear or difficulty bonus. Both integrate with the shared Credits balance, HUD API, settlement, saving and retry handling. | Review reward balance through playtesting. |
-| HUD | Campaign and Endless HUDs display the shared Credits total, including pending defeat rewards, through [AssetHudSnapshot](../src/hud/AssetHudSnapshot.java). | None for Credits display. |
+| Rewards | [CampaignRewards](../src/main/java/engine/CampaignRewards.java) connects typed defeats and Campaign clear bonuses, while [EndlessRewards](../src/main/java/engine/EndlessRewards.java) grants 1 Credit per defeat without a clear or difficulty bonus. Both integrate with the shared Credits balance, HUD API, settlement, saving and retry handling. | Review reward balance through playtesting. |
+| HUD | Campaign and Endless HUDs display the shared Credits total, including pending defeat rewards, through [AssetHudSnapshot](../src/main/java/hud/AssetHudSnapshot.java). | None for Credits display. |
 
 The production catalog contains the three permanent stat upgrades and all three ships. Speedster requires a 200-Credit purchase; Standard Ship and Heavy Tank remain free. Hangar uses the catalog and saved ownership for access. Separate unlock samples remain in tests and previews. Consumable purchasing and use services have been removed, while legacy save quantities are retained for compatibility.

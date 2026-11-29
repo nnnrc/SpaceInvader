@@ -76,20 +76,15 @@ playability. The shared models and exporter are used without modification.
 
 ## Checks
 
-Tests use the existing `test/level/` directory. From the repository root, with
-the JUnit Platform Console Standalone jar available as `junit_jar`:
+From the repository root, run:
 
 ```sh
-build_dir=$(mktemp -d)
-javac --release 8 -encoding UTF-8 -cp "$junit_jar" -d "$build_dir" \
-  src/level/*.java test/level/*.java
-java -jar "$junit_jar" execute --class-path "$build_dir:test:." \
-  --scan-class-path --disable-banner
+./gradlew test --tests 'level.JsonLevelReader*' --tests level.JsonLevelRoundTripTest
 ```
 
-Both `test/` and the repository root must be on the runtime classpath for the
-fixtures and existing sample. `JsonLevelRoundTripTest` uses the exporter merged
-in #27 directly. It checks model -> export -> import, repository sample ->
+Gradle adds the fixtures and sample from `src/test/resources/` to the test classpath.
+`JsonLevelRoundTripTest` uses the exporter merged in #27. It checks
+model -> export -> import, repository sample ->
 import -> export -> import, and the existing export fixture with explicit
 policy overrides for its custom identifier and large numeric values.
 
@@ -99,6 +94,4 @@ late validation failure leaving the caller's previous definition untouched.
 These are file/model checks; the complete file-selection-to-gameplay flow is
 outside this implementation and has not been tested here.
 
-Production additions use Java 7 APIs and syntax. Verification uses JDK 23 with
-`--release 8`, because that compiler no longer supports a Java 7 target. JUnit
-tests require Java 8 or later; execution on a Java 7 runtime is not verified.
+The original importer used Java 7 APIs and syntax. See [Building and testing](BUILDING.md) for the current JDK and Gradle setup.

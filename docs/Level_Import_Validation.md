@@ -51,20 +51,13 @@ compatibility check; these classes have no game-state or filesystem side effects
 
 ## Checks
 
-The JUnit 5 tests are in the existing `test/level/` location. With the JUnit
-Platform Console Standalone jar available as `junit_jar`:
+The tests live under `src/test/java/level/`. From the repository root, run:
 
 ```sh
-build_dir=$(mktemp -d)
-javac --release 8 -encoding UTF-8 -cp "$junit_jar" -d "$build_dir" \
-  src/level/*.java test/level/*.java
-java -jar "$junit_jar" execute --class-path "$build_dir" \
-  --select-class level.LevelImportPolicyTest \
-  --select-class level.LevelValidatorTest
+./gradlew test --tests level.LevelImportPolicyTest --tests level.LevelValidatorTest
 ```
 
 The tests cover defaults, caller overrides, immutable policy state, invalid
 configuration, exact boundaries, unsupported enemies, Unicode, field paths,
 and unchanged sparse definition data. Production additions use Java 7 APIs and
-syntax; the JUnit tests require Java 8 or later. Import/export round trips and
-gameplay integration are separate checks, not supplied by this validator.
+syntax. Import/export round trips and gameplay integration are covered by separate tests.

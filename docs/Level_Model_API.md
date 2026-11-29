@@ -116,13 +116,10 @@ LevelWriter writer = new JsonLevelWriter();
 
 ## Reproducible model checks
 
-From the repository root, with a JDK supporting `--release 8`:
+From the repository root, run:
 
 ```sh
-build_dir=$(mktemp -d)
-javac --release 8 -d "$build_dir" src/level/*.java tests/level/*.java
-java -cp "$build_dir" level.LevelModelTest
-rm -rf "$build_dir"
+./gradlew test --tests level.LevelModelTest
 ```
 
 The checks cover input/output mutation isolation, multiple-wave order, mixed
