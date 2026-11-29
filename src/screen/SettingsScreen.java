@@ -27,6 +27,11 @@ public class SettingsScreen extends Screen {
     private int lastHoveredOption = -1;
     /** Starts true so a click held from the previous screen is ignored. */
     private boolean wasMousePressed = true;
+    /**
+     * Starts true so an Esc still held from the previous screen (for example
+     * when leaving Audio or Controls with Esc) does not also close this menu.
+     */
+    private boolean wasEscapeDown = true;
     /** Whether the menu was opened during a game, from the pause menu. */
     private final boolean inGame;
     /** Options shown, in order. */
@@ -95,6 +100,17 @@ public class SettingsScreen extends Screen {
             return;
         }
 
+        // Esc goes back only when it is pressed again, not while it is held.
+        boolean escapeDown = inputManager.isKeyDown(KeyEvent.VK_ESCAPE);
+        boolean newEscapePress = escapeDown && !this.wasEscapeDown;
+        this.wasEscapeDown = escapeDown;
+        if (newEscapePress && this.inputDelay.checkFinished()) {
+            AudioManager.playSFX("audio/sfx/menu_back.wav");
+            this.returnCode = 1;
+            this.isRunning = false;
+            return;
+        }
+
         if (!this.selectionCooldown.checkFinished()
                 || !this.inputDelay.checkFinished()) {
             return;
@@ -114,10 +130,6 @@ public class SettingsScreen extends Screen {
             AudioManager.playSFX("audio/sfx/menu_move.wav");
         } else if (inputManager.isKeyDown(KeyEvent.VK_SPACE)) {
             confirmSelectedOption();
-        } else if (inputManager.isKeyDown(KeyEvent.VK_ESCAPE)) {
-            AudioManager.playSFX("audio/sfx/menu_back.wav");
-            this.returnCode = 1;
-            this.isRunning = false;
         }
     }
 
