@@ -77,11 +77,13 @@ class CustomFormationTest {
     void speedUsesOccupiedCellsRatherThanGridCapacity() throws Exception {
         EnemyShipFormation formation = formation();
         formation.update();
-        assertEquals(70, field(formation, "movementSpeed"));
+        assertEquals(1.0, (double) field(formation, "speedUp"), 1e-9);
         EnemyShip killed = formation.iterator().next();
         formation.destroy(killed);
         formation.update();
-        assertEquals(36, field(formation, "movementSpeed")); // floor((2/3)^2 * 60) + 10
+        // 1 of the 3 occupied cells defeated, not 1 of the grid's cells.
+        assertEquals(1.0 + (EnemyShipFormation.MAX_SPEED_UP - 1.0) / 3,
+                (double) field(formation, "speedUp"), 1e-9);
     }
 
     @Test
