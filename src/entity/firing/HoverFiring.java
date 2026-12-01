@@ -2,7 +2,10 @@ package entity.firing;
 
 import entity.movement.HoverMovement;
 
-/** Fires the shots a hovering enemy schedules, on top of another firing. */
+/**
+ * While the enemy hovers, fires only the shots it schedules, so one hover is
+ * always the same number of shots. Otherwise uses another firing.
+ */
 public final class HoverFiring implements EnemyFiring {
 
     private final HoverMovement hover;
@@ -10,7 +13,7 @@ public final class HoverFiring implements EnemyFiring {
 
     /**
      * @param hover       Movement of the same enemy, which schedules the shots.
-     * @param otherFiring Firing the enemy also uses.
+     * @param otherFiring Firing used while the enemy is not hovering.
      */
     public HoverFiring(final HoverMovement hover,
                        final EnemyFiring otherFiring) {
@@ -20,6 +23,9 @@ public final class HoverFiring implements EnemyFiring {
 
     @Override
     public boolean shouldFire() {
-        return this.hover.isShotFrame() || this.otherFiring.shouldFire();
+        if (this.hover.isHovering()) {
+            return this.hover.isShotFrame();
+        }
+        return this.otherFiring.shouldFire();
     }
 }
