@@ -1,9 +1,9 @@
 package entity.movement;
 
 /**
- * Falls a set distance, stops and slides towards the player while firing a
- * few shots, then keeps falling. Counts frames instead of time, so pausing
- * the game also pauses the hover.
+ * Falls a set distance, stops and slides towards the player for a while,
+ * then keeps falling. Counts frames instead of time, so pausing the game also
+ * pauses the hover. Also tells on which hover frames the enemy should fire.
  */
 public final class HoverMovement implements EnemyMovement {
 
@@ -19,7 +19,8 @@ public final class HoverMovement implements EnemyMovement {
     private final FallStep fallStep = new FallStep();
     private int fallen;
     private int hoverFrame;
-    private boolean fires;
+    private boolean hovering;
+    private boolean shotFrame;
 
     public HoverMovement(final int fallSpeed) {
         this.fallSpeed = fallSpeed * FALL_SPEED_SCALE;
@@ -27,21 +28,34 @@ public final class HoverMovement implements EnemyMovement {
 
     @Override
     public Step next(final int targetOffsetX) {
-        boolean hovering = this.fallen >= HOVER_DISTANCE
+        this.hovering = this.fallen >= HOVER_DISTANCE
                 && this.hoverFrame < HOVER_FRAMES;
-        if (hovering) {
+        if (this.hovering) {
             this.hoverFrame++;
-            this.fires = this.hoverFrame % FIRE_INTERVAL == 0;
+            this.shotFrame = this.hoverFrame % FIRE_INTERVAL == 0;
             return new Step(Integer.signum(targetOffsetX), 0);
         }
-        this.fires = false;
+        this.shotFrame = false;
         int dy = this.fallStep.next(this.fallSpeed);
         this.fallen += dy;
         return new Step(0, dy);
     }
 
-    @Override
-    public boolean firesThisFrame() {
-        return this.fires;
+    /**
+     * Whether the enemy was stopped on the frame just moved.
+     *
+     * @return True while hovering.
+     */
+    public boolean isHovering() {
+        return this.hovering;
+    }
+
+    /**
+     * Whether the frame just moved is one of the scheduled hover shots.
+     *
+     * @return True on a shot frame.
+     */
+    public boolean isShotFrame() {
+        return this.shotFrame;
     }
 }

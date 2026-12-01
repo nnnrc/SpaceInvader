@@ -7,6 +7,7 @@ import currency.PlayerAssetsState;
 import currency.PurchaseResult;
 import entity.Bullet;
 import entity.BulletPool;
+import entity.EndlessEnemyFactory;
 import entity.Ship;
 import entity.ZigzagEnemyShip;
 import event.DefeatedEnemyType;
@@ -147,11 +148,11 @@ class EndlessRewardIntegrationTest {
         Core.runEndless(screen("removal"), endless, current -> {
             current.initialize();
             List<ZigzagEnemyShip> enemies = enemies(current);
-            enemies.add(new ZigzagEnemyShip(100, 600, DrawManager.SpriteType.EnemyShipA1, 1));
+            enemies.add(EndlessEnemyFactory.create(100, 600, DrawManager.SpriteType.EnemyShipA1, 1));
             call(current, "moveEnemies");
             assertTrue(enemies.isEmpty());
             Ship ship = (Ship) get(current, "ship");
-            enemies.add(new ZigzagEnemyShip(ship.getPositionX(), ship.getPositionY(),
+            enemies.add(EndlessEnemyFactory.create(ship.getPositionX(), ship.getPositionY(),
                     DrawManager.SpriteType.EnemyShipA1, 1));
             call(current, "manageCollisions");
             assertEquals(0, current.getGameState().getShipsDestroyed());
@@ -235,7 +236,7 @@ class EndlessRewardIntegrationTest {
     }
 
     private static void killEnemy(InfiniteGameScreen screen) {
-        ZigzagEnemyShip enemy = new ZigzagEnemyShip(100, 100, DrawManager.SpriteType.EnemyShipA1, 1);
+        ZigzagEnemyShip enemy = EndlessEnemyFactory.create(100, 100, DrawManager.SpriteType.EnemyShipA1, 1);
         enemies(screen).add(enemy);
         bullets(screen, "bullets").add(BulletPool.getBullet(104, 104, -4, Bullet.Owner.PLAYER));
         call(screen, "manageCollisions");

@@ -27,6 +27,7 @@ import engine.DrawManager.SpriteType;
 import engine.GameState;
 import entity.Bullet;
 import entity.BulletPool;
+import entity.EndlessEnemyFactory;
 import entity.Entity;
 import entity.Ship;
 import entity.ShipType;
@@ -50,7 +51,6 @@ public class InfiniteGameScreen extends Screen {
 	private static final int MAXIMUM_FALL_SPEED = 3;
 	private static final int SCREEN_CHANGE_INTERVAL = 1500;
 	private static final int ENEMY_BULLET_SPEED = 4;
-	private static final double ENEMY_FIRE_CHANCE = 0.003;
 
 	private int getEnemyBulletSpeed() {
 		return (int) DifficultyAdjustWhilePlaying.getInstance().adjustEnemyBulletSpeed(ENEMY_BULLET_SPEED);
@@ -244,7 +244,7 @@ public class InfiniteGameScreen extends Screen {
 		int fallSpeed = Math.min(MAXIMUM_FALL_SPEED,
 				1 + this.shipsDestroyed / KILLS_PER_SPEED_UP);
 
-		this.enemies.add(new ZigzagEnemyShip(positionX,
+		this.enemies.add(EndlessEnemyFactory.create(positionX,
 				SEPARATION_LINE_HEIGHT, spriteType, fallSpeed));
 
 		int interval = Math.max(MINIMUM_SPAWN_INTERVAL, INITIAL_SPAWN_INTERVAL
@@ -267,8 +267,7 @@ public class InfiniteGameScreen extends Screen {
 
 	private void shootEnemies() {
 		for (ZigzagEnemyShip enemy : this.enemies) {
-			if (enemy.firesThisFrame()
-					|| Math.random() < ENEMY_FIRE_CHANCE) {
+			if (enemy.shouldFire()) {
 				this.enemyBullets.add(BulletPool.getBullet(
 						enemy.getPositionX() + enemy.getWidth() / 2,
 						enemy.getPositionY() + enemy.getHeight(),

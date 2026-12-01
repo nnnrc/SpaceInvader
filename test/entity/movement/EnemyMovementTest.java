@@ -2,23 +2,11 @@ package entity.movement;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import engine.DrawManager.SpriteType;
 import org.junit.jupiter.api.Test;
 
 class EnemyMovementTest {
-
-    @Test
-    void eachEnemyTypeGetsItsOwnMovement() {
-        assertInstanceOf(ZigzagMovement.class,
-                EnemyMovement.forSprite(SpriteType.EnemyShipA1, 1));
-        assertInstanceOf(DiveMovement.class,
-                EnemyMovement.forSprite(SpriteType.EnemyShipB1, 1));
-        assertInstanceOf(HoverMovement.class,
-                EnemyMovement.forSprite(SpriteType.EnemyShipC1, 1));
-    }
 
     @Test
     void zigzagStaysWithinItsAmplitudeWhileFalling() {
@@ -54,21 +42,24 @@ class EnemyMovementTest {
         HoverMovement hover = new HoverMovement(3);
         int fallen = 0;
         while (fallen < HoverMovement.HOVER_DISTANCE) {
-            assertFalse(hover.firesThisFrame());
+            assertFalse(hover.isShotFrame());
             fallen += hover.next(0).dy();
+            assertFalse(hover.isHovering());
         }
 
         int shots = 0;
         for (int frame = 0; frame < HoverMovement.HOVER_FRAMES; frame++) {
             assertEquals(new EnemyMovement.Step(0, 0), hover.next(0));
-            if (hover.firesThisFrame()) {
+            assertTrue(hover.isHovering());
+            if (hover.isShotFrame()) {
                 shots++;
             }
         }
         assertEquals(HoverMovement.HOVER_FRAMES / HoverMovement.FIRE_INTERVAL, shots);
 
         assertTrue(hover.next(0).dy() > 0);
-        assertFalse(hover.firesThisFrame());
+        assertFalse(hover.isHovering());
+        assertFalse(hover.isShotFrame());
     }
 
     @Test

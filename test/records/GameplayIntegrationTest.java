@@ -176,19 +176,19 @@ public final class GameplayIntegrationTest {
                     @Override
                     public void onEvent(final event.EnemyDefeatedEvent e) { events.add(e.getEventId()); }
                 });
-        enemies.add(new ZigzagEnemyShip(100,100,DrawManager.SpriteType.EnemyShipA1,1));
+        enemies.add(EndlessEnemyFactory.create(100,100,DrawManager.SpriteType.EnemyShipA1,1));
         bullets.add(BulletPool.getBullet(104,104,-4));
         call(game,"manageCollisions"); call(game,"manageCollisions");
         check(events.size()==1 && game.getGameState().getShipsDestroyed()==1,"infinite bullet kill is counted once");
-        enemies.add(new ZigzagEnemyShip(100,600,DrawManager.SpriteType.EnemyShipA1,1));
+        enemies.add(EndlessEnemyFactory.create(100,600,DrawManager.SpriteType.EnemyShipA1,1));
         call(game,"moveEnemies");
         check(events.size()==1,"escaped infinite enemy does not count as defeated");
         Ship player=(Ship)get(game,"ship");
-        enemies.add(new ZigzagEnemyShip(player.getPositionX(),player.getPositionY(),DrawManager.SpriteType.EnemyShipA1,1));
+        enemies.add(EndlessEnemyFactory.create(player.getPositionX(),player.getPositionY(),DrawManager.SpriteType.EnemyShipA1,1));
         call(game,"manageCollisions");
         check(events.size()==1 && game.getGameState().getLivesRemaining()==2,"player contact loses life without awarding a defeat");
         set(game,"gameOver",true);
-        enemies.add(new ZigzagEnemyShip(100,100,DrawManager.SpriteType.EnemyShipA1,1));
+        enemies.add(EndlessEnemyFactory.create(100,100,DrawManager.SpriteType.EnemyShipA1,1));
         bullets.add(BulletPool.getBullet(104,104,-4)); call(game,"manageCollisions");
         check(events.size()==1,"infinite end animation cannot create more defeats");
     }
