@@ -16,6 +16,7 @@ import entity.item.ShieldItem;
 import engine.Cooldown;
 import engine.CampaignUpgrades;
 import engine.Core;
+import engine.GameClock;
 import engine.GameSettings;
 import engine.GameState;
 import engine.GameplayConfig;
@@ -68,6 +69,9 @@ import entity.item.AnnihilatorItem;
 import entity.item.BuffHud;
 import entity.item.ClusterGrenadeItem;
 import entity.item.TwinCanon;
+import java.awt.Color;
+import entity.FloatingText;
+import entity.item.Item;
 
 /**
  * Implements the game screen, where the action happens.
@@ -84,6 +88,12 @@ public class GameScreen extends Screen {
     private static final int LIFE_SCORE = 100;
     /** Time from finishing the level to screen change. */
     private static final int SCREEN_CHANGE_INTERVAL = 1500;
+	/** Bonus score for clearing a stage without losing a life. */
+	static final int PERFECT_CLEAR_BONUS = 300;
+	/** Label shown when the Perfect Clear bonus is given. */
+	static final String PERFECT_CLEAR_LABEL = "PERFECT! +" + PERFECT_CLEAR_BONUS;
+	/** Start of the label shown when the boss no-damage bonus is given. */
+	static final String NO_DAMAGE_LABEL = "NO DAMAGE!";
 	/** Average time between falling obstacle spawns, in milliseconds. */
 	private static final int FALLING_OBSTACLE_INTERVAL = 17500;
 	/** Spawn interval varies from fifteen to twenty seconds. */
@@ -198,6 +208,10 @@ public class GameScreen extends Screen {
     /** Current score. */
     private int score;
 	private final FloatingScoreHud floatingScoreHud = new FloatingScoreHud();
+    /** Active floating popups for earned score and collected items. */
+    private final List<FloatingText> floatingTexts = new ArrayList<FloatingText>();
+    /** Timestamp of the previous floating popup update, in nanoseconds. */
+    private long lastFloatingTextUpdateNanos = System.nanoTime();
     /** Player lives left. */
 	private PlayerStatus playerStatus;
 	/** State of the debug shield key on the previous frame. */
@@ -212,6 +226,12 @@ public class GameScreen extends Screen {
     private boolean stageCleared;
     /** Checks if the level is finished. */
     private boolean levelFinished;
+	/** Whether a life was lost in this stage, for the Perfect Clear bonus. */
+	private final LifeLossTracker stageLifeLoss = new LifeLossTracker();
+	/** Whether a life was lost since the boss appeared, for its bonus. */
+	private final LifeLossTracker bossLifeLoss = new LifeLossTracker();
+	/** Boss defeated in this frame, waiting for its no-damage check. */
+	private Boss bossDefeatedThisFrame;
     /** Checks if a bonus life is received. */
     private boolean bonusLife;
     /** Orbital Annihilator (Doomsday Laser), only available on level 7. */
@@ -419,6 +439,8 @@ public class GameScreen extends Screen {
             final ShipType shipType, final RunSession runSession,
             final CampaignUpgrades campaignUpgrades) {
         super(width, height, fps);
+        // A new stage always starts with the game clock running.
+        GameClock.reset();
         if (campaignUpgrades == null) {
             throw new IllegalArgumentException("Campaign upgrades cannot be null.");
         }
@@ -494,6 +516,13 @@ public class GameScreen extends Screen {
 		this.ship.setBaseColor(ShipCustomization.getColor());
         this.itemManager = new ItemManager(this.height);
 
+        this.floatingTexts.clear();
+        this.lastFloatingTextUpdateNanos = System.nanoTime();
+        this.itemManager.setPickupListener(item -> {
+            String label = getItemPickupLabel(item);
+            onItemCollected(item.getPositionX(), item.getPositionY(), label);
+        });
+
         this.shieldDroppedThisLevel = false;
         this.chameleonDroppedThisLevel = false;
         this.hyperfireDroppedThisLevel = false;
@@ -510,6 +539,8 @@ public class GameScreen extends Screen {
 
 		this.bonusEnemyManager = new BonusEnemyManager();
 		this.screenFinishedCooldown = Core.getCooldown(SCREEN_CHANGE_INTERVAL);
+		// Every stage is a new chance at the Perfect Clear bonus.
+		this.stageLifeLoss.start();
         this.bullets = new HashSet<Bullet>();
 		this.fallingObstacles = new HashSet<FallingObstacle>();
 		this.fallingObstacleCooldown = Core.getVariableCooldown(
@@ -552,7 +583,7 @@ public class GameScreen extends Screen {
 		this.bossExplosionCooldown = Core.getCooldown(BOSS_EXPLOSION_TIME);
 
         // Special input delay / countdown.
-        this.gameStartTime = System.currentTimeMillis();
+        this.gameStartTime = GameClock.now();
         this.inputDelay = Core.getCooldown(INPUT_DELAY);
         this.inputDelay.reset();
 
@@ -688,12 +719,12 @@ public class GameScreen extends Screen {
                     if (!this.annihilator.isReady()) {
                         this.spaceHeldSince = 0;
                     } else if (this.spaceHeldSince == 0) {
-                        this.spaceHeldSince = System.currentTimeMillis();
+                        this.spaceHeldSince = GameClock.now();
                     }
 
                     if (this.spaceHeldSince != 0
                             && this.level == OrbitalAnnihilator.REQUIRED_LEVEL
-							&& System.currentTimeMillis() - this.spaceHeldSince >= ANNIHILATOR_HOLD_TIME) {
+							&& GameClock.now() - this.spaceHeldSince >= ANNIHILATOR_HOLD_TIME) {
                         this.annihilator.trigger();
 						// Charging stops the ship shooting, so a burst that
 						// is still owed is dropped rather than fired when
@@ -775,8 +806,17 @@ public class GameScreen extends Screen {
         if (this.annihilator.isFiring())
             manageAnnihilatorBeam();
 
+		// After every collision of the frame, so that a hit in the same
+		// frame as the boss's defeat still cancels the no-damage bonus.
+		checkBossNoDamageBonus();
+
         cleanBullets();
         this.particleSystem.update();
+        long nowNanos = System.nanoTime();
+        double deltaSeconds = Math.min(0.1,
+                Math.max(0.0, (nowNanos - this.lastFloatingTextUpdateNanos) / 1_000_000_000.0));
+        this.lastFloatingTextUpdateNanos = nowNanos;
+        updateFloatingTexts(deltaSeconds);
         draw();
 
         advanceStageIfReady();
@@ -803,6 +843,7 @@ public class GameScreen extends Screen {
                     AudioManager.playSFX("audio/sfx/level_clear.wav");
                     this.screenFinishedCooldown.reset();
                     this.logger.info("Stage " + this.level + " cleared.");
+                    awardPerfectClearBonus();
                     publishLevelCompleted();
 
                     // Notify the difficulty adjustment system when a level is cleared.
@@ -824,6 +865,20 @@ public class GameScreen extends Screen {
 			return;
 		this.recordsEvents.publish(
 				new LevelCompletedEvent(this.level, this.difficulty));
+	}
+
+	/**
+	 * Gives the Perfect Clear bonus when the stage was cleared without losing
+	 * a life, and shows it until the screen changes.
+	 */
+	private void awardPerfectClearBonus() {
+		if (!this.stageLifeLoss.isFlawless())
+			return;
+		this.score += PERFECT_CLEAR_BONUS;
+		this.floatingScoreHud.showLabel(PERFECT_CLEAR_LABEL, this.width / 2,
+				this.height / 2, SCREEN_CHANGE_INTERVAL);
+		this.logger.info("Perfect Clear on stage " + this.level + ", +"
+				+ PERFECT_CLEAR_BONUS + " points.");
 	}
 
     /**
@@ -924,6 +979,8 @@ public class GameScreen extends Screen {
 
         drawManager.drawFloatingScores(floatingScoreHud, this);
 
+        drawManager.drawFloatingTexts(this.floatingTexts);
+
 		// Interface.
 		drawManager.drawScore(this, this.score);
 		drawManager.drawLives(this, this.playerStatus.getLives(),
@@ -937,7 +994,7 @@ public class GameScreen extends Screen {
 
 		// Item HUD: grenades left, active buffs and their time left.
 		drawManager.drawGrenadeCount(this, this.ship.getGrenadeCount());
-		long buffHudTime = System.currentTimeMillis();
+		long buffHudTime = GameClock.now();
 		drawManager.drawBuffs(this, BuffHud.visible(
 				BuffHud.collect(this.itemManager.getBuffManager(),
 						this.playerStatus, buffHudTime),
@@ -964,7 +1021,7 @@ public class GameScreen extends Screen {
         // Countdown to game start.
         if (!this.inputDelay.checkFinished()) {
 			int countdown = (int) ((INPUT_DELAY
-					- (System.currentTimeMillis()
+					- (GameClock.now()
 					- this.gameStartTime)) / 1000);
             playCountdownSound(countdown);
 			drawManager.drawCountDown(this, this.level, countdown,
@@ -1152,6 +1209,7 @@ public class GameScreen extends Screen {
                         && checkCollision(bullet, this.twinCanonItem)) {
                     this.itemManager.getBuffManager().addBuff(
                             this.twinCanonItem, this.ship);
+                    onItemCollected(this.twinCanonItem.getPositionX(), this.twinCanonItem.getPositionY(), "TWIN CANNON!");
                     this.twinCanonItem = null;
                     recyclable.add(bullet);
                     AudioManager.playSFX("audio/sfx/item_pickup.wav");
@@ -1275,6 +1333,10 @@ public class GameScreen extends Screen {
             return false;
         }
 		AudioManager.playSFX("audio/sfx/player_hit.wav");
+		// Only a life that is really lost cancels the Perfect Clear and boss
+		// no-damage bonuses; every blocked hit has already returned above.
+		this.stageLifeLoss.onLifeLost();
+		this.bossLifeLoss.onLifeLost();
 
 		this.ship.destroy();
 		this.ship.triggerDamageFeedback();
@@ -1344,7 +1406,43 @@ public class GameScreen extends Screen {
 			this.score += boss.getType().getPointValue();
 			this.logger.info("Boss " + boss.getType() + " defeated, +"
 					+ boss.getType().getPointValue() + " points.");
+			// The bonus is checked at the end of the frame, after the boss's
+			// bullets in this frame have hit or missed the player.
+			this.bossDefeatedThisFrame = boss;
 		}
+	}
+
+	/**
+	 * Gives the no-damage bonus for the boss defeated in this frame. It runs
+	 * once all collisions of the frame are handled, so a life lost in the
+	 * same frame as the killing blow still cancels the bonus.
+	 */
+	void checkBossNoDamageBonus() {
+		Boss boss = this.bossDefeatedThisFrame;
+		if (boss == null)
+			return;
+		this.bossDefeatedThisFrame = null;
+		awardBossNoDamageBonus(boss);
+	}
+
+	/**
+	 * Gives half of the boss's points as a bonus when it was defeated without
+	 * the player losing a life after it appeared, and shows it under the boss.
+	 * It is called only from checkBossNoDamageBonus, once per defeated boss.
+	 *
+	 * @param boss
+	 *            Boss that was just defeated.
+	 */
+	private void awardBossNoDamageBonus(final Boss boss) {
+		if (!this.bossLifeLoss.isFlawless())
+			return;
+		int bonus = boss.getType().getPointValue() / 2;
+		this.score += bonus;
+		this.floatingScoreHud.showLabel(NO_DAMAGE_LABEL + " +" + bonus,
+				boss.getPositionX() + Boss.WIDTH / 2,
+				boss.getPositionY() + Boss.HEIGHT + 20, SCREEN_CHANGE_INTERVAL);
+		this.logger.info("Boss " + boss.getType()
+				+ " defeated without losing a life, +" + bonus + " points.");
 	}
 
 	/**
@@ -1463,6 +1561,8 @@ public class GameScreen extends Screen {
         PauseMenu.Action action = this.pauseMenu.update(inputManager);
         if (action == PauseMenu.Action.PAUSE && this.runSession != null)
             this.runSession.stopActiveSegment(System.nanoTime());
+        if (action == PauseMenu.Action.SETTINGS)
+            this.pauseMenu.openSettings(this.width, this.height, this.fps);
         if (action == PauseMenu.Action.QUIT) {
             this.quit = true;
             if (this.recordsService != null && this.runSession != null)
@@ -1530,6 +1630,8 @@ public class GameScreen extends Screen {
 		switch (event.getType()) {
 		case SPAWNED:
 			AudioManager.playSFX(BOSS_SPAWN_SOUND);
+			// The no-damage bonus counts from the moment the boss appears.
+			this.bossLifeLoss.start();
 			break;
 		case PHASE_CHANGED:
 			AudioManager.playSFX(BOSS_PHASE_SOUND);
@@ -1947,4 +2049,50 @@ public class GameScreen extends Screen {
             AudioManager.playSFX("audio/sfx/enemy_explosion.wav");
         }
     }
+
+    public void spawnFloatingText(final double x, final double y,
+                                  final String text, final Color color) {
+        this.floatingTexts.add(new FloatingText(x, y, text, color));
+    }
+
+
+    public void onItemCollected(final double x, final double y,
+                                final String label) {
+        spawnFloatingText(x, y, label, Color.CYAN);
+    }
+
+    public void updateFloatingTexts(final double deltaSeconds) {
+        Iterator<FloatingText> iterator = this.floatingTexts.iterator();
+        while (iterator.hasNext()) {
+            FloatingText popup = iterator.next();
+            popup.update(deltaSeconds);
+            if (popup.isExpired()) {
+                iterator.remove();
+            }
+        }
+    }
+
+    public List<FloatingText> getFloatingTexts() {
+        return Collections.unmodifiableList(this.floatingTexts);
+    }
+
+    private String getItemPickupLabel(final Item item) {
+        if (item instanceof ShieldItem) {
+            return "SHIELD!";
+        }
+        if (item instanceof Hyperfire) {
+            return "HYPERFIRE!";
+        }
+        if (item instanceof ChameleonHull) {
+            return "CHAMELEON!";
+        }
+        if (item instanceof ClusterGrenadeItem) {
+            return "GRENADE!";
+        }
+        if (item instanceof AnnihilatorItem) {
+            return "ANNIHILATOR!";
+        }
+        return item.getClass().getSimpleName().toUpperCase() + "!";
+    }
+
 }
