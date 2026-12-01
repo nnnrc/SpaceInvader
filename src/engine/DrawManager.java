@@ -24,6 +24,7 @@ import java.util.logging.Logger;
 
 import screen.PauseMenu;
 import screen.Screen;
+import screen.ShipCustomization;
 import hud.FloatingScoreHud;
 import hud.EndlessSpeedHud;
 import currency.PermanentUpgrade;
@@ -381,7 +382,7 @@ public final class DrawManager {
      */
     @SuppressWarnings("unused")
     private void drawBorders(final Screen screen) {
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         backBufferGraphics.drawLine(0, 0, screen.getWidth() - 1, 0);
         backBufferGraphics.drawLine(0, 0, 0, screen.getHeight() - 1);
         backBufferGraphics.drawLine(screen.getWidth() - 1, 0,
@@ -505,7 +506,7 @@ public final class DrawManager {
      */
     public void drawIcon(final Icon icon, final int positionX,
             final int positionY, final int scale) {
-        drawIconPixels(icon, positionX, positionY, scale, null, false);
+        drawIconPixels(icon, positionX, positionY, scale, null, null, false);
     }
 
     /**
@@ -522,7 +523,7 @@ public final class DrawManager {
      */
     public void drawDimmedIcon(final Icon icon, final int positionX,
             final int positionY, final int scale) {
-        drawIconPixels(icon, positionX, positionY, scale, null, true);
+        drawIconPixels(icon, positionX, positionY, scale, null, null, true);
     }
 
     /**
@@ -541,19 +542,54 @@ public final class DrawManager {
      */
     public void drawIcon(final Icon icon, final int positionX,
             final int positionY, final int scale, final Color color) {
-        drawIconPixels(icon, positionX, positionY, scale, color, false);
+        drawIconPixels(icon, positionX, positionY, scale, null, color, false);
+    }
+
+    /**
+     * Draws a UI icon in its own colors, with one of them replaced.
+     *
+     * @param icon
+     *                    Icon to draw.
+     * @param positionX
+     *                    Coordinates for the left side of the icon.
+     * @param positionY
+     *                    Coordinates for the upper side of the icon.
+     * @param scale
+     *                    Size in screen pixels of each icon pixel.
+     * @param replaced
+     *                    Icon color to replace.
+     * @param replacement
+     *                    Color drawn instead of it.
+     */
+    public void drawIcon(final Icon icon, final int positionX,
+            final int positionY, final int scale, final Color replaced,
+            final Color replacement) {
+        drawIconPixels(icon, positionX, positionY, scale, replaced,
+                replacement, false);
+    }
+
+    /**
+     * Color of titles, the selection cursor and other highlights. It follows
+     * the ship color chosen in the Hangar, so the whole UI takes that color.
+     *
+     * @return The current accent color.
+     */
+    public static Color accentColor() {
+        return ShipCustomization.getColor();
     }
 
     private void drawIconPixels(final Icon icon, final int positionX,
-            final int positionY, final int scale, final Color override,
-            final boolean dimmed) {
+            final int positionY, final int scale, final Color replaced,
+            final Color override, final boolean dimmed) {
         Color previous = backBufferGraphics.getColor();
         for (int i = 0; i < icon.getWidth(); i++)
             for (int j = 0; j < icon.getHeight(); j++) {
                 Color color = icon.getColor(i, j);
                 if (color == null)
                     continue;
-                if (override != null)
+                // With no color to replace, the override paints every pixel.
+                if (override != null
+                        && (replaced == null || replaced.equals(color)))
                     color = override;
                 if (dimmed)
                     color = new Color(color.getRed() / 2,
@@ -607,7 +643,7 @@ public final class DrawManager {
         }
         for (int i = 0; i < options.length; i++) {
             backBufferGraphics.setColor(i == menu.getSelected()
-                    ? GameColors.HIGHLIGHT : GameColors.TEXT_DIM);
+                    ? accentColor() : GameColors.TEXT_DIM);
             drawCenteredRegularString(screen, options[i], y + i * spacing);
         }
     }
@@ -696,7 +732,7 @@ public final class DrawManager {
      *                  Y coordinate of the line.
      */
     public void drawHorizontalLine(final Screen screen, final int positionY) {
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         backBufferGraphics.drawLine(0, positionY, screen.getWidth(), positionY);
         backBufferGraphics.drawLine(0, positionY + 1, screen.getWidth(),
                 positionY + 1);
@@ -815,7 +851,7 @@ public final class DrawManager {
         drawCenteredRegularString(screen, instructionsString,
                 screen.getHeight() / 2);
 
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredBigString(screen, titleString, screen.getHeight() / 3);
 
         long time = System.currentTimeMillis();
@@ -825,7 +861,9 @@ public final class DrawManager {
         int shipY = screen.getHeight() / 3 - 40
                 - (Icon.TITLE_SHIP.getHeight() + 3) * scale
                 + (int) Math.round(Math.sin(time / 400.0) * 3);
-        drawIcon(Icon.TITLE_SHIP, shipX, shipY, scale);
+        // The hull is drawn in the color chosen in the Hangar.
+        drawIcon(Icon.TITLE_SHIP, shipX, shipY, scale, GameColors.ICON_UI,
+                ShipCustomization.getColor());
         drawIcon((time / 90) % 2 == 0 ? Icon.TITLE_FLAME_LONG
                 : Icon.TITLE_FLAME_SHORT, shipX,
                 shipY + Icon.TITLE_SHIP.getHeight() * scale, scale);
@@ -925,11 +963,11 @@ public final class DrawManager {
         else
             gameOverY = getNormalGameOverTitleY(screen);
 
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredBigString(screen, gameOverString, gameOverY);
 
         if (acceptsInput)
-            backBufferGraphics.setColor(Color.GREEN);
+            backBufferGraphics.setColor(accentColor());
         else
             backBufferGraphics.setColor(Color.GRAY);
         drawCenteredRegularString(screen, continueOrExitString,
@@ -990,7 +1028,7 @@ public final class DrawManager {
      */
     public void drawHowToPlay(final Screen screen, final int page,
             final int pageCount, final List<Entity> items) {
-        backBufferGraphics.setColor(GameColors.HIGHLIGHT);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredBigString(screen, "How to Play", screen.getHeight() / 8);
         backBufferGraphics.setColor(GameColors.TEXT_DIM);
         drawCenteredRegularString(screen, page == 0 ? "Controls" : "Items",
@@ -1081,7 +1119,7 @@ public final class DrawManager {
 
             backBufferGraphics.setFont(fontRegular);
             int nameY = y + fontRegularMetrics.getAscent();
-            backBufferGraphics.setColor(GameColors.HIGHLIGHT);
+            backBufferGraphics.setColor(accentColor());
             backBufferGraphics.drawString(names[i], textX, nameY);
             backBufferGraphics.setColor(GameColors.TEXT_DIM);
             backBufferGraphics.drawString(descriptions[i], textX,
@@ -1131,7 +1169,7 @@ public final class DrawManager {
         String highScoreString = "High Scores";
         String instructionsString = "Press Space to return";
 
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredBigString(screen, highScoreString, screen.getHeight() / 8);
 
         backBufferGraphics.setColor(Color.GRAY);
@@ -1307,7 +1345,7 @@ public final class DrawManager {
         backBufferGraphics.fillRect(0,
                 screen.getHeight() / 2 - rectHeight / 2,
                 rectWidth, rectHeight);
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
 
         if (number >= 4)
             drawCenteredBigString(screen, title,
@@ -1327,7 +1365,7 @@ public final class DrawManager {
             final String feedback, final boolean purchaseSucceeded, final SaveStatus saveStatus) {
         int width = screen.getWidth();
         int height = screen.getHeight();
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredBigString(screen, "Shop", 34);
         backBufferGraphics.setColor(Color.WHITE);
         String credits = "Credits: " + assets.getBalance();
@@ -1343,10 +1381,10 @@ public final class DrawManager {
 
         int actionsY = height - 96;
         drawShopText("Back (Esc)", 31, actionsY, 12,
-                section == 2 && actionIndex == 0 ? Color.GREEN : Color.WHITE, 120);
+                section == 2 && actionIndex == 0 ? accentColor() : Color.WHITE, 120);
         if (saveStatus == SaveStatus.FAILED) {
             drawShopText("Retry save (R)", width / 2, actionsY, 12,
-                    section == 2 && actionIndex == 1 ? Color.GREEN : Color.WHITE, width / 2 - 24);
+                    section == 2 && actionIndex == 1 ? accentColor() : Color.WHITE, width / 2 - 24);
         }
         backBufferGraphics.setColor(purchaseSucceeded ? Color.GREEN : Color.ORANGE);
         drawShopCentered(screen, feedback, height - 70);
@@ -1362,7 +1400,7 @@ public final class DrawManager {
     private void drawShopShelf(Screen screen, List<ShopProduct> products, PlayerAssetsState assets,
             String heading, String emptyText, int top, int size, int index, boolean active) {
         int width = screen.getWidth();
-        drawShopText(heading, 31, top - 12, 12, active ? Color.GREEN : Color.WHITE, width - 110);
+        drawShopText(heading, 31, top - 12, 12, active ? accentColor() : Color.WHITE, width - 110);
         String count = products.isEmpty() ? "0 / 0" : (index + 1) + " / " + products.size();
         drawShopText(count, width - 70, top - 12, 10, Color.GRAY, 52);
         if (products.isEmpty()) {
@@ -1384,7 +1422,7 @@ public final class DrawManager {
         }
         if (products.size() > 1) {
             int cy = top + size / 2;
-            backBufferGraphics.setColor(active ? Color.GREEN : Color.GRAY);
+            backBufferGraphics.setColor(active ? accentColor() : Color.GRAY);
             backBufferGraphics.fillPolygon(new int[] { 12, 18, 18 }, new int[] { cy, cy - 5, cy + 5 }, 3);
             backBufferGraphics.fillPolygon(new int[] { width - 13, width - 19, width - 19 },
                     new int[] { cy, cy - 5, cy + 5 }, 3);
@@ -1393,16 +1431,16 @@ public final class DrawManager {
 
     private void drawShopCard(ShopProduct product, PlayerAssetsState assets,
             int x, int y, int size, boolean selected) {
-        backBufferGraphics.setColor(selected ? Color.GREEN : Color.DARK_GRAY);
+        backBufferGraphics.setColor(selected ? accentColor() : Color.DARK_GRAY);
         backBufferGraphics.drawRect(x, y, size, size);
         boolean owned = assets.getUnlockedContentIds().contains(product.getId());
         boolean available = product.isAvailableByDefault();
         String badge = available ? "Available" : owned ? "Owned" : "";
         drawShopText(badge, x + 7, y + 12, 9, Color.GRAY, size - 14);
-        backBufferGraphics.setColor(selected ? Color.GREEN : Color.WHITE);
+        backBufferGraphics.setColor(selected ? accentColor() : Color.WHITE);
         drawShopProductIcon(product, x + size / 2, y + 18);
         drawShopText(product.getName(), x + 9, y + 60, 11,
-                selected ? Color.GREEN : Color.WHITE, size - 18);
+                selected ? accentColor() : Color.WHITE, size - 18);
         drawShopDescription(product.getDescription(), x + 9, y + 75, size - 18);
         backBufferGraphics.setColor(Color.DARK_GRAY);
         backBufferGraphics.drawLine(x + 9, y + size - 25, x + size - 9, y + size - 25);
@@ -1520,18 +1558,18 @@ public final class DrawManager {
                 ? new Icon[] { Icon.AUDIO, Icon.CONTROLS, Icon.BACK }
                 : new Icon[] { Icon.AUDIO, Icon.CONTROLS, Icon.GAMEPLAY, Icon.BACK };
 
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredBigString(screen, "Settings", screen.getHeight() / 5);
         drawIcon(Icon.SETTINGS, screen.getWidth() / 2
                 - fontBigMetrics.stringWidth("Settings") / 2
                 - Icon.SETTINGS.getWidth() * 3 - 10,
-                screen.getHeight() / 5 - 22, 3, Color.GREEN);
+                screen.getHeight() / 5 - 22, 3, accentColor());
 
         for (int i = 0; i < options.length; i++) {
             boolean selected = i == selectedOption;
             int labelY = screen.getHeight() / 2
                     + i * fontRegularMetrics.getHeight() * 2;
-            backBufferGraphics.setColor(selected ? Color.GREEN : Color.WHITE);
+            backBufferGraphics.setColor(selected ? accentColor() : Color.WHITE);
             drawCenteredRegularString(screen, options[i], labelY);
             drawMenuIcon(screen, icons[i], options[i], labelY, selected);
         }
@@ -1546,13 +1584,13 @@ public final class DrawManager {
         String[] labels = getControlsSettingsLabels(selectedOption,
                 waitingForKey);
 
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredBigString(screen, "Controls", screen.getHeight() / 5);
 
         int firstOptionY = getControlsSettingsFirstOptionY(screen);
         for (int i = 0; i < labels.length; i++) {
             backBufferGraphics.setColor(
-                    i == selectedOption ? Color.GREEN : Color.WHITE);
+                    i == selectedOption ? accentColor() : Color.WHITE);
             drawCenteredRegularString(screen, labels[i],
                     firstOptionY + i * fontRegularMetrics.getHeight() * 2);
         }
@@ -1565,12 +1603,12 @@ public final class DrawManager {
     public void drawGameplaySettings(final Screen screen, final int selectedOption) {
         String[] options = GAMEPLAY_SETTINGS_OPTIONS;
 
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredBigString(screen, "Gameplay", screen.getHeight() / 5);
 
         for (int i = 0; i < options.length; i++) {
             backBufferGraphics.setColor(
-                    i == selectedOption ? Color.GREEN : Color.WHITE);
+                    i == selectedOption ? accentColor() : Color.WHITE);
             drawCenteredRegularString(screen, options[i],
                     screen.getHeight() / 2
                             + i * fontRegularMetrics.getHeight() * 2);
@@ -1626,7 +1664,7 @@ public final class DrawManager {
         int barHeight = AUDIO_BAR_HEIGHT;
 
         // Title.
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredBigString(screen, titleString, screen.getHeight() / 8);
 
         // Control instructions.
@@ -1641,7 +1679,7 @@ public final class DrawManager {
         for (int i = 0; i < optionStrings.length; i++) {
             // The selected option is green and the others are white.
             if (i == option)
-                backBufferGraphics.setColor(Color.GREEN);
+                backBufferGraphics.setColor(accentColor());
             else
                 backBufferGraphics.setColor(Color.WHITE);
             // Option name on the left edge of the column.
@@ -1675,7 +1713,7 @@ public final class DrawManager {
                 if (muted)
                     barColor = Color.GRAY;
                 else if (i == option)
-                    barColor = Color.GREEN;
+                    barColor = accentColor();
                 else
                     barColor = Color.WHITE;
                 drawVolumeBar(columnLeft,
@@ -2031,12 +2069,12 @@ public final class DrawManager {
 
     private void drawNameInputAt(final Screen screen, final boolean confirmed,
             final String name, final int y, final int spacing) {
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredRegularString(screen, "New Record!", y);
         backBufferGraphics.setColor(Color.WHITE);
         if (confirmed) {
             drawCenteredRegularString(screen, "Name saved:", y + spacing);
-            backBufferGraphics.setColor(Color.GREEN);
+            backBufferGraphics.setColor(accentColor());
             int width = mixedFontStringWidth(name);
             drawMixedFontString(name, screen.getWidth() / 2 - width / 2,
                     y + spacing * 2);
@@ -2127,7 +2165,7 @@ public final class DrawManager {
 
     public void drawAchievementNotice(final Screen screen,
             final Achievement achievement) {
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredRegularString(screen, "Achievement unlocked: "
                 + achievement.getName(), screen.getHeight() / 7);
         backBufferGraphics.setColor(Color.WHITE);
@@ -2160,7 +2198,7 @@ public final class DrawManager {
         int spacing = fontRegularMetrics.getHeight();
         int y = getAchievementResultsTitleY(screen, isNewRecord, failedStage,
                 achievements.size());
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredBigString(screen, gameCleared ? "Game Cleared!" : "Game Over", y);
         if (failedStage > 0) {
             y += spacing;
@@ -2184,14 +2222,14 @@ public final class DrawManager {
             y += spacing * 3;
         }
         y += spacing;
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredRegularString(screen, "New achievements:", y);
         backBufferGraphics.setColor(Color.WHITE);
         for (Achievement achievement : achievements) {
             y += spacing;
             drawCenteredRegularString(screen, achievement.getName(), y);
         }
-        backBufferGraphics.setColor(acceptsInput ? Color.GREEN : Color.GRAY);
+        backBufferGraphics.setColor(acceptsInput ? accentColor() : Color.GRAY);
         String footer = (isNewRecord && !confirmed)
                 ? "Enter: save name   Esc: cancel"
                 : "Space: play again   Esc: menu";
@@ -2237,7 +2275,7 @@ public final class DrawManager {
     public void drawAchievementList(final Screen screen, final RecordsService service, int y) {
         for (Achievement achievement : Achievement.values()) {
             Long unlocked = service.getUnlockTime(achievement);
-            backBufferGraphics.setColor(unlocked == null ? Color.WHITE : Color.GREEN);
+            backBufferGraphics.setColor(unlocked == null ? Color.WHITE : accentColor());
             drawCenteredRegularString(screen, achievement.getName() + (unlocked == null ? " [Locked]" : " [Unlocked]"),
                     y);
             backBufferGraphics.setColor(Color.GRAY);
@@ -2265,7 +2303,7 @@ public final class DrawManager {
         for (int i = 0; i < labels.length; i++) {
             boolean selected = option == codes[i];
             int labelY = firstY + i * spacing;
-            backBufferGraphics.setColor(selected ? Color.GREEN : Color.WHITE);
+            backBufferGraphics.setColor(selected ? accentColor() : Color.WHITE);
             drawCenteredRegularString(screen, labels[i], labelY);
             if (icons[i] != null)
                 drawMenuIcon(screen, icons[i], labels[i], labelY, selected);
@@ -2455,7 +2493,7 @@ public final class DrawManager {
 
     public void drawRecordsPage(final Screen screen,
             final RecordsService service, final int tab) {
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredBigString(screen,
                 tab == 0 ? "Run Records" : "Achievements", screen.getHeight() / 9);
         backBufferGraphics.setColor(Color.GRAY);
@@ -2572,7 +2610,7 @@ public final class DrawManager {
         String instructionsString = Core.getShopController().isShipAvailable(shipTypes[selectedIndex])
                 ? "SPACE: SELECT   ESC: BACK" : "UNLOCK IN SHOP   ESC: BACK";
 
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredRegularString(screen, titleString, screen.getHeight() / 6);
 
         int startY = screen.getHeight() / 3;
@@ -2591,7 +2629,7 @@ public final class DrawManager {
                 drawIcon(Icon.LOCK, screen.getWidth() / 2 - Icon.LOCK.getWidth() * scale / 2,
                         startY + i * spacing - 50, scale, Color.GRAY);
             } else if (isSelected) {
-                backBufferGraphics.setColor(Color.GREEN);
+                backBufferGraphics.setColor(ShipCustomization.getColor());
                 drawSprite(ShipSprites.forType(type), screen.getWidth() / 2 - 13,
                         startY + i * spacing - 40);
             }
@@ -2604,10 +2642,10 @@ public final class DrawManager {
             if (isEquipped) {
                 drawEquippedShipName(screen, name, startY + i * spacing, isSelected);
             } else {
-                backBufferGraphics.setColor(isSelected ? Color.GREEN : Color.GRAY);
+                backBufferGraphics.setColor(isSelected ? accentColor() : Color.GRAY);
                 drawCenteredRegularString(screen, name, startY + i * spacing);
             }
-            backBufferGraphics.setColor(isSelected ? Color.GREEN : Color.GRAY);
+            backBufferGraphics.setColor(isSelected ? accentColor() : Color.GRAY);
             drawCenteredRegularString(screen, stats, startY + i * spacing + 20);
         }
 
@@ -2645,7 +2683,7 @@ public final class DrawManager {
         int left = (screen.getWidth() - totalWidth) / 2;
 
         backBufferGraphics.setFont(fontRegular);
-        backBufferGraphics.setColor(highlighted ? Color.GREEN : Color.WHITE);
+        backBufferGraphics.setColor(highlighted ? accentColor() : Color.WHITE);
         backBufferGraphics.drawString(name, left, baseline);
         backBufferGraphics.setFont(fontEquippedLabel);
         backBufferGraphics.setColor(Color.WHITE);
@@ -2687,14 +2725,14 @@ public final class DrawManager {
     public void drawHangarMenu(final Screen screen, final int selectedOption) {
         String[] labels = { "Choose ship", "Choose color", "Back" };
 
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredBigString(screen, "Hangar", screen.getHeight() / 5);
 
         int firstY = screen.getHeight() / 2;
         int spacing = fontRegularMetrics.getHeight() * 3;
         for (int i = 0; i < labels.length; i++) {
             backBufferGraphics.setColor(
-                    i == selectedOption ? Color.GREEN : Color.WHITE);
+                    i == selectedOption ? accentColor() : Color.WHITE);
             drawCenteredRegularString(screen, labels[i], firstY + i * spacing);
         }
 
@@ -2710,12 +2748,12 @@ public final class DrawManager {
         String[] labels = { "Endless Mode", "Campaign Mode", "Back" };
 
         backBufferGraphics.setFont(fontBig);
-        backBufferGraphics.setColor(Color.GREEN);
+        backBufferGraphics.setColor(accentColor());
         drawCenteredBigString(screen, "Game Mode", screen.getHeight() / 3);
 
         backBufferGraphics.setFont(fontRegular);
         for (int i = 0; i < labels.length; i++) {
-            backBufferGraphics.setColor(i == option ? Color.GREEN : Color.WHITE);
+            backBufferGraphics.setColor(i == option ? accentColor() : Color.WHITE);
             drawCenteredRegularString(screen, labels[i],
                     screen.getHeight() / 3 + 60 + i * 40);
         }
