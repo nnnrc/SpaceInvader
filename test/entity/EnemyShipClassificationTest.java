@@ -97,7 +97,7 @@ class EnemyShipClassificationTest {
     @Test
     void anInfiniteModeEnemyInheritsTheClassification() {
         ZigzagEnemyShip enemy =
-                new ZigzagEnemyShip(100, 100, SpriteType.EnemyShipA1, 1);
+                EndlessEnemyFactory.create(100, 100, SpriteType.EnemyShipA1, 1);
 
         assertSame(DefeatedEnemyType.A, enemy.getDefeatedType());
     }
