@@ -45,8 +45,18 @@ public class EnemyShipFormation implements Iterable<EnemyShip> {
 	private static final int BOTTOM_MARGIN = 80;
 	/** Distance to go down each pass. */
 	private static final int DESCENT_DISTANCE = 20;
-	/** Minimum speed allowed. */
+	/**
+	 * Added to the stage's base speed to get the pace of a full formation,
+	 * so even the fastest stage setting cannot divide by zero.
+	 */
 	private static final int MINIMUM_SPEED = 10;
+	/**
+	 * How many times faster the last enemy moves than a full formation.
+	 * The formation speeds up evenly with each enemy defeated, from 1x when
+	 * full to this value when one enemy is left. This is the one value to
+	 * tune for how much the remaining enemies speed up (SCRUM-15).
+	 */
+	static final double MAX_SPEED_UP = 2.0;
 	/** Horizontal step of the wave movement, on the opening stage. */
 	private static final int WAVE_X_SPEED = 2;
 	/** Maximum vertical amplitude of the wave. */
@@ -94,10 +104,10 @@ public class EnemyShipFormation implements Iterable<EnemyShip> {
      */
     private static final int MAX_STEP = 16;
     /**
-     * The movementSpeed a full formation has on the opening stage, which is
-     * the pace the patterns were tuned at. The step is anchored to it so
-     * that stage one keeps its base step, while a harder stage or a
-     * thinned-out formation still changes it.
+     * The pace value (base speed + {@link #MINIMUM_SPEED}) a full formation
+     * has on the opening stage, which is the pace the patterns were tuned
+     * at. The step is anchored to it so that stage one keeps its base step,
+     * while a harder stage still changes it.
      */
     private static final int REFERENCE_SPEED = 70;
     /** Current segment of the diamond loop (0 to 3). */
@@ -118,8 +128,17 @@ public class EnemyShipFormation implements Iterable<EnemyShip> {
 	private int shootingVariance;
 	/** Initial ship speed. */
 	private int baseSpeed;
-	/** Speed of the ships. */
-	private int movementSpeed;
+	/**
+	 * How many times faster than a full formation the ships currently move,
+	 * from 1 to {@link #MAX_SPEED_UP}.
+	 */
+	private double speedUp = 1.0;
+	/**
+	 * Fraction of a pixel left over from the last step, carried into the
+	 * next one so the average pace matches {@link #speedUp} even though
+	 * positions are whole pixels.
+	 */
+	private double stepRemainder;
 	/** Current direction the formation is moving on. */
 	private Direction currentDirection;
 	/** Direction the formation was moving previously. */
@@ -218,7 +237,6 @@ private int getBulletSpeed() {
 		this.shootingVariance = (int) (gameSettings.getShootingFrecuency()
 				* SHOOTING_VARIANCE);
 		this.baseSpeed = gameSettings.getBaseSpeed();
-		this.movementSpeed = this.baseSpeed;
 		this.positionX = gameSettings.getInitialX();
 		this.positionY = gameSettings.getInitialY();
 		if (this.positionX < SIDE_MARGIN || this.positionY < 0
@@ -298,9 +316,11 @@ private int getBulletSpeed() {
 		int maxX = screen.getWidth() - SIDE_MARGIN - this.width;
 		int minY = this.waveBaseY;
 		int maxY = screen.getHeight() - BOTTOM_MARGIN - this.height;
+		// One step for both axes: scaledStep() carries a remainder, so it
+		// must be called once per step.
+		int step = scaledStep(WAVE_X_SPEED);
 
-		int nextX = this.positionX
-				+ scaledStep(WAVE_X_SPEED) * this.waveDirection;
+		int nextX = this.positionX + step * this.waveDirection;
 		if (nextX >= maxX) {
 			nextX = maxX;
 			this.waveDirection = -1;
@@ -325,7 +345,6 @@ private int getBulletSpeed() {
 		// limit the next frame drags every ship back in one move, which the
 		// player sees as a jump. The diagonal pattern already moves at most
 		// one step towards its target; the wave does the same here.
-		int step = scaledStep(WAVE_X_SPEED);
 		int movementY = nextY - this.positionY;
 		if (movementY > step)
 			movementY = step;
@@ -339,10 +358,9 @@ private int getBulletSpeed() {
     /**
      * Distance the diagonal pattern covers in one step. The interval between
      * steps stays at {@link #STEP_INTERVAL} frames so the path stays
-     * smooth, so the step itself is what carries the speed: it grows as
-     * movementSpeed falls, which is how the stage setting and the speed-up
-     * as enemies are defeated reach this pattern. The fixed step it used
-     * before ignored both.
+     * smooth, so the step itself is what carries the speed: it follows the
+     * stage setting and grows as enemies are defeated (see
+     * {@link #scaledStep}). The fixed step it used before ignored both.
      *
      * <p>Anchored so that a full formation on the opening stage keeps the
      * step of {@link #DIAGONAL_SPEED} it has today, and capped so a nearly
@@ -358,18 +376,32 @@ private int getBulletSpeed() {
      * Scales a step by the formation's current pace. Every pattern moves
      * every {@link #STEP_INTERVAL} frames so it stays smooth, and the step
      * is what carries the stage setting and the speed-up as enemies are
-     * defeated: it is {@code baseStep} for a full formation on the opening
-     * stage, longer when the stage is harder or the formation is thinner,
-     * and capped by {@link #MAX_STEP}.
+     * defeated.
+     *
+     * <p>A full formation keeps the step it always had for its stage:
+     * {@code baseStep} on the opening stage, longer on a harder one. That
+     * step is then multiplied by {@link #speedUp}, which grows evenly from
+     * 1 to {@link #MAX_SPEED_UP} as enemies are defeated. The speed-up used
+     * to be inversely proportional to the square of the share of enemies
+     * left, so the second half of every stage sped up faster with each
+     * kill, up to seven times the starting pace.</p>
+     *
+     * <p>Call it once per step: it carries the fraction of a pixel left
+     * over into the next step.</p>
      *
      * @param baseStep
      *            Step, in pixels, of a full formation on the opening stage.
-     * @return Step length in pixels.
+     * @return Step length in pixels, capped by {@link #MAX_STEP}.
      */
     private int scaledStep(final int baseStep) {
-        int scaled = baseStep * REFERENCE_SPEED
-                / Math.max(1, this.movementSpeed);
-        return Math.max(1, Math.min(MAX_STEP, scaled));
+        int fullFormationStep = Math.max(1, Math.min(MAX_STEP,
+                baseStep * REFERENCE_SPEED
+                        / Math.max(1, this.baseSpeed + MINIMUM_SPEED)));
+        double exact = fullFormationStep * this.speedUp + this.stepRemainder;
+        int step = Math.max(1, Math.min(MAX_STEP, (int) exact));
+        // Nothing is carried when the step was raised to 1 or capped.
+        this.stepRemainder = step == (int) exact ? exact - step : 0;
+        return step;
     }
 
     /**
@@ -510,20 +542,17 @@ private int getBulletSpeed() {
 
 		int movementX = 0;
 		int movementY = 0;
-		double remainingProportion = (double) this.shipCount
-				/ this.initialShipCount;
-		this.movementSpeed = (int) (Math.pow(remainingProportion, 2)
-				* this.baseSpeed);
-		this.movementSpeed += MINIMUM_SPEED;
+		double defeatedProportion = 1.0
+				- (double) this.shipCount / this.initialShipCount;
+		this.speedUp = 1.0 + (MAX_SPEED_UP - 1.0) * defeatedProportion;
 
         movementInterval++;
 
         // Every pattern steps at the same short interval, which keeps the
-        // movement smooth. movementSpeed is not thrown away with the long
-        // delay it used to set: scaledStep() reads it and lengthens the
-        // step instead, so the stage setting and the speed-up as enemies
-        // are defeated reach each pattern through the distance covered per
-        // step rather than through the pause between steps.
+        // movement smooth. scaledStep() lengthens the step instead, so the
+        // stage setting and the speed-up as enemies are defeated reach each
+        // pattern through the distance covered per step rather than through
+        // the pause between steps.
         final int movementDelay = STEP_INTERVAL;
 
         if (movementInterval >= movementDelay) {
