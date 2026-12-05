@@ -1312,7 +1312,7 @@ public class GameScreen extends Screen {
 
     /** Starts, keeps or stops the continuous laser according to the L key. */
     private void updateContinuousLaser() {
-        long now = System.currentTimeMillis();
+        long now = GameClock.now();
         boolean keyDown = inputManager.isKeyDown(CONTINUOUS_LASER_KEY);
 
         if (!this.laserActive) {
@@ -1337,7 +1337,7 @@ public class GameScreen extends Screen {
         if (!this.laserActive)
             return;
         this.laserActive = false;
-        this.laserReadyAt = System.currentTimeMillis() + LASER_COOLDOWN;
+        this.laserReadyAt = GameClock.now() + LASER_COOLDOWN;
         if (this.laserSoundId >= 0)
             AudioManager.stopSFX(this.laserSoundId);
         AudioManager.playSFX("audio/sfx/item_laser_cancel.wav");
