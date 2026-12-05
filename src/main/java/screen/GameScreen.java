@@ -134,6 +134,12 @@ public class GameScreen extends Screen {
 	static final int[] BOSS_LEVELS = { 3, 5, 7 };
     /** Time the space key must be held to trigger the Annihilator. */
     private static final int ANNIHILATOR_HOLD_TIME = 1000;
+    /** Key held down to fire the continuous laser. */
+    private static final int CONTINUOUS_LASER_KEY = KeyEvent.VK_L;
+    /** Maximum time the beam can fire without a pause, in milliseconds. */
+    private static final int LASER_MAX_DURATION = 2000;
+    /** Time before the laser can fire again after it stops, in milliseconds. */
+    private static final int LASER_COOLDOWN = 15000;
     /** Chance for a destroyed enemy ship to drop a Cluster Grenade item. */
     private static final double GRENADE_DROP_CHANCE = 0.15;
     /** Fixed altitude (Y) where a grenade explodes if it hits nothing. */
@@ -238,6 +244,14 @@ public class GameScreen extends Screen {
     private OrbitalAnnihilator annihilator;
     /** Moment the space key started being held, 0 if not held. */
     private long spaceHeldSince;
+    /** Whether the continuous laser is currently firing. */
+    private boolean laserActive;
+    /** Moment the current beam started. */
+    private long laserStartedAt;
+    /** Moment from which the laser can fire again. */
+    private long laserReadyAt;
+    /** Playback ID of the beam sound, -1 if none. */
+    private int laserSoundId = -1;
     /** Last countdown number that played a sound. */
     private int lastCountdown = -1;
 	private RunSession runSession;
@@ -678,11 +692,12 @@ public class GameScreen extends Screen {
                     this.ship.moveLeft();
                     clampShipPosition();
                 }
+                updateContinuousLaser();
 
 				// Normal shooting using configured controls.
 				if (inputManager.isKeyDown(
 						ControlsConfig.getKey(ControlsConfig.FIRE))) {
-					if (!this.annihilator.isCharging()) {
+					if (!this.annihilator.isCharging() && !this.laserActive) {
 						int fired = this.ship.shoot(this.bullets);
 						this.bulletsShot += fired;
 						if (fired > 0) {
@@ -757,6 +772,7 @@ public class GameScreen extends Screen {
                 // Cancel charging when the ship is destroyed.
                 this.annihilator.cancelCharge();
                 this.spaceHeldSince = 0;
+                stopContinuousLaser();
             }
 
 			this.bonusEnemyManager.update(this.width);
@@ -769,7 +785,7 @@ public class GameScreen extends Screen {
 						this.ship.getPositionY(), this.bossBullets);
             }
 
-			if (!this.ship.isDestroyed() && !this.annihilator.isCharging())
+			if (!this.ship.isDestroyed() && !this.annihilator.isCharging() && !this.laserActive)
 				this.bulletsShot += this.ship.updateBurst(this.bullets);
 
             updateBallMovement();
@@ -803,7 +819,7 @@ public class GameScreen extends Screen {
         manageGrenades();
         manageBallContact();
 
-        if (this.annihilator.isFiring())
+        if (this.annihilator.isFiring() || this.laserActive)
             manageAnnihilatorBeam();
 
 		// After every collision of the frame, so that a hit in the same
@@ -924,6 +940,12 @@ public class GameScreen extends Screen {
     private void draw() {
         drawManager.initDrawing(this);
 
+        // Continuous laser beam, from the ship to the top of the play area.
+        if (this.laserActive && !this.levelFinished)
+            drawManager.drawOrbitalAnnihilator(this.ship,
+                    OrbitalAnnihilator.BEAM_WIDTH, SEPARATION_LINE_HEIGHT,
+                    true, 1f);
+
         if (this.annihilator.isCharging() || this.annihilator.isFiring())
             drawManager.drawOrbitalAnnihilator(
                     this.ship,
@@ -1010,6 +1032,8 @@ public class GameScreen extends Screen {
 			drawManager.drawAnnihilatorGauge(
 					this,
 					this.annihilator.getChargeProgress());
+        else
+            drawManager.drawAnnihilatorGauge(this, getLaserGauge());
 
 		// Boss health bar, shown until the boss is defeated.
 		BossHudInfo bossHud = this.bossManager.getHudInfo();
@@ -1286,6 +1310,53 @@ public class GameScreen extends Screen {
 
         this.bullets.removeAll(neutralized);
         BulletPool.recycle(neutralized);
+    }
+
+    /** Starts, keeps or stops the continuous laser according to the L key. */
+    private void updateContinuousLaser() {
+        long now = GameClock.now();
+        boolean keyDown = inputManager.isKeyDown(CONTINUOUS_LASER_KEY);
+
+        if (!this.laserActive) {
+            if (keyDown && now >= this.laserReadyAt
+                    && !this.annihilator.isCharging()
+                    && !this.annihilator.isFiring()) {
+                this.laserActive = true;
+                this.laserStartedAt = now;
+                // A burst still owed is dropped rather than fired afterwards.
+                this.ship.cancelBurst();
+                this.laserSoundId =
+                        AudioManager.playSFX("audio/sfx/item_laser_beam.wav");
+            }
+        } else if (!keyDown
+                || now - this.laserStartedAt >= LASER_MAX_DURATION) {
+            stopContinuousLaser();
+        }
+    }
+
+    /** Stops the continuous laser and starts its cooldown. */
+    private void stopContinuousLaser() {
+        if (!this.laserActive)
+            return;
+        this.laserActive = false;
+        this.laserReadyAt = GameClock.now() + LASER_COOLDOWN;
+        if (this.laserSoundId >= 0)
+            AudioManager.stopSFX(this.laserSoundId);
+        AudioManager.playSFX("audio/sfx/item_laser_cancel.wav");
+    }
+
+    /**
+     * Returns the laser gauge: it empties while firing and fills while
+     * recharging.
+     *
+     * @return Gauge value between 0 and 1, 1 meaning ready to fire.
+     */
+    private float getLaserGauge() {
+        long now = GameClock.now();
+        float value = this.laserActive
+                ? 1f - (now - this.laserStartedAt) / (float) LASER_MAX_DURATION
+                : 1f - (this.laserReadyAt - now) / (float) LASER_COOLDOWN;
+        return Math.max(0f, Math.min(1f, value));
     }
 
     /**
