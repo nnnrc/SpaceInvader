@@ -278,12 +278,8 @@ void testShutdownHookFlush() throws Exception {
 		String javaExecutable = Paths.get(System.getProperty("java.home"), "bin", executable).toString();
 		List<String> command = new ArrayList<>();
 		command.add(javaExecutable);
-		String coverageAgent = System.getProperty("invaders.test.coverageAgent");
-		if (coverageAgent != null && !coverageAgent.isBlank()) {
-			command.add(coverageAgent);
-		}
 		java.util.Collections.addAll(command, "-Djava.awt.headless=true", "-cp",
-				System.getProperty("invaders.test.classpath", System.getProperty("java.class.path")),
+				System.getProperty("java.class.path"),
 				RecordsSmokeTest.class.getName(), profile.toString());
 		Process child = new ProcessBuilder(command).redirectErrorStream(true).start();
 		if (!child.waitFor(20, java.util.concurrent.TimeUnit.SECONDS)) {

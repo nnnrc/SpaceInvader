@@ -13,8 +13,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -182,8 +180,7 @@ class ShopStartupTest {
             Files.copy(source, classes);
         }
         String classpath = classes + File.pathSeparator + codeLocation(ShopStartupTest.class);
-        String runtimeClasspath = System.getProperty("invaders.test.classpath",
-                System.getProperty("java.class.path"));
+        String runtimeClasspath = System.getProperty("java.class.path");
         for (String entry : runtimeClasspath.split(File.pathSeparator)) {
             classpath += File.pathSeparator + Paths.get(entry).toAbsolutePath();
         }
@@ -192,17 +189,6 @@ class ShopStartupTest {
         Path log = temp.resolve("process.log");
         List<String> command = new ArrayList<>();
         command.add(java.toString());
-        String coverageAgent = System.getProperty("invaders.test.coverageAgent");
-        if (coverageAgent != null && !coverageAgent.isBlank()) {
-            Matcher destination = Pattern.compile("destfile=([^,]+)").matcher(coverageAgent);
-            if (!destination.find()) {
-                throw new IllegalStateException("JaCoCo agent must specify a coverage destination.");
-            }
-            Path coverageFile = Paths.get(destination.group(1)).toAbsolutePath().normalize();
-            String childDestination = temp.toAbsolutePath().normalize().relativize(coverageFile).toString();
-            // Relative paths avoid Windows JDK 17 agent-option encoding issues in Korean paths.
-            command.add(destination.replaceFirst(Matcher.quoteReplacement("destfile=" + childDestination)));
-        }
         // Match the UTF-8 decoder used to read the child process log.
         Collections.addAll(command, "-Djava.awt.headless=true",
                 "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",

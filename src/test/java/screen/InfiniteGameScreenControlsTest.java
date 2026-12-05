@@ -35,13 +35,9 @@ public final class InfiniteGameScreenControlsTest {
         String executable = System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java";
         List<String> command = new ArrayList<>();
         command.add(Path.of(System.getProperty("java.home"), "bin", executable).toString());
-        String coverageAgent = System.getProperty("invaders.test.coverageAgent");
-        if (coverageAgent != null && !coverageAgent.isBlank()) {
-            command.add(coverageAgent);
-        }
         command.addAll(List.of("-Djava.awt.headless=true", "-Dfile.encoding=UTF-8",
                 "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-cp",
-                System.getProperty("invaders.test.classpath", System.getProperty("java.class.path")),
+                System.getProperty("java.class.path"),
                 InfiniteGameScreenControlsTest.class.getName()));
 
         Path log = directory.resolve("controls.log");
