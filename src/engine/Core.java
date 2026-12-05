@@ -15,6 +15,7 @@ import screen.ShopScreen;
 import screen.HangarScreen;
 import screen.HangarMenuScreen;
 import screen.GameModeScreen;
+import screen.CampaignModeScreen;
 
 import currency.PlayerAssets;
 import currency.PlayerAssetsState;
@@ -40,6 +41,7 @@ import screen.ShipSelectionScreen;
 import screen.PlayerRecordsScreen;
 import campaign.CampaignStageData;
 import campaign.CampaignManager;
+import campaign.CampaignProgress;
 import screen.SettingsScreen;
 import screen.ControlsSettingsScreen;
 import screen.GameplaySettingsScreen;
@@ -149,8 +151,10 @@ public final class Core {
 		ShipType selectedShip = HangarConfig.loadShip(shopController::isShipAvailable);
 		ShipCustomization.setColorIndex(
 				HangarConfig.loadColorIndex(ShipCustomization.getColorCount()));
+		CampaignProgress.load();
 
 		int returnCode = 1;
+		int campaignStartStage = 1;
 		do {
 			gameState = new GameState(1, 0, MAX_LIVES, 0, 0);
 			// When starting a new game, reset the difficulty adjustment conditions (player has 1 life or less && player has not cleared 3 levels while on low difficulty)
@@ -173,13 +177,25 @@ public final class Core {
 				returnCode = frame.setScreen(currentScreen);
 				LOGGER.info("Closing game mode selection screen.");
 				break;
+			case 17: {
+				CampaignModeScreen campaignModeScreen = new CampaignModeScreen(
+						width, height, FPS, CampaignManager.getContinueStage());
+				currentScreen = campaignModeScreen;
+				LOGGER.info("Starting campaign mode screen.");
+				returnCode = frame.setScreen(campaignModeScreen);
+				campaignStartStage = campaignModeScreen.getStartStage();
+				LOGGER.info("Closing campaign mode screen.");
+				break;
+			}
 			case 2:
 				// The selected ship decides how many lives the run starts with.
 				LOGGER.info("Selected ship: " + selectedShip.getName());
 
 					CampaignUpgrades campaignUpgrades = CampaignUpgrades.from(playerAssets.snapshot());
-					gameState = new GameState(1, 0, campaignUpgrades.getMaxLives(selectedShip),
-							0, 0);
+					gameState = new GameState(campaignStartStage, 0,
+							campaignUpgrades.getMaxLives(selectedShip), 0, 0);
+					// Retrying from the score screen starts a new game from Stage 1.
+					campaignStartStage = 1;
 
 					// Game & score.
 					RunSession runSession = new RunSession(UUID.randomUUID().toString());
@@ -222,6 +238,7 @@ public final class Core {
 						CampaignManager.updateMaxCampaignStage(
 								Math.min(gameState.getLevel() + 1,
 										CampaignStageData.getTotalStages()));
+						CampaignProgress.save();
 						LOGGER.info("Highest Stage is: " + CampaignManager.getMaxCampaignStage());
 
 						gameState = new GameState(gameState.getLevel() + 1,
@@ -236,6 +253,11 @@ public final class Core {
 					if (quitRun) {
 						returnCode = 1;
 						break;
+					}
+
+					if (gameState.getLevel() > CampaignStageData.getTotalStages()) {
+						CampaignManager.markAllStagesCleared();
+						CampaignProgress.save();
 					}
 
 					RunRecord completedRun = runSession.finish(gameState.getScore(),
