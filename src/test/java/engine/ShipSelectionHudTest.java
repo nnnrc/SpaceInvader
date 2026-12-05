@@ -19,6 +19,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import screen.Screen;
+import screen.ShipCustomization;
 import shop.ShopTestFixtures;
 
 class ShipSelectionHudTest {
@@ -84,7 +85,7 @@ class ShipSelectionHudTest {
     private void assertPreview(final BufferedImage image, final ShipType ship,
             final boolean visible) {
         int baseline = screen.getHeight() / 3 + ship.ordinal() * 85;
-        boolean hasPreview = hasColor(image, Color.GREEN, screen.getWidth() / 2 - 13,
+        boolean hasPreview = hasColor(image, ShipCustomization.getColor(), screen.getWidth() / 2 - 13,
                 baseline - 40, 26, 16);
         assertEquals(visible, hasPreview, "Only the highlighted ship should have a preview: " + ship);
     }

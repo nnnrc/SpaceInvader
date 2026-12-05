@@ -119,13 +119,13 @@ public class ScoreScreen extends Screen {
 		this.nameField.setFont(Core.getDrawManager().getKoreanFont()
 				.deriveFont(14f));
 		this.nameField.setBorder(null);
-		// Matches the game's black background/green-on-black text instead
+		// Matches the game's black background/accent-on-black text instead
 		// of Swing's default white field, since our own blit leaves this
 		// exact area for Swing alone to paint (see
 		// Frame.clipExcludingOverlays).
 		this.nameField.setBackground(Color.BLACK);
-		this.nameField.setForeground(Color.GREEN);
-		this.nameField.setCaretColor(Color.GREEN);
+		this.nameField.setForeground(ShipCustomization.getColor());
+		this.nameField.setCaretColor(ShipCustomization.getColor());
 		this.nameField.setFocusTraversalKeysEnabled(false);
 		// Escape/Space must keep updating the shared InputManager even
 		// while this field (not the main frame) has keyboard focus.
