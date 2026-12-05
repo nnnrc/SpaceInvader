@@ -47,6 +47,11 @@ tasks.withType(JavaCompile).configureEach {
 tasks.named('test', Test) {
     useJUnitPlatform()
     systemProperty 'file.encoding', 'UTF-8'
+    def testWorkDir = layout.buildDirectory.dir('test-work').get().asFile
+    workingDir = testWorkDir
+    doFirst {
+        testWorkDir.mkdirs()
+    }
 }
 
 tasks.named('check') {
