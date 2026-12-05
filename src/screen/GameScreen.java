@@ -1032,6 +1032,8 @@ public class GameScreen extends Screen {
 			drawManager.drawAnnihilatorGauge(
 					this,
 					this.annihilator.getChargeProgress());
+        else
+            drawManager.drawAnnihilatorGauge(this, getLaserGauge());
 
 		// Boss health bar, shown until the boss is defeated.
 		BossHudInfo bossHud = this.bossManager.getHudInfo();
@@ -1341,6 +1343,20 @@ public class GameScreen extends Screen {
         if (this.laserSoundId >= 0)
             AudioManager.stopSFX(this.laserSoundId);
         AudioManager.playSFX("audio/sfx/item_laser_cancel.wav");
+    }
+
+    /**
+     * Returns the laser gauge: it empties while firing and fills while
+     * recharging.
+     *
+     * @return Gauge value between 0 and 1, 1 meaning ready to fire.
+     */
+    private float getLaserGauge() {
+        long now = GameClock.now();
+        float value = this.laserActive
+                ? 1f - (now - this.laserStartedAt) / (float) LASER_MAX_DURATION
+                : 1f - (this.laserReadyAt - now) / (float) LASER_COOLDOWN;
+        return Math.max(0f, Math.min(1f, value));
     }
 
     /**
