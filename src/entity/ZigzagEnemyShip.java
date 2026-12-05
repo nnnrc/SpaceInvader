@@ -1,65 +1,71 @@
 package entity;
 
 import engine.DrawManager.SpriteType;
+import entity.firing.EnemyFiring;
+import entity.movement.EnemyMovement;
+import entity.movement.ZigzagMovement;
 
 /**
- * Implements an enemy ship that falls down the screen in a zigzag pattern, used
- * by the infinite mode.
+ * Enemy ship of the infinite mode. It moves and fires the way it is given;
+ * {@link EndlessEnemyFactory} picks both for each enemy type.
  */
 public class ZigzagEnemyShip extends EnemyShip {
 
-	/** Distance, in pixels, the ship travels sideways before turning back. */
-	private static final int ZIGZAG_AMPLITUDE = 40;
-	/** Sideways speed, in pixels per frame. */
-	private static final int LATERAL_SPEED = 2;
-	/** Scale applied to the downwards speed. */
-	private static final double FALL_SPEED_SCALE = 0.8;
-
-	/** Position in the x-axis the zigzag is centered on. */
-	private int originX;
-	/** Downwards speed, in pixels per frame. */
-	private int fallSpeed;
-	/** Fraction of a pixel of downwards movement not yet applied. */
-	private double fallRemainder;
-	/** Current sideways direction, 1 is right and -1 is left. */
-	private int direction;
+	private final EnemyMovement movement;
+	private final EnemyFiring firing;
 
 	/**
 	 * Constructor, establishes the ship's properties.
 	 *
 	 * @param positionX
-	 *            Initial position of the ship in the X axis, also the center of
-	 *            the zigzag.
+	 *            Initial position of the ship in the X axis.
 	 * @param positionY
 	 *            Initial position of the ship in the Y axis.
 	 * @param spriteType
-	 *            Sprite type, image corresponding to the ship.
-	 * @param fallSpeed
-	 *            Downwards speed, in pixels per frame.
+	 *            Sprite type of the ship.
+	 * @param movement
+	 *            How the ship moves each frame.
+	 * @param firing
+	 *            On which frames the ship fires.
 	 */
-	public ZigzagEnemyShip(final int positionX, final int positionY,
-			final SpriteType spriteType, final int fallSpeed) {
+	ZigzagEnemyShip(final int positionX, final int positionY,
+			final SpriteType spriteType, final EnemyMovement movement,
+			final EnemyFiring firing) {
 		super(positionX, positionY, spriteType);
 
-		this.originX = positionX;
-		this.fallSpeed = fallSpeed;
-		this.direction = Math.random() < 0.5 ? 1 : -1;
+		this.movement = movement;
+		this.firing = firing;
 	}
 
 	/**
-	 * Advances the ship one frame, falling down and swinging sideways.
+	 * Advances the ship one frame along its movement.
+	 *
+	 * @param targetX
+	 *            Center X of the player's ship, which some movements follow.
 	 */
-	public final void zigzagMove() {
-		if (Math.abs(this.positionX + this.direction * LATERAL_SPEED
-				- this.originX) > ZIGZAG_AMPLITUDE)
-			this.direction = -this.direction;
+	public final void moveOneFrame(final int targetX) {
+		int centerX = this.positionX + this.width / 2;
+		EnemyMovement.Step step = this.movement.next(targetX - centerX);
+		move(step.dx(), step.dy());
+	}
 
-		// Positions are whole pixels, so the scaled speed is accumulated.
-		double fall = this.fallSpeed * FALL_SPEED_SCALE + this.fallRemainder;
-		int fallStep = (int) fall;
-		this.fallRemainder = fall - fallStep;
+	/**
+	 * Whether the ship fires on the frame just moved.
+	 *
+	 * @return True if the ship should fire now.
+	 */
+	public final boolean shouldFire() {
+		return this.firing.shouldFire();
+	}
 
-		move(this.direction * LATERAL_SPEED, fallStep);
+	/** @return How the ship moves; used by tests. */
+	EnemyMovement getMovement() {
+		return this.movement;
+	}
+
+	/** @return How the ship fires; used by tests. */
+	EnemyFiring getFiring() {
+		return this.firing;
 	}
 
 	/**
@@ -68,6 +74,6 @@ public class ZigzagEnemyShip extends EnemyShip {
 	 * @return Sideways distance the ship covers from its center.
 	 */
 	public static int getZigzagAmplitude() {
-		return ZIGZAG_AMPLITUDE;
+		return ZigzagMovement.AMPLITUDE;
 	}
 }
