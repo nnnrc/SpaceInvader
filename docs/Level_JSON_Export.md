@@ -55,11 +55,14 @@ Concurrent filesystem changes and overwrite coordination belong to the caller.
 
 ## Verification
 
-Run `level.JsonLevelWriterTest` with JUnit Jupiter 5. Include `test/` as a test
-resource root on the runtime classpath, or copy its non-Java resources into the
-test output directory. The reference JSON is loaded as a classpath resource,
-so the working directory does not matter. Reference-file line endings are
-normalized to LF for comparison, including on Windows.
+From the repository root, run:
+
+```sh
+./gradlew test --tests level.JsonLevelWriterTest --tests level.JsonLevelRoundTripTest
+```
+
+Gradle puts the reference JSON from `src/test/resources/level/fixtures/` on the
+test classpath. The tests normalize reference-file line endings to LF for comparison.
 
 Eight tests cover exact UTF-8 output, sparse grids and wave order, immutable input
 values, deterministic overwrites, malformed-string failures, null arguments,
@@ -67,21 +70,7 @@ missing parents, directory/symlink rejection, and temporary-file cleanup after a
 injected atomic-move failure, and field-specific Unicode errors. The symlink check is skipped if symlinks are not
 available. The failure injection tests cleanup without relying on OS permissions.
 
-For an independent JSON-parser check, run:
+The round-trip tests also import the sample level and the reference fixture, export
+them, and verify that the Java reader recovers the same model data.
 
-```sh
-python3 test/level/verify_json_export.py
-```
-
-The script requires Python 3 and a JDK supporting `--release 8`, without external
-packages. It resolves inputs relative to its own location and uses a temporary
-build directory. An absolute script path also works from another directory.
-It reconstructs the repository sample and escaping fixture as Java models,
-exports them, and parses the actual output with Python's JSON parser. Both must
-match every original field. This check is also useful for machines without JUnit.
-Production sources and the new tests compile with Java 8 compatibility, and
-the existing standalone model checks pass. Some existing currency tests use
-Java 9 collection factories and cannot be compiled with `--release 8`.
-
-No production importer is implemented here. A Java import/export round trip
-with 331leo's reader and gameplay integration remains follow-up work for #16.
+The [import guide](Level_JSON_Import.md) describes the reader and its validation checks.

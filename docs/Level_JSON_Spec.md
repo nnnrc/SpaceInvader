@@ -1,7 +1,7 @@
 # Level JSON Format — Draft v1
 
 Status: draft contract. A shared model/interface prototype is available in
-`src/level/`; JSON export is implemented by `JsonLevelWriter`, and custom gameplay
+`src/main/java/level/`; JSON export is implemented by `JsonLevelWriter`, and custom gameplay
 handoff is available through `GameScreen.forCustomLevel` / `Core.playCustomLevel`.
 See `Level_JSON_Export.md` and `Custom_Level_Gameplay.md` for their behavior and
 checks. JSON import and menu wiring remain separate work.
@@ -40,7 +40,7 @@ selects the mode; this proposed format does not contain a `mode` field. The file
 saved play session. Score, remaining lives, current wave, achievement status,
 and player identity do not belong in this format.
 
-The example is `examples/levels/campaign-stage-01.json` at the repository root.
+The [sample level](../src/test/resources/examples/levels/campaign-stage-01.json) is in the test resources.
 Its identifier and name are sample values, not an official level registration.
 
 ## Modes and progression
