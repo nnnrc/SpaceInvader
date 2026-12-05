@@ -53,7 +53,7 @@ public class GameModeScreen extends Screen { // Implementation of the game mode 
                 } else if (this.selected == 0) {
                     this.returnCode = 8;
                 } else if (this.selected == 1) {
-                    this.returnCode = 2;
+                    this.returnCode = 17;
                 }
                 this.isRunning = false;
                 if(this.returnCode==1)

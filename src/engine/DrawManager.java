@@ -2707,15 +2707,36 @@ public final class DrawManager {
     }
 
     public void drawGameModeMenu(final Screen screen, final int option) {
-        String[] labels = { "Endless Mode", "Campaign Mode", "Back" };
+        drawOptionMenu(screen, "Game Mode",
+                new String[] { "Endless Mode", "Campaign Mode", "Back" },
+                option, -1);
+    }
 
+    /** Draws the campaign menu; a continueStage of 0 shows Continue in gray. */
+    public void drawCampaignModeMenu(final Screen screen, final int option,
+                                     final int continueStage) {
+        boolean continueEnabled = continueStage > 0;
+        String continueLabel = continueEnabled
+                ? "Continue (Stage " + continueStage + ")" : "Continue";
+        drawOptionMenu(screen, "Campaign",
+                new String[] { "New Game", continueLabel, "Back" },
+                option, continueEnabled ? -1 : 1);
+    }
+
+    /** Draws a title and options; disabledOption is -1 when every option is enabled. */
+    private void drawOptionMenu(final Screen screen, final String title,
+                                final String[] labels, final int option,
+                                final int disabledOption) {
         backBufferGraphics.setFont(fontBig);
         backBufferGraphics.setColor(Color.GREEN);
-        drawCenteredBigString(screen, "Game Mode", screen.getHeight() / 3);
+        drawCenteredBigString(screen, title, screen.getHeight() / 3);
 
         backBufferGraphics.setFont(fontRegular);
         for (int i = 0; i < labels.length; i++) {
-            backBufferGraphics.setColor(i == option ? Color.GREEN : Color.WHITE);
+            if (i == disabledOption)
+                backBufferGraphics.setColor(Color.GRAY);
+            else
+                backBufferGraphics.setColor(i == option ? Color.GREEN : Color.WHITE);
             drawCenteredRegularString(screen, labels[i],
                     screen.getHeight() / 3 + 60 + i * 40);
         }
