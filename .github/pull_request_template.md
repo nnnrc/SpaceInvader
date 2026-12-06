@@ -18,13 +18,13 @@ SCRUM-
 - [ ] Title is `type: summary (SCRUM-n)`, and the PR covers one Jira issue
 - [ ] Branch is `type/SCRUM-n-short-name`, up to date with `main`
 - [ ] CI is green
-- [ ] Ready for a Level 2 review by any teammate (not the author, TL, or Collaborator)
+- [ ] Ready for a Level 2 review by any teammate (not the author, TL, or Maintainer)
 
 ### Level 2 – Peer reviewer
 - [ ] Approved (or requested changes if something must be fixed)
 - [ ] Ended the approval with `Level 2: OK`
 
-### Level 3 – TL or Collaborator
+### Level 3 – TL or Maintainer
 - [ ] Approved
 - [ ] Merged with "Create a merge commit" (not squash)
 - [ ] Branch deleted
