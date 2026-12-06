@@ -48,9 +48,7 @@ import entity.Bullet;
 import vfx.Icon;
 import vfx.RankBadge;
 import vfx.ShipSprites;
-import screen.GameModeScreen;
 import java.awt.AlphaComposite;
-import java.awt.Graphics2D;
 import entity.FloatingText;
 
 /**
