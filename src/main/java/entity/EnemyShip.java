@@ -53,7 +53,7 @@ public class EnemyShip extends Entity {
      */
     public EnemyShip(final int positionX, final int positionY,
             final SpriteType spriteType) {
-     this(positionX, positionY, spriteType, 1);
+        this(positionX, positionY, spriteType, 1);
     }
 
     /** Creates an enemy with explicit positive initial health. */

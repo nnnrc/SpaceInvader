@@ -162,9 +162,9 @@ public class EnemyShipFormation implements Iterable<EnemyShip> {
     /** Number of not destroyed ships. */
     private int shipCount;
     //lowers the speed of enemy bullets by half when the temporary difficulty adjustment is active
-private int getBulletSpeed() {
-    return (int)DifficultyAdjustWhilePlaying.getInstance().adjustEnemyBulletSpeed(BULLET_SPEED);
-}
+    private int getBulletSpeed() {
+        return (int) DifficultyAdjustWhilePlaying.getInstance().adjustEnemyBulletSpeed(BULLET_SPEED);
+    }
     /** Actual occupied cells at the start, independent of grid capacity. */
     private int initialShipCount;
 

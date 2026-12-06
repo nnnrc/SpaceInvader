@@ -37,8 +37,8 @@ public class ScoreScreen extends Screen {
     /** Checks if the last stage was failed (no lives left). */
     private boolean stageFailed;
     private final List<Achievement> runUnlocks;
-  /** Checks if every campaign stage was cleared. */
-  private boolean gameCleared;
+    /** Checks if every campaign stage was cleared. */
+    private boolean gameCleared;
     /** Checks if the game that just ended was the infinite mode. */
     private boolean infiniteMode;
     /** Text describing the mode played: difficulty (campaign) or infinite. */
