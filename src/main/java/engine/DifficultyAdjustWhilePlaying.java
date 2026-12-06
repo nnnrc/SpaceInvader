@@ -11,8 +11,6 @@ package engine;
  */
 public class DifficultyAdjustWhilePlaying {
 
-
-
     private static final DifficultyAdjustWhilePlaying INSTANCE =
             new DifficultyAdjustWhilePlaying();
 
@@ -67,10 +65,8 @@ public class DifficultyAdjustWhilePlaying {
     /** Returns the adjusted enemy bullet speed depending on whether the difficulty is adjusted. */
     public double adjustEnemyBulletSpeed(double baseSpeed) {
         if (tooLowLives&&!ClearedEnoughLevels) {
-            return   (baseSpeed * 0.5);
+            return (baseSpeed * 0.5);
         }
-            return baseSpeed;
+        return baseSpeed;
     }
-
-
 }

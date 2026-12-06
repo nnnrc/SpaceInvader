@@ -192,11 +192,11 @@ public class ControlsSettingsScreen extends Screen {
     }
 
     private boolean isKeyAssignedToAnotherAction(final int keyCode) {
-    return (this.selectedOption != LEFT_OPTION
-            && ControlsConfig.getKey(ControlsConfig.LEFT) == keyCode)
-            || (this.selectedOption != RIGHT_OPTION
-                    && ControlsConfig.getKey(ControlsConfig.RIGHT) == keyCode)
-            || (this.selectedOption != FIRE_OPTION
-                    && ControlsConfig.getKey(ControlsConfig.FIRE) == keyCode);
-}
+        return (this.selectedOption != LEFT_OPTION
+                && ControlsConfig.getKey(ControlsConfig.LEFT) == keyCode)
+                || (this.selectedOption != RIGHT_OPTION
+                && ControlsConfig.getKey(ControlsConfig.RIGHT) == keyCode)
+                || (this.selectedOption != FIRE_OPTION
+                && ControlsConfig.getKey(ControlsConfig.FIRE) == keyCode);
+    }
 }
