@@ -11,7 +11,7 @@ For the final project, our nine members worked as one team in this repository. T
 | Name | Role | GitHub |
 | --- | --- | --- |
 | Chanyoung Lee | Team Leader (TL): collaboration rules, sprint planning, Level 3 review | [@leechanyoung0710](https://github.com/leechanyoung0710) |
-| Sihoon Kim | Collaborator: codebase, build and CI, Level 3 review | [@nnnrc](https://github.com/nnnrc) |
+| Sihoon Kim | Maintainer: codebase, build and CI, Level 3 review | [@nnnrc](https://github.com/nnnrc) |
 | Hyeonmin Jeon | Teammate | [@oihsie](https://github.com/oihsie) |
 | Jaesung Yoo | Teammate | [@jaesung-rtp](https://github.com/jaesung-rtp) |
 | Jisuk Byeon | Teammate | [@jisuk24](https://github.com/jisuk24) |
@@ -36,11 +36,11 @@ Every change follows the same path:
 Jira issue (P1–P5)
   └─ Level 1  Author: branch type/SCRUM-n-short-name → pull request (template filled in, CI green)
        └─ Level 2  Peer review: any other teammate approves → "Level 2: OK"
-            └─ Level 3  TL or Collaborator approves → merge commit → branch deleted → Jira issue Done
+            └─ Level 3  TL or Maintainer approves → merge commit → branch deleted → Jira issue Done
 ```
 
 - Branch names and PR titles include the Jira key, such as `feat/SCRUM-24-campaign-continue` and `feat: add New Game and Continue to the campaign menu (SCRUM-24)`.
-- Each PR covers one Jira issue. Only the TL or the Collaborator merges into `main`.
+- Each PR covers one Jira issue. Only the TL or the Maintainer merges into `main`.
 - Shared records (Jira, GitHub, Slack channels, wiki) are written in English so that every member can read them.
 
 | Wiki page | What it covers |
