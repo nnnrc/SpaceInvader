@@ -101,14 +101,14 @@ class CampaignRewardIntegrationTest {
         GameScreen game = stage(1, 1);
         GameplayConfig.setDifficulty((difficulty + 1) % 3);
         Core.runCampaignStage(game, rewards, screen -> {
-            screen.initialize();
-            clearWave(screen);
-            assertTrue(screen.isStageCleared());
-            assertEquals(0, assets.getBalance());
-            assertEquals(0, rewards.getPendingCurrency());
-            assertFalse(Files.exists(save), "Clear rewards wait until the game screen finishes.");
-            advance(screen);
-        });
+                    screen.initialize();
+                    clearWave(screen);
+                    assertTrue(screen.isStageCleared());
+                    assertEquals(0, assets.getBalance());
+                    assertEquals(0, rewards.getPendingCurrency());
+                    assertFalse(Files.exists(save), "Clear rewards wait until the game screen finishes.");
+                    advance(screen);
+                });
         assertEquals(amount, assets.getBalance());
         assertEquals(amount, files.loadPlayerAssets(save).getBalance());
         game.getGameplayEvents().publish(new LevelCompletedEvent(1, GameplayConfig.HARD));
@@ -118,15 +118,15 @@ class CampaignRewardIntegrationTest {
     @Test
     void incompleteWaveAndDeathDoNotPay() {
         Core.runCampaignStage(stage(1, 2), rewards, screen -> {
-            screen.initialize();
-            clearWave(screen);
-            assertFalse(screen.isStageCleared());
-            assertEquals(0, assets.getBalance());
-            assertFalse(Files.exists(save));
-            screen.getPlayerStatus().takeDamage(screen.getPlayerStatus().getLives());
-            clearWave(screen);
-            assertFalse(screen.isStageCleared());
-        });
+                    screen.initialize();
+                    clearWave(screen);
+                    assertFalse(screen.isStageCleared());
+                    assertEquals(0, assets.getBalance());
+                    assertFalse(Files.exists(save));
+                    screen.getPlayerStatus().takeDamage(screen.getPlayerStatus().getLives());
+                    clearWave(screen);
+                    assertFalse(screen.isStageCleared());
+                });
         assertEquals(0, assets.getBalance());
         assertFalse(Files.exists(save));
     }
@@ -136,13 +136,13 @@ class CampaignRewardIntegrationTest {
         ShopController shop = ShopTestFixtures.upgradeController(assets,
                 new ShopTestFixtures.SaveFile(files, save));
         Core.runCampaignStage(stage(1, 2), rewards, screen -> {
-            screen.initialize();
-            clearWave(screen);
-            assertEquals(0, shop.snapshot().getBalance());
-            clearWave(screen);
-            advance(screen);
-            assertEquals(0, shop.snapshot().getBalance());
-        });
+                    screen.initialize();
+                    clearWave(screen);
+                    assertEquals(0, shop.snapshot().getBalance());
+                    clearWave(screen);
+                    advance(screen);
+                    assertEquals(0, shop.snapshot().getBalance());
+                });
         assertEquals(100, shop.snapshot().getBalance());
         assertEquals(PurchaseResult.SUCCESS, shop.purchase(PermanentUpgrade.HULL.getProductId(1)));
         PlayerAssets reloaded = new PlayerAssets();
@@ -155,27 +155,27 @@ class CampaignRewardIntegrationTest {
     @Test
     void finalBossMustBeDefeatedBeforeReward() throws Exception {
         Core.runCampaignStage(stage(CampaignStageData.getTotalStages(), 1), rewards, screen -> {
-            screen.initialize();
-            clearWave(screen);
-            assertEquals(0, assets.getBalance());
-            assertFalse(Files.exists(save));
-            try {
-                Object manager = field(screen, "bossManager");
-                Boss boss = (Boss) manager.getClass().getMethod("getBoss").invoke(manager);
-                assertNotNull(boss);
-                Method damage = GameScreen.class.getDeclaredMethod("damageBoss", int.class);
-                damage.setAccessible(true);
-                damage.invoke(screen, boss.getMaxHealth());
-                Field cooldown = GameScreen.class.getDeclaredField("bossExplosionCooldown");
-                cooldown.setAccessible(true);
-                cooldown.set(screen, Core.getCooldown(0));
-            } catch (ReflectiveOperationException failure) {
-                throw new AssertionError(failure);
-            }
-            advance(screen);
-            assertTrue(screen.isStageCleared());
-            assertEquals(0, assets.getBalance());
-        });
+                    screen.initialize();
+                    clearWave(screen);
+                    assertEquals(0, assets.getBalance());
+                    assertFalse(Files.exists(save));
+                    try {
+                        Object manager = field(screen, "bossManager");
+                        Boss boss = (Boss) manager.getClass().getMethod("getBoss").invoke(manager);
+                        assertNotNull(boss);
+                        Method damage = GameScreen.class.getDeclaredMethod("damageBoss", int.class);
+                        damage.setAccessible(true);
+                        damage.invoke(screen, boss.getMaxHealth());
+                        Field cooldown = GameScreen.class.getDeclaredField("bossExplosionCooldown");
+                        cooldown.setAccessible(true);
+                        cooldown.set(screen, Core.getCooldown(0));
+                    } catch (ReflectiveOperationException failure) {
+                        throw new AssertionError(failure);
+                    }
+                    advance(screen);
+                    assertTrue(screen.isStageCleared());
+                    assertEquals(0, assets.getBalance());
+                });
         assertEquals(100, assets.getBalance());
         assertEquals(100, files.loadPlayerAssets(save).getBalance());
     }
@@ -187,7 +187,7 @@ class CampaignRewardIntegrationTest {
         early.getGameplayEvents().publish(new LevelCompletedEvent(1, GameplayConfig.NORMAL));
         GameScreen failed = stage(1, 1);
         assertThrows(IllegalStateException.class, () -> Core.runCampaignStage(failed, rewards,
-                screen -> { throw new IllegalStateException("runner failed"); }));
+                                screen -> { throw new IllegalStateException("runner failed"); }));
         failed.getGameplayEvents().publish(new LevelCompletedEvent(1, GameplayConfig.NORMAL));
         assertEquals(0, assets.getBalance());
         assertFalse(Files.exists(save));
@@ -200,10 +200,10 @@ class CampaignRewardIntegrationTest {
         LevelDefinition level = new LevelDefinition(1, "campaign-stage-01", "Custom",
                 Collections.singletonList(wave));
         Core.runCustomLevel(level, 1.0, 448, 520, 60, screen -> {
-            screen.initialize();
-            clearWave(screen);
-            assertTrue(screen.isStageCleared());
-        });
+                    screen.initialize();
+                    clearWave(screen);
+                    assertTrue(screen.isStageCleared());
+                });
         assertEquals(SettlementResult.SUCCESS, rewards.retryPendingRewards());
         assertEquals(0, assets.getBalance());
         assertFalse(Files.exists(save));

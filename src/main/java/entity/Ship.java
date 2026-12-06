@@ -79,7 +79,7 @@ public class Ship extends Entity {
     private boolean isShieldActive = false;
 
     private static final Color[] CHAMELEON_COLORS = {
-            Color.CYAN,
+        Color.CYAN,
             Color.MAGENTA,
             Color.YELLOW,
             Color.ORANGE,
@@ -418,7 +418,7 @@ public class Ship extends Entity {
             long elapsed = System.nanoTime() - this.chameleonActivationTime;
 
             int index = (int) ((elapsed / entity.item.ChameleonHull.COLOR_INTERVAL_NANOS)
-                    % CHAMELEON_COLORS.length);
+                                    % CHAMELEON_COLORS.length);
 
             setColor(CHAMELEON_COLORS[index]);
         } else if (this.damageFeedbackCooldown != null
@@ -687,8 +687,8 @@ public class Ship extends Entity {
                 * (entity.item.ChameleonHull.SPEED_MULTIPLIER - 1.0);
 
         int extraPixels = (int) (this.chameleonMovementRemainder >= 0
-                ? Math.floor(this.chameleonMovementRemainder + 1e-9)
-                : Math.ceil(this.chameleonMovementRemainder - 1e-9));
+                                ? Math.floor(this.chameleonMovementRemainder + 1e-9)
+                                : Math.ceil(this.chameleonMovementRemainder - 1e-9));
 
         this.positionX += extraPixels;
         this.chameleonMovementRemainder -= extraPixels;

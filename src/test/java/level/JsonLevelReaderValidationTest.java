@@ -88,7 +88,7 @@ class JsonLevelReaderValidationTest {
     void enforcesCallerRegistryAndLimitsBeforeReturningADefinition() throws Exception {
         String custom = valid().replace("\"A\"", "\"boss\"").replace("\"health\":1", "\"health\":20");
         JsonLevelReader configured = new JsonLevelReader(LevelImportPolicy.builder()
-                .enemyTypes(Arrays.asList("boss")).maxEnemyHealth(20).build());
+                                .enemyTypes(Arrays.asList("boss")).maxEnemyHealth(20).build());
         EnemyCell cell = configured.read(write(custom)).getWaves().get(0).getCell(0, 0);
         assertEquals("boss", cell.getEnemyType());
         assertEquals(20, cell.getHealth());
@@ -107,7 +107,7 @@ class JsonLevelReaderValidationTest {
         String many = "{\"schemaVersion\":1,\"id\":\"stage\",\"name\":\"Stage\",\"waves\":[" + waves + "]}";
         invalid(many, "waves");
         assertEquals(11, new JsonLevelReader(LevelImportPolicy.builder().maxWaves(11).build())
-                .read(write(many)).getWaves().size());
+                        .read(write(many)).getWaves().size());
     }
 
     @Test

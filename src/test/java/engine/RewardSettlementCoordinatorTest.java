@@ -58,7 +58,7 @@ class RewardSettlementCoordinatorTest {
 
         // Force an overflow condition in PlayerAssets
         assertTrue(assets.restore(new PlayerAssetsState(Integer.MAX_VALUE,
-                Collections.<String>emptySet(), Collections.<String, Integer>emptyMap())));
+                                Collections.<String>emptySet(), Collections.<String, Integer>emptyMap())));
         assertTrue(rewards.rewardEnemy("BASIC")); // 10 pending
 
         SettlementResult result = coordinator.processSettlement();
@@ -111,7 +111,7 @@ class RewardSettlementCoordinatorTest {
     @Test
     void testSaveRetrySucceedsWhenNewRewardsWouldOverflow() throws IOException {
         assertTrue(assets.restore(new PlayerAssetsState(Integer.MAX_VALUE - 25,
-                Collections.<String>emptySet(), Collections.<String, Integer>emptyMap())));
+                                Collections.<String>emptySet(), Collections.<String, Integer>emptyMap())));
         Path savePath = createBlockedSavePath();
         RewardSettlementCoordinator coordinator = new RewardSettlementCoordinator(rewards, assets, fileManager, savePath);
         assertTrue(rewards.rewardEnemy("FAST"));

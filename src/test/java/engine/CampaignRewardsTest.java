@@ -143,6 +143,6 @@ class CampaignRewardsTest {
         assertEquals(Integer.MAX_VALUE, assets.getBalance());
         assertEquals(Integer.MAX_VALUE, files.loadPlayerAssets(save).getBalance());
         assertTrue(files.loadPlayerAssets(save).getUnlockedContentIds()
-                .contains(PermanentUpgrade.HULL.getProductId(2)));
+                        .contains(PermanentUpgrade.HULL.getProductId(2)));
     }
 }

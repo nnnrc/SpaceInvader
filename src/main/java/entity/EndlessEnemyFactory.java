@@ -14,43 +14,43 @@ import entity.movement.ZigzagMovement;
  */
 public final class EndlessEnemyFactory {
 
-	/** Chance per frame that an enemy fires a random shot. */
-	static final double RANDOM_FIRE_CHANCE = 0.003;
+    /** Chance per frame that an enemy fires a random shot. */
+    static final double RANDOM_FIRE_CHANCE = 0.003;
 
-	private EndlessEnemyFactory() {
-	}
+    private EndlessEnemyFactory() {
+    }
 
-	/**
-	 * Creates one enemy.
-	 *
-	 * @param positionX
-	 *            Initial position of the ship in the X axis.
-	 * @param positionY
-	 *            Initial position of the ship in the Y axis.
-	 * @param spriteType
-	 *            Sprite type, which also decides how the ship moves and fires.
-	 * @param fallSpeed
-	 *            Base downwards speed, in pixels per frame.
-	 * @return A new enemy.
-	 */
-	public static ZigzagEnemyShip create(final int positionX,
-			final int positionY, final SpriteType spriteType,
-			final int fallSpeed) {
-		EnemyFiring randomFiring = new RandomFiring(RANDOM_FIRE_CHANCE);
-		switch (spriteType) {
-			case EnemyShipB1 :
-			case EnemyShipB2 :
-				return new ZigzagEnemyShip(positionX, positionY, spriteType,
-						new DiveMovement(fallSpeed), randomFiring);
-			case EnemyShipC1 :
-			case EnemyShipC2 : {
-				HoverMovement hover = new HoverMovement(fallSpeed);
-				return new ZigzagEnemyShip(positionX, positionY, spriteType,
-						hover, new HoverFiring(hover, randomFiring));
-			}
-			default :
-				return new ZigzagEnemyShip(positionX, positionY, spriteType,
-						new ZigzagMovement(fallSpeed), randomFiring);
-		}
-	}
+    /**
+     * Creates one enemy.
+     *
+     * @param positionX
+     *            Initial position of the ship in the X axis.
+     * @param positionY
+     *            Initial position of the ship in the Y axis.
+     * @param spriteType
+     *            Sprite type, which also decides how the ship moves and fires.
+     * @param fallSpeed
+     *            Base downwards speed, in pixels per frame.
+     * @return A new enemy.
+     */
+    public static ZigzagEnemyShip create(final int positionX,
+            final int positionY, final SpriteType spriteType,
+            final int fallSpeed) {
+        EnemyFiring randomFiring = new RandomFiring(RANDOM_FIRE_CHANCE);
+        switch (spriteType) {
+            case EnemyShipB1 :
+            case EnemyShipB2 :
+                return new ZigzagEnemyShip(positionX, positionY, spriteType,
+                        new DiveMovement(fallSpeed), randomFiring);
+            case EnemyShipC1 :
+            case EnemyShipC2 : {
+                    HoverMovement hover = new HoverMovement(fallSpeed);
+                    return new ZigzagEnemyShip(positionX, positionY, spriteType,
+                            hover, new HoverFiring(hover, randomFiring));
+                }
+            default :
+                return new ZigzagEnemyShip(positionX, positionY, spriteType,
+                        new ZigzagMovement(fallSpeed), randomFiring);
+        }
+    }
 }

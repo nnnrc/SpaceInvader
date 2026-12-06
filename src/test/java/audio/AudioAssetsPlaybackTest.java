@@ -45,16 +45,16 @@ class AudioAssetsPlaybackTest {
             List<Path> files;
             try (Stream<Path> paths = Files.walk(directory)) {
                 files = paths.filter(Files::isRegularFile)
-                        .filter(path -> path.getFileName().toString()
-                                .toLowerCase(Locale.ROOT).endsWith(".wav"))
-                        .sorted()
-                        .collect(Collectors.toList());
+                                .filter(path -> path.getFileName().toString()
+                                                .toLowerCase(Locale.ROOT).endsWith(".wav"))
+                                .sorted()
+                                .collect(Collectors.toList());
             }
             assertFalse(files.isEmpty(), "No WAV assets found under " + folder);
 
             for (Path file : files) {
                 String resourcePath = folder + "/" + directory.relativize(file).toString()
-                        .replace(File.separatorChar, '/');
+                                        .replace(File.separatorChar, '/');
                 tests.add(DynamicTest.dynamicTest(resourcePath,
                         () -> checkPlayback(cache, resourcePath)));
             }

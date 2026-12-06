@@ -23,7 +23,7 @@ class PermanentUpgradesTest {
     void setUp() {
         assets = new PlayerAssets();
         assets.restore(new PlayerAssetsState(3000, Collections.singleton("legacy.ship"),
-                Collections.singletonMap("legacy.item", 4)));
+                        Collections.singletonMap("legacy.item", 4)));
         save = new ShopTestFixtures.SaveFile(Core.getFileManager(), temp.resolve("assets.properties"));
         shop = ShopTestFixtures.upgradeController(assets, save);
     }

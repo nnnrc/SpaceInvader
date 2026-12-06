@@ -36,18 +36,18 @@ public final class CustomLevelFileDemo {
         try {
             Core.getDrawManager().setFrame(frame);
             CustomLevelSession session = new CustomLevelSession(frame.getWidth(), frame.getHeight(),
-                    new JsonLevelReader(), new JsonLevelWriter(), () -> 1.0, definition -> {
-                        GameScreen screen = GameScreen.forCustomLevel(new GameState(1, 0, 3, 0, 0),
-                                definition, 1.0, frame.getWidth(), frame.getHeight(), 60);
-                        frame.setScreen(screen);
-                        System.out.println("Custom stage cleared: " + screen.isStageCleared());
-                        return screen.getGameState();
-                    });
+                            new JsonLevelReader(), new JsonLevelWriter(), () -> 1.0, definition -> {
+                                GameScreen screen = GameScreen.forCustomLevel(new GameState(1, 0, 3, 0, 0),
+                                                definition, 1.0, frame.getWidth(), frame.getHeight(), 60);
+                                frame.setScreen(screen);
+                                System.out.println("Custom stage cleared: " + screen.isStageCleared());
+                                return screen.getGameState();
+                            });
             LevelDefinition loaded = session.load(source);
             System.out.println("Loaded: " + loaded.getName() + " (" + loaded.getWaves().size() + " waves)");
             session.play();
             System.out.println("Official unlock unchanged: "
-                    + (unlocked == CampaignManager.getMaxCampaignStage()));
+                            + (unlocked == CampaignManager.getMaxCampaignStage()));
             if (destination != null) {
                 session.save(destination);
                 session.load(destination);

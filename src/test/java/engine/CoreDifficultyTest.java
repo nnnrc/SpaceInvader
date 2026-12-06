@@ -34,7 +34,7 @@ class CoreDifficultyTest {
                         (int) Math.round(
                                 configured.getBaseSpeed() * multiplier));
                 int expectedShooting = Math.max(250,
-                        (int) Math.round(
+                                (int) Math.round(
                                 configured.getShootingFrecuency()
                                         * multiplier));
 

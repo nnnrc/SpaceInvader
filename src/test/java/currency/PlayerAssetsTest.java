@@ -106,7 +106,7 @@ class PlayerAssetsTest {
         PlayerAssetsState snapshot = populatedState();
         PlayerAssets target = new PlayerAssets();
         assertTrue(target.restore(new PlayerAssetsState(999, Collections.singleton("OLD_STAGE"),
-                Collections.singletonMap("OLD_ITEM", 4))));
+                                Collections.singletonMap("OLD_ITEM", 4))));
 
         assertTrue(target.restore(snapshot));
 
@@ -165,8 +165,8 @@ class PlayerAssetsTest {
     void restoreAcceptsMaximumBalanceAndQuantity() {
         PlayerAssets assets = new PlayerAssets();
         PlayerAssetsState maximum = new PlayerAssetsState(Integer.MAX_VALUE,
-                Collections.singleton("BGM_01"),
-                Collections.singletonMap("BOMB", Integer.MAX_VALUE));
+                        Collections.singleton("BGM_01"),
+                        Collections.singletonMap("BOMB", Integer.MAX_VALUE));
         assertTrue(assets.restore(maximum));
         assertStateEquals(maximum, assets.snapshot());
         assertFalse(assets.addCurrency(1));

@@ -43,7 +43,7 @@ Run a task with `.\gradlew.bat <task>` on Windows or `sh ./gradlew <task>` on ma
 
 JUnit reports are written to `build/reports/tests/test/index.html`. The records tests leave screenshots in `out/` for manual review.
 
-Spotless checks trailing whitespace, final newlines, and LF line endings.
+Spotless checks trailing whitespace, final newlines, LF line endings, and spaces in Java indentation. Use four spaces per Java indentation level.
 
 Gradle discovers JUnit tests automatically. To run one test class, use `test --tests engine.FileManagerTest`. Use `tasks` to list the available tasks.
 

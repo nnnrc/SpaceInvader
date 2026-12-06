@@ -158,8 +158,8 @@ public final class BossManager {
         }
         bossBullets.addAll(result.getBullets());
         this.eventManager.publish(BossEvent.attack(this.boss,
-                result.getAttackType(), result.isSpecial(), result.isWindup(),
-                result.getBullets().size()));
+                        result.getAttackType(), result.isSpecial(), result.isWindup(),
+                        result.getBullets().size()));
     }
 
     /** @return Boss information for the Level Design System. */

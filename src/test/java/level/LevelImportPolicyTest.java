@@ -60,6 +60,6 @@ class LevelImportPolicyTest {
             assertThrows(IllegalArgumentException.class, builder::build);
         }
         assertEquals(0, LevelImportPolicy.builder().maxMovementBaseFrames(0)
-                .build().getMaxMovementBaseFrames());
+                        .build().getMaxMovementBaseFrames());
     }
 }

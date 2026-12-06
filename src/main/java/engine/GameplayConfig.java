@@ -30,12 +30,12 @@ public final class GameplayConfig {
 
     public static double getMultiplier() {
         switch (getDifficulty()) {
-        case EASY:
-            return 1.25;
-        case HARD:
-            return 0.8;
-        default:
-            return 1.0;
+            case EASY:
+                return 1.25;
+            case HARD:
+                return 0.8;
+            default:
+                return 1.0;
         }
     }
 }

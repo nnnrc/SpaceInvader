@@ -161,7 +161,7 @@ public abstract class SpecialAttack {
                     .adjustEnemyBulletSpeed(this.speed);
             for (int i = 0; i < this.count; i++)
                 bullets.add(BossBullet.fromAngle(originX, originY,
-                        this.offset + i * step, adjustedSpeed, damage, true));
+                                this.offset + i * step, adjustedSpeed, damage, true));
             this.offset = (this.offset + step / 2) % 360.0;
             return bullets;
         }

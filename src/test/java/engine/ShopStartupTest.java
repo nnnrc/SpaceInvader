@@ -54,8 +54,8 @@ class ShopStartupTest {
             return;
         }
         PlayerAssetsState persisted = new PlayerAssetsState(700,
-                Collections.singleton(ShopTestFixtures.UNLOCK),
-                Collections.singletonMap("legacy.item", 2));
+                        Collections.singleton(ShopTestFixtures.UNLOCK),
+                        Collections.singletonMap("legacy.item", 2));
         files.savePlayerAssets(persisted, save);
         byte[] saved = Files.readAllBytes(save);
         PlayerAssets shared = new PlayerAssets();
@@ -84,8 +84,8 @@ class ShopStartupTest {
         }
         PlayerAssets shared = new PlayerAssets();
         PlayerAssetsState before = new PlayerAssetsState(1000,
-                Collections.singleton(ShopTestFixtures.UNLOCK),
-                Collections.singletonMap("legacy.item", 3));
+                        Collections.singleton(ShopTestFixtures.UNLOCK),
+                        Collections.singletonMap("legacy.item", 3));
         shared.restore(before);
         byte[] corrupt = "version=999\nbalance=0\n".getBytes(StandardCharsets.UTF_8);
         Files.write(save, corrupt);
@@ -98,8 +98,8 @@ class ShopStartupTest {
         assertArrayEquals(corrupt, Files.readAllBytes(save));
 
         PlayerAssetsState recovered = new PlayerAssetsState(650,
-                Collections.singleton(ShopTestFixtures.UNLOCK),
-                Collections.singletonMap("legacy.item", 1));
+                        Collections.singleton(ShopTestFixtures.UNLOCK),
+                        Collections.singletonMap("legacy.item", 1));
         files.savePlayerAssets(recovered, save);
         byte[] repairedSave = Files.readAllBytes(save);
 
@@ -195,7 +195,7 @@ class ShopStartupTest {
                 "-cp", classpath, ShopStartupTest.class.getName(),
                 temp.toString(), scenario);
         Process process = new ProcessBuilder(command)
-                .directory(temp.toFile()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
+                        .directory(temp.toFile()).redirectErrorStream(true).redirectOutput(log.toFile()).start();
         try {
             assertTrue(process.waitFor(30, TimeUnit.SECONDS), "Isolated storage test timed out.");
             assertEquals(0, process.exitValue(), Files.readString(log));
@@ -221,23 +221,23 @@ class ShopStartupTest {
         test.files = Core.getFileManager();
         test.save = actual;
         switch (args[1]) {
-        case "missing":
-            test.missingSaveCreatesEmptySessionWithoutWriting();
-            break;
-        case "saved":
-            test.validSaveLoadsIntoTheSameSharedAssetObject();
-            break;
-        case "corrupt":
-            test.corruptLoadPreservesMemoryAndFileAndCanBeRetried();
-            break;
-        case "purchase":
-            test.purchasesUseDefaultSaveAndRestoreOnStartup();
-            break;
-        case "campaign-reward":
-            test.campaignRewardsUseTheShopsDefaultSaveAndSurviveReload();
-            break;
-        default:
-            throw new IllegalArgumentException("Unknown storage test: " + args[1]);
+            case "missing":
+                test.missingSaveCreatesEmptySessionWithoutWriting();
+                break;
+            case "saved":
+                test.validSaveLoadsIntoTheSameSharedAssetObject();
+                break;
+            case "corrupt":
+                test.corruptLoadPreservesMemoryAndFileAndCanBeRetried();
+                break;
+            case "purchase":
+                test.purchasesUseDefaultSaveAndRestoreOnStartup();
+                break;
+            case "campaign-reward":
+                test.campaignRewardsUseTheShopsDefaultSaveAndSurviveReload();
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown storage test: " + args[1]);
         }
     }
 }

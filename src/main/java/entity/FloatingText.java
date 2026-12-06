@@ -12,8 +12,8 @@ public class FloatingText {
     private final double upwardSpeed;
 
     public FloatingText(final double x, final double y, final String text,
-                        final Color color, final double durationSeconds,
-                        final double upwardSpeed) {
+            final Color color, final double durationSeconds,
+            final double upwardSpeed) {
         this.x = x;
         this.y = y;
         this.text = text;

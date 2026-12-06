@@ -56,15 +56,15 @@ public final class ShopPreview {
                 int choice;
                 do {
                     int result = frame.setScreen(new ShopScreen(
-                            frame.getWidth(), frame.getHeight(), 60, controller));
+                                            frame.getWidth(), frame.getHeight(), 60, controller));
                     check(result == ShopScreen.RETURN_TO_MAIN_MENU, "Return contract");
                     System.out.println("Returned Main Menu code: " + result);
                     releaseKeys();
                     choice = JOptionPane.showOptionDialog(frame,
-                            "Shop returned code " + result + ". Reopen with the same assets?",
-                            "Shop preview", JOptionPane.DEFAULT_OPTION,
-                            JOptionPane.INFORMATION_MESSAGE, null,
-                            new String[] { "Reopen shop", "Close preview" }, "Reopen shop");
+                                    "Shop returned code " + result + ". Reopen with the same assets?",
+                                    "Shop preview", JOptionPane.DEFAULT_OPTION,
+                                    JOptionPane.INFORMATION_MESSAGE, null,
+                                    new String[] { "Reopen shop", "Close preview" }, "Reopen shop");
                 } while (choice == 0);
             }
             System.out.println("Preview artifacts: " + output);
@@ -123,8 +123,8 @@ public final class ShopPreview {
         check(shop.getSaveStatus() == ShopController.SaveStatus.SAVED, "Retry saves");
         PlayerAssetsState restored = saveFile.load();
         check(restored.getBalance() == 150
-                && PermanentUpgrade.HULL.getLevel(restored) == 2
-                && restored.getUnlockedContentIds().contains(ShopTestFixtures.UNLOCK), "Reload both assets");
+                        && PermanentUpgrade.HULL.getLevel(restored) == 2
+                        && restored.getUnlockedContentIds().contains(ShopTestFixtures.UNLOCK), "Reload both assets");
 
         run(frame, ShopTestFixtures.controller(assets, saveFile, java.util.Collections.<ShopProduct>emptyList()),
                 new int[] {0, space}, new String[] {"08-empty", null});
@@ -134,7 +134,7 @@ public final class ShopPreview {
         List<ShopProduct> many = new ArrayList<ShopProduct>();
         for (int i = 0; i < 8; i++) {
             many.add(new ShopProduct("TEST_" + i, "Sample product with a very long readable name " + i,
-                    Category.UPGRADE, Integer.MAX_VALUE));
+                            Category.UPGRADE, Integer.MAX_VALUE));
         }
         run(frame, ShopTestFixtures.controller(assets, saveFile, many),
                 new int[] {0, right, 0, right, 0, right, 0, right, 0, escape},
@@ -149,7 +149,7 @@ public final class ShopPreview {
         run(frame, shop, new int[] {0, KeyEvent.VK_UP, 0, space},
                 new String[] {null, "16-back-option", null, null});
         System.out.println("SMOKE PASSED: purchases, held input, rejection, save retry,"
-                + " reentry, reload, empty catalog, card navigation, Back and Escape.");
+                        + " reentry, reload, empty catalog, card navigation, Back and Escape.");
     }
 
     private static void run(Frame frame, ShopController controller, final int[] keys, final String[] captures) {
@@ -192,7 +192,7 @@ public final class ShopPreview {
 
     private static void setKey(int code, boolean down) {
         KeyEvent event = new KeyEvent(KEY_SOURCE, down ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED,
-                0, 0, code, KeyEvent.CHAR_UNDEFINED);
+                        0, 0, code, KeyEvent.CHAR_UNDEFINED);
         if (down) Core.getInputManager().keyPressed(event);
         else Core.getInputManager().keyReleased(event);
     }

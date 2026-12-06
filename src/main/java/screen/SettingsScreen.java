@@ -139,19 +139,19 @@ public class SettingsScreen extends Screen {
     private void confirmSelectedOption() {
         int option = this.options[this.selectedOption];
         switch (option) {
-        case AUDIO_OPTION:
-            this.returnCode = 5;
-            break;
-        case CONTROLS_OPTION:
-            this.returnCode = 6;
-            break;
-        case GAMEPLAY_OPTION:
-            this.returnCode = 7;
-            break;
-        case BACK_OPTION:
-        default:
-            this.returnCode = 1;
-            break;
+            case AUDIO_OPTION:
+                this.returnCode = 5;
+                break;
+            case CONTROLS_OPTION:
+                this.returnCode = 6;
+                break;
+            case GAMEPLAY_OPTION:
+                this.returnCode = 7;
+                break;
+            case BACK_OPTION:
+            default:
+                this.returnCode = 1;
+                break;
         }
         if(option == BACK_OPTION){
             AudioManager.playSFX("audio/sfx/menu_back.wav");

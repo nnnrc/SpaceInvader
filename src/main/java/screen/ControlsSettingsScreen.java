@@ -118,8 +118,8 @@ public class ControlsSettingsScreen extends Screen {
      */
     private boolean handleMouse(final boolean newMouseClick) {
         int hoveredOption = drawManager.getControlsSettingsOptionAt(this,
-                this.selectedOption, this.waitingForKey,
-                inputManager.getMouseX(), inputManager.getMouseY());
+                        this.selectedOption, this.waitingForKey,
+                        inputManager.getMouseX(), inputManager.getMouseY());
 
         // Select an option when the mouse moves onto it.
         if (hoveredOption != this.lastHoveredOption) {
@@ -192,11 +192,11 @@ public class ControlsSettingsScreen extends Screen {
     }
 
     private boolean isKeyAssignedToAnotherAction(final int keyCode) {
-    return (this.selectedOption != LEFT_OPTION
-            && ControlsConfig.getKey(ControlsConfig.LEFT) == keyCode)
-            || (this.selectedOption != RIGHT_OPTION
-                    && ControlsConfig.getKey(ControlsConfig.RIGHT) == keyCode)
-            || (this.selectedOption != FIRE_OPTION
-                    && ControlsConfig.getKey(ControlsConfig.FIRE) == keyCode);
-}
+        return (this.selectedOption != LEFT_OPTION
+                        && ControlsConfig.getKey(ControlsConfig.LEFT) == keyCode)
+                || (this.selectedOption != RIGHT_OPTION
+                        && ControlsConfig.getKey(ControlsConfig.RIGHT) == keyCode)
+                || (this.selectedOption != FIRE_OPTION
+                        && ControlsConfig.getKey(ControlsConfig.FIRE) == keyCode);
+    }
 }

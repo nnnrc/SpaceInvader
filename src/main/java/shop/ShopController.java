@@ -55,8 +55,8 @@ public final class ShopController {
             listed.add(product);
             if (product.isAvailableByDefault()) continue;
             boolean registered = product.getCategory() == Category.UPGRADE
-                    ? catalog.registerUpgrade(product.getId(), product.getPrice(), product.getRequiredUnlockId())
-                    : catalog.registerUnlockable(product.getId(), product.getPrice(), product.getRequiredUnlockId());
+                            ? catalog.registerUpgrade(product.getId(), product.getPrice(), product.getRequiredUnlockId())
+                            : catalog.registerUnlockable(product.getId(), product.getPrice(), product.getRequiredUnlockId());
             if (!registered) throw new IllegalArgumentException("Duplicate or invalid product: " + product.getId());
         }
         products = Collections.unmodifiableList(listed);

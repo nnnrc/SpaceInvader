@@ -85,20 +85,20 @@ class CampaignEnemyRewardIntegrationTest {
         AssetHudSnapshot before = Core.getAssetHudSnapshot();
         AssetHudSnapshot[] whilePlaying = new AssetHudSnapshot[1];
         Core.runCampaignStage(stage(1, 1), rewards, screen -> {
-            screen.initialize();
-            defeatOnlyEnemy(screen);
-            assertEquals(200, assets.getBalance());
-            assertEquals(20, rewards.getPendingCurrency());
-            whilePlaying[0] = Core.getAssetHudSnapshot();
-            assertEquals(220, whilePlaying[0].getCredits());
-            assertEquals(220, Core.getAssetHudSnapshot().getCredits());
-            assertFalse(Files.exists(save), "HUD reads must not save or settle rewards.");
-            call(screen, "advanceStageIfReady");
-            assertTrue(screen.isStageCleared());
-            assertEquals(220, Core.getAssetHudSnapshot().getCredits(),
-                    "The stage-clear bonus is hidden during the end delay.");
-            assertEquals(200, assets.getBalance());
-        });
+                    screen.initialize();
+                    defeatOnlyEnemy(screen);
+                    assertEquals(200, assets.getBalance());
+                    assertEquals(20, rewards.getPendingCurrency());
+                    whilePlaying[0] = Core.getAssetHudSnapshot();
+                    assertEquals(220, whilePlaying[0].getCredits());
+                    assertEquals(220, Core.getAssetHudSnapshot().getCredits());
+                    assertFalse(Files.exists(save), "HUD reads must not save or settle rewards.");
+                    call(screen, "advanceStageIfReady");
+                    assertTrue(screen.isStageCleared());
+                    assertEquals(220, Core.getAssetHudSnapshot().getCredits(),
+                            "The stage-clear bonus is hidden during the end delay.");
+                    assertEquals(200, assets.getBalance());
+                });
         assertEquals(320, Core.getAssetHudSnapshot().getCredits());
         assertEquals(0, rewards.getPendingCurrency());
         assertEquals(320, files.loadPlayerAssets(save).getBalance());
@@ -118,13 +118,13 @@ class CampaignEnemyRewardIntegrationTest {
     @Test
     void failureStillSavesEarnedDefeatsWithoutAClearBonus() throws Exception {
         Core.runCampaignStage(stage(1, 2), rewards, screen -> {
-            screen.initialize();
-            defeatOnlyEnemy(screen);
-            screen.getPlayerStatus().takeDamage(screen.getPlayerStatus().getLives());
-            call(screen, "advanceStageIfReady");
-            assertFalse(screen.isStageCleared());
-            assertEquals(220, Core.getAssetHudSnapshot().getCredits());
-        });
+                    screen.initialize();
+                    defeatOnlyEnemy(screen);
+                    screen.getPlayerStatus().takeDamage(screen.getPlayerStatus().getLives());
+                    call(screen, "advanceStageIfReady");
+                    assertFalse(screen.isStageCleared());
+                    assertEquals(220, Core.getAssetHudSnapshot().getCredits());
+                });
         assertEquals(220, assets.getBalance());
         assertEquals(220, files.loadPlayerAssets(save).getBalance());
     }
@@ -133,10 +133,10 @@ class CampaignEnemyRewardIntegrationTest {
     void anInterruptedRunnerSettlesEarnedDefeatsAndUnsubscribes() throws Exception {
         GameScreen game = stage(1, 2);
         assertThrows(IllegalStateException.class, () -> Core.runCampaignStage(game, rewards, screen -> {
-            screen.initialize();
-            defeatOnlyEnemy(screen);
-            throw new IllegalStateException("screen stopped");
-        }));
+                                    screen.initialize();
+                                    defeatOnlyEnemy(screen);
+                                    throw new IllegalStateException("screen stopped");
+                                }));
         assertEquals(220, assets.getBalance());
         game.getGameplayEvents().publish(new EnemyDefeatedEvent("campaign", "late", DefeatedEnemyType.BOSS_B));
         assertEquals(220, Core.getAssetHudSnapshot().getCredits());
@@ -147,20 +147,20 @@ class CampaignEnemyRewardIntegrationTest {
     @CsvSource({"3,50", "5,50"})
     void bossRewardAppearsBeforeCompletionAndPaysOnlyOnce(int level, int bossReward) throws Exception {
         Core.runCampaignStage(stage(level, 1), rewards, screen -> {
-            screen.initialize();
-            defeatOnlyEnemy(screen);
-            BossManager manager = (BossManager) get(screen, "bossManager");
-            int health = manager.getBoss().getMaxHealth();
-            damageBoss(screen, health);
-            damageBoss(screen, health);
-            manager.sync();
-            assertEquals(220 + bossReward, Core.getAssetHudSnapshot().getCredits());
-            assertEquals(200, assets.getBalance());
-            set(screen, "bossExplosionCooldown", Core.getCooldown(0));
-            call(screen, "advanceStageIfReady");
-            assertTrue(screen.isStageCleared());
-            assertEquals(220 + bossReward, Core.getAssetHudSnapshot().getCredits());
-        });
+                    screen.initialize();
+                    defeatOnlyEnemy(screen);
+                    BossManager manager = (BossManager) get(screen, "bossManager");
+                    int health = manager.getBoss().getMaxHealth();
+                    damageBoss(screen, health);
+                    damageBoss(screen, health);
+                    manager.sync();
+                    assertEquals(220 + bossReward, Core.getAssetHudSnapshot().getCredits());
+                    assertEquals(200, assets.getBalance());
+                    set(screen, "bossExplosionCooldown", Core.getCooldown(0));
+                    call(screen, "advanceStageIfReady");
+                    assertTrue(screen.isStageCleared());
+                    assertEquals(220 + bossReward, Core.getAssetHudSnapshot().getCredits());
+                });
         assertEquals(320 + bossReward, assets.getBalance());
         assertEquals(320 + bossReward, files.loadPlayerAssets(save).getBalance());
     }
@@ -172,12 +172,12 @@ class CampaignEnemyRewardIntegrationTest {
         LevelDefinition custom = new LevelDefinition(1, "campaign-stage-01", "Custom",
                 Collections.singletonList(wave));
         Core.runCustomLevel(custom, 1.0, 448, 520, 60, screen -> {
-            screen.initialize();
-            defeatOnlyEnemy(screen);
-            screen.getGameplayEvents().publish(new EnemyDefeatedEvent("campaign", "custom", DefeatedEnemyType.A));
-            call(screen, "advanceStageIfReady");
-            assertTrue(screen.isStageCleared());
-        });
+                    screen.initialize();
+                    defeatOnlyEnemy(screen);
+                    screen.getGameplayEvents().publish(new EnemyDefeatedEvent("campaign", "custom", DefeatedEnemyType.A));
+                    call(screen, "advanceStageIfReady");
+                    assertTrue(screen.isStageCleared());
+                });
         InfiniteGameScreen infinite = new InfiniteGameScreen(new GameState(1, 0, 3, 0, 0),
                 448, 520, 60, run);
         infinite.getGameplayEvents().publish(new EnemyDefeatedEvent("campaign", "infinite", DefeatedEnemyType.A));

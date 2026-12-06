@@ -56,7 +56,7 @@ class FileManagerTest {
             assertEquals(tempDir.resolve("scores"), FileManager.resolveStoragePath("scores"));
             assertEquals(savePath, FileManager.resolveStoragePath(FileManager.ASSETS_FILENAME));
             PlayerAssetsState state = new PlayerAssetsState(125,
-                    java.util.Collections.emptySet(), java.util.Collections.emptyMap());
+                            java.util.Collections.emptySet(), java.util.Collections.emptyMap());
             fileManager.savePlayerAssets(state);
             assertTrue(Files.exists(savePath));
             assertEquals(125, fileManager.loadPlayerAssets().getBalance());
@@ -91,12 +91,12 @@ class FileManagerTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"%FF", "%C3%28", "%E3%81", "%80", "%C0%AF",
-            "%ED%A0%80", "%ED%B0%80", "%ED%A0%BD%ED%BA%80", "%F4%90%80%80",
-            "%F0%9F%9A", "%C3X%A9", "%E3+%81%82"})
+                "%ED%A0%80", "%ED%B0%80", "%ED%A0%BD%ED%BA%80", "%F4%90%80%80",
+                "%F0%9F%9A", "%C3X%A9", "%E3+%81%82"})
     @DisplayName("loadPlayerAssets rejects invalid UTF-8 in unlocked content IDs without modifying the save")
     void testLoadInvalidUtf8UnlockIdThrowsIOException(String encodedId) throws IOException {
         String data = "version=1\nbalance=100\nunlockedContentIds=SHIP" + encodedId
-                + "\nitemQuantities=ITEM_A:1\n";
+                        + "\nitemQuantities=ITEM_A:1\n";
         Files.writeString(savePath, data);
         byte[] original = Files.readAllBytes(savePath);
 
@@ -108,12 +108,12 @@ class FileManagerTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"%FF", "%C3%28", "%E3%81", "%80", "%C0%AF",
-            "%ED%A0%80", "%ED%B0%80", "%ED%A0%BD%ED%BA%80", "%F4%90%80%80",
-            "%F0%9F%9A", "%C3X%A9", "%E3+%81%82"})
+                "%ED%A0%80", "%ED%B0%80", "%ED%A0%BD%ED%BA%80", "%F4%90%80%80",
+                "%F0%9F%9A", "%C3X%A9", "%E3+%81%82"})
     @DisplayName("loadPlayerAssets rejects invalid UTF-8 in inventory IDs without modifying the save")
     void testLoadInvalidUtf8InventoryIdThrowsIOException(String encodedId) throws IOException {
         String data = "version=1\nbalance=100\nunlockedContentIds=VALID_SHIP\nitemQuantities=ITEM"
-                + encodedId + ":3\n";
+                        + encodedId + ":3\n";
         Files.writeString(savePath, data);
         byte[] original = Files.readAllBytes(savePath);
 

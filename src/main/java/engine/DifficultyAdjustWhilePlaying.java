@@ -69,7 +69,7 @@ public class DifficultyAdjustWhilePlaying {
         if (tooLowLives&&!ClearedEnoughLevels) {
             return   (baseSpeed * 0.5);
         }
-            return baseSpeed;
+        return baseSpeed;
     }
 
 

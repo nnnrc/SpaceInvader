@@ -61,11 +61,11 @@ public class AudioCache {
                 Path root = Path.of(resource.toURI());
                 try (Stream<Path> files = Files.walk(root)) {
                     var wavFiles = files.filter(Files::isRegularFile)
-                            .filter(path -> path.toString().toLowerCase(Locale.ROOT).endsWith(".wav"))
-                            .iterator();
+                                    .filter(path -> path.toString().toLowerCase(Locale.ROOT).endsWith(".wav"))
+                                    .iterator();
                     while (wavFiles.hasNext()) {
                         String path = directory + "/"
-                                + root.relativize(wavFiles.next()).toString().replace('\\', '/');
+                                        + root.relativize(wavFiles.next()).toString().replace('\\', '/');
                         if (getAudioData(path) == null) failed++;
                     }
                 }
@@ -74,7 +74,7 @@ public class AudioCache {
             logger.warning("Failed to preload audio: " + directory + " / " + e);
         }
         logger.info("Audio preload [directory=" + directory + "]: "
-                + (cacheMap.size() - cachedBefore) + " newly cached, " + failed + " failed");
+                        + (cacheMap.size() - cachedBefore) + " newly cached, " + failed + " failed");
     }
 
     /**
@@ -121,7 +121,7 @@ public class AudioCache {
                 throw new IOException("Cannot convert audio format: " + stream.getFormat());
             }
             try (AudioInputStream converted =
-                         AudioSystem.getAudioInputStream(AudioMixer.FORMAT, stream)) {
+                    AudioSystem.getAudioInputStream(AudioMixer.FORMAT, stream)) {
                 return readPcm(converted);
             }
         } catch (Exception e) {

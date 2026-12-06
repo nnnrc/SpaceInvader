@@ -233,8 +233,8 @@ public final class BossAttackSystem {
     /** @return Current time between attacks, in milliseconds. */
     public int getCurrentIntervalMilliseconds() {
         double interval = this.config.getBaseIntervalMilliseconds()
-                * this.config.getPhase(this.phase).getIntervalMultiplier()
-                * this.buffMultiplier;
+                        * this.config.getPhase(this.phase).getIntervalMultiplier()
+                        * this.buffMultiplier;
         return Math.max(MIN_INTERVAL, (int) Math.round(interval));
     }
 
@@ -244,7 +244,7 @@ public final class BossAttackSystem {
      */
     private void markSpecialDueIfEnabled() {
         this.specialDueAtPhaseStart = this.config.getSpecialAttack() != null
-                && this.config.getPhase(this.phase).isSpecialEnabled();
+                        && this.config.getPhase(this.phase).isSpecialEnabled();
     }
 
     /** Starts waiting for the next attack with the current interval. */

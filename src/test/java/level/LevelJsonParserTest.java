@@ -9,7 +9,7 @@ class LevelJsonParserTest {
     @Test
     void decodesEscapesAndPreservesJsonTypes() throws Exception {
         Map<?, ?> parsed = (Map<?, ?>) parse("{\"name\":\"한글 \\ud83d\\ude80\\n\\t\\b\\f\\r\\/\\\\\\\"\","
-                + "\"values\":[null,true,false,12,\"12\"]}");
+                                        + "\"values\":[null,true,false,12,\"12\"]}");
         assertEquals("한글 \ud83d\ude80\n\t\b\f\r/\\\"", parsed.get("name"));
         List<?> values = (List<?>) parsed.get("values");
         assertNull(values.get(0));
@@ -22,7 +22,7 @@ class LevelJsonParserTest {
     @Test
     void rejectsDuplicateDecodedKeysIncludingNullValues() {
         for (String input : new String[] { "{\"id\":null,\"id\":1}",
-                "{\"id\":1,\"\\u0069d\":2}", "{\"x\":{\"id\":1,\"id\":2}}" }) {
+                    "{\"id\":1,\"\\u0069d\":2}", "{\"x\":{\"id\":1,\"id\":2}}" }) {
             LevelFormatException error = assertThrows(LevelFormatException.class, () -> parse(input));
             assertTrue(error.getMessage().contains("duplicate object key"));
         }
@@ -48,7 +48,7 @@ class LevelJsonParserTest {
         assertEquals(Integer.MIN_VALUE, number("-2147483648").integer("n"));
         for (String input : new String[] { "1.5", "2147483648", "-2147483649", "1e1000000", "1e-1000000" }) {
             LevelFormatException error = assertThrows(LevelFormatException.class,
-                    () -> number(input).integer("waves[0].health"));
+                            () -> number(input).integer("waves[0].health"));
             assertTrue(error.getMessage().startsWith("waves[0].health:"));
         }
     }

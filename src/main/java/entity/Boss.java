@@ -47,8 +47,8 @@ public class Boss extends Entity {
         private final int pointValue;
 
         BossType(final int maxHealth, final int speed,
-                 final double phase2Threshold, final double phase3Threshold,
-                 final int pointValue) {
+                final double phase2Threshold, final double phase3Threshold,
+                final int pointValue) {
             this.maxHealth = maxHealth;
             this.speed = speed;
             this.phase2Threshold = phase2Threshold;

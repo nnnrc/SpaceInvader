@@ -96,14 +96,14 @@ final class LevelJsonParser {
             if (position == input.length()) throw error(path, "unfinished string escape");
             char escape = input.charAt(position++);
             switch (escape) {
-            case '"': case '\\': case '/': result.append(escape); break;
-            case 'b': result.append('\b'); break;
-            case 'f': result.append('\f'); break;
-            case 'n': result.append('\n'); break;
-            case 'r': result.append('\r'); break;
-            case 't': result.append('\t'); break;
-            case 'u': result.append(unicode(path)); break;
-            default: throw error(path, "unknown string escape");
+                case '"': case '\\': case '/': result.append(escape); break;
+                case 'b': result.append('\b'); break;
+                case 'f': result.append('\f'); break;
+                case 'n': result.append('\n'); break;
+                case 'r': result.append('\r'); break;
+                case 't': result.append('\t'); break;
+                case 'u': result.append(unicode(path)); break;
+                default: throw error(path, "unknown string escape");
             }
         }
         throw error(path, "unterminated string");

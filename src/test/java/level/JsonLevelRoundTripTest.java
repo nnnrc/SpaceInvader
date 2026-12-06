@@ -25,12 +25,12 @@ class JsonLevelRoundTripTest {
             { null, new EnemyCell("C", 10), null }
         };
         LevelDefinition original = new LevelDefinition(1, "custom-stage",
-                "한글 \"stage\"\\\n\b\f\r\t\u0000\u001f\ud83d\ude80",
-                Arrays.asList(
-                    new WaveDefinition("wave-02", grid, 40, 120, 0, 100),
-                    new WaveDefinition("wave-01",
-                        new EnemyCell[][] { { new EnemyCell("B", 1) } },
-                        0, Integer.MAX_VALUE, 600, 60000)));
+                        "한글 \"stage\"\\\n\b\f\r\t\u0000\u001f\ud83d\ude80",
+                        Arrays.asList(
+                                new WaveDefinition("wave-02", grid, 40, 120, 0, 100),
+                                new WaveDefinition("wave-01",
+                                        new EnemyCell[][] { { new EnemyCell("B", 1) } },
+                                        0, Integer.MAX_VALUE, 600, 60000)));
         Path output = directory.resolve("round-trip.json");
         writer.write(output, original);
         byte[] exported = Files.readAllBytes(output);
@@ -70,10 +70,10 @@ class JsonLevelRoundTripTest {
         Files.write(fixture, json.replace("\n", lineEnding).getBytes(StandardCharsets.UTF_8));
         assertThrows(LevelFormatException.class, () -> new JsonLevelReader().read(fixture));
         LevelImportPolicy policy = LevelImportPolicy.builder()
-                .enemyTypes(Arrays.asList("A", "C", "enemy\"\\\n\t\u0001X"))
-                .maxEnemyHealth(Integer.MAX_VALUE)
-                .maxShootingIntervalMs(Integer.MAX_VALUE)
-                .build();
+                        .enemyTypes(Arrays.asList("A", "C", "enemy\"\\\n\t\u0001X"))
+                        .maxEnemyHealth(Integer.MAX_VALUE)
+                        .maxShootingIntervalMs(Integer.MAX_VALUE)
+                        .build();
         LevelReader reader = new JsonLevelReader(policy);
         LevelDefinition imported = reader.read(fixture);
         EnemyCell custom = imported.getWaves().get(0).getCell(2, 1);

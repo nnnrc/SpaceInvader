@@ -19,7 +19,7 @@ class UpgradePreviewTest {
         Path previewSave = temp.resolve(engine.FileManager.ASSETS_FILENAME);
         assertEquals(3000, Core.getFileManager().loadPlayerAssets(previewSave).getBalance());
         Core.getFileManager().savePlayerAssets(new PlayerAssetsState(17,
-                Collections.singleton(PermanentUpgrade.HULL.getProductId(1)), null), previewSave);
+                                Collections.singleton(PermanentUpgrade.HULL.getProductId(1)), null), previewSave);
         byte[] previous = Files.readAllBytes(previewSave);
         ShopPreview.seedUpgradePreview(Core.getFileManager(), temp);
         assertArrayEquals(previous, Files.readAllBytes(previewSave));

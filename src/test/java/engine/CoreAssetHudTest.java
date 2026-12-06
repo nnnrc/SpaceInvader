@@ -56,14 +56,14 @@ class CoreAssetHudTest {
 
     private void clearStage(int difficulty) {
         GameScreen game = new GameScreen(new GameState(1, 0, 3, 0, 0),
-                new GameSettings(1, 1, 60, 2000), false, 448, 520, 60);
+                        new GameSettings(1, 1, 60, 2000), false, 448, 520, 60);
         Core.runCampaignStage(game, rewards, screen -> {
-            long beforeClear = Core.getAssetHudSnapshot().getCredits();
-            screen.getGameplayEvents().publish(new LevelCompletedEvent(1, difficulty));
-            screen.getGameplayEvents().publish(new LevelCompletedEvent(1, difficulty));
-            assertEquals(beforeClear, Core.getAssetHudSnapshot().getCredits(),
-                    "The current stage's clear bonus must stay out of the in-game HUD.");
-        });
+                    long beforeClear = Core.getAssetHudSnapshot().getCredits();
+                    screen.getGameplayEvents().publish(new LevelCompletedEvent(1, difficulty));
+                    screen.getGameplayEvents().publish(new LevelCompletedEvent(1, difficulty));
+                    assertEquals(beforeClear, Core.getAssetHudSnapshot().getCredits(),
+                            "The current stage's clear bonus must stay out of the in-game HUD.");
+                });
     }
 
     @Test
@@ -80,13 +80,13 @@ class CoreAssetHudTest {
         assertTrue(assets.restore(new PlayerAssetsState(Integer.MAX_VALUE, null, null)));
         rewards.startRun("campaign");
         GameScreen game = new GameScreen(new GameState(1, 0, 3, 0, 0),
-                new GameSettings(1, 1, 60, 2000), false, 448, 520, 60);
+                        new GameSettings(1, 1, 60, 2000), false, 448, 520, 60);
         Core.runCampaignStage(game, rewards, screen -> {
-            screen.getGameplayEvents().publish(new EnemyDefeatedEvent("campaign", "one", DefeatedEnemyType.A));
-            assertEquals((long) Integer.MAX_VALUE + 10, Core.getAssetHudSnapshot().getCredits());
-            screen.getGameplayEvents().publish(new LevelCompletedEvent(1, GameplayConfig.EASY));
-            assertEquals((long) Integer.MAX_VALUE + 10, Core.getAssetHudSnapshot().getCredits());
-        });
+                    screen.getGameplayEvents().publish(new EnemyDefeatedEvent("campaign", "one", DefeatedEnemyType.A));
+                    assertEquals((long) Integer.MAX_VALUE + 10, Core.getAssetHudSnapshot().getCredits());
+                    screen.getGameplayEvents().publish(new LevelCompletedEvent(1, GameplayConfig.EASY));
+                    assertEquals((long) Integer.MAX_VALUE + 10, Core.getAssetHudSnapshot().getCredits());
+                });
         assertEquals((long) Integer.MAX_VALUE + 60, Core.getAssetHudSnapshot().getCredits());
         assertEquals(PurchaseResult.SUCCESS, shop.purchase(PermanentUpgrade.HULL.getProductId(1)));
         assertEquals((long) Integer.MAX_VALUE - 40, Core.getAssetHudSnapshot().getCredits());
@@ -213,8 +213,8 @@ class CoreAssetHudTest {
     @Test
     void loadingLegacySaveExposesBalanceWithoutRewritingIt() throws Exception {
         files.savePlayerAssets(new PlayerAssetsState(700,
-                Collections.singleton(PermanentUpgrade.HULL.getProductId(1)),
-                Collections.singletonMap("legacy.item", 4)), save);
+                        Collections.singleton(PermanentUpgrade.HULL.getProductId(1)),
+                        Collections.singletonMap("legacy.item", 4)), save);
         byte[] saved = Files.readAllBytes(save);
         ShopController loaded = Core.initializeShop(assets, files, files.loadPlayerAssets(save));
         controllerField.set(null, loaded);

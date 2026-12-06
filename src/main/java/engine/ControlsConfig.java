@@ -21,30 +21,30 @@ public final class ControlsConfig {
 
     public static int getKey(final int action) {
         switch (action) {
-        case LEFT:
-            return PREFS.getInt("left", DEFAULT_LEFT_KEY);
-        case RIGHT:
-            return PREFS.getInt("right", DEFAULT_RIGHT_KEY);
-        case FIRE:
-            return PREFS.getInt("fire", DEFAULT_FIRE_KEY);
-        default:
-            return KeyEvent.VK_UNDEFINED;
+            case LEFT:
+                return PREFS.getInt("left", DEFAULT_LEFT_KEY);
+            case RIGHT:
+                return PREFS.getInt("right", DEFAULT_RIGHT_KEY);
+            case FIRE:
+                return PREFS.getInt("fire", DEFAULT_FIRE_KEY);
+            default:
+                return KeyEvent.VK_UNDEFINED;
         }
     }
 
     public static void setKey(final int action, final int keyCode) {
         switch (action) {
-        case LEFT:
-            PREFS.putInt("left", keyCode);
-            break;
-        case RIGHT:
-            PREFS.putInt("right", keyCode);
-            break;
-        case FIRE:
-            PREFS.putInt("fire", keyCode);
-            break;
-        default:
-            break;
+            case LEFT:
+                PREFS.putInt("left", keyCode);
+                break;
+            case RIGHT:
+                PREFS.putInt("right", keyCode);
+                break;
+            case FIRE:
+                PREFS.putInt("fire", keyCode);
+                break;
+            default:
+                break;
         }
     }
 

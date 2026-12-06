@@ -31,7 +31,7 @@ class UpgradeShopScreenTest {
         releaseKeys();
         assets = ShopTestFixtures.fundedAssets();
         controller = ShopTestFixtures.upgradeController(assets,
-                new ShopTestFixtures.SaveFile(Core.getFileManager(), temp.resolve("assets.properties")));
+                        new ShopTestFixtures.SaveFile(Core.getFileManager(), temp.resolve("assets.properties")));
         screen = new ShopScreen(448, 520, 60, controller);
         screen.initialize();
     }
@@ -44,8 +44,8 @@ class UpgradeShopScreenTest {
 
     private void key(int code, boolean pressed) {
         KeyEvent event = new KeyEvent(keySource,
-                pressed ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED,
-                0, 0, code, KeyEvent.CHAR_UNDEFINED);
+                        pressed ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED,
+                        0, 0, code, KeyEvent.CHAR_UNDEFINED);
         if (pressed) Core.getInputManager().keyPressed(event);
         else Core.getInputManager().keyReleased(event);
     }

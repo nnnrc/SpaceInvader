@@ -37,9 +37,9 @@ class LevelValidatorTest {
     @Test
     void allowsTheCallerToReplaceProvisionalLimitsAndRegistry() throws Exception {
         LevelImportPolicy policy = LevelImportPolicy.builder()
-                .enemyTypes(Arrays.asList("boss")).maxEnemyHealth(20)
-                .maxRows(9).maxColumns(10).maxMovementBaseFrames(1000)
-                .minShootingIntervalMs(1).maxShootingIntervalMs(100000).build();
+                        .enemyTypes(Arrays.asList("boss")).maxEnemyHealth(20)
+                        .maxRows(9).maxColumns(10).maxMovementBaseFrames(1000)
+                        .minShootingIntervalMs(1).maxShootingIntervalMs(100000).build();
         new LevelValidator(policy).validate(level("Custom",
                 wave("boss", 20, 9, 10, 1000, 1)));
         new LevelValidator(policy).validate(level("Custom",
@@ -61,7 +61,7 @@ class LevelValidatorTest {
         List<WaveDefinition> waves = new ArrayList<WaveDefinition>();
         for (int index = 0; index < 10; index++) {
             waves.add(new WaveDefinition("wave-" + index,
-                    new EnemyCell[][] { { new EnemyCell("A", 1) } }, 0, 0, 0, 100));
+                            new EnemyCell[][] { { new EnemyCell("A", 1) } }, 0, 0, 0, 100));
         }
         validator.validate(new LevelDefinition(1, "stage", "Ten waves", waves));
         waves.add(new WaveDefinition("wave-10",
@@ -81,7 +81,7 @@ class LevelValidatorTest {
         rejected(level("Stage", longWaveId), "waves[0].id");
         new LevelValidator(LevelImportPolicy.builder().maxIdLength(65).maxNameLength(101).build())
                 .validate(new LevelDefinition(1, id + "a", repeat("x", 101),
-                        Collections.singletonList(longWaveId)));
+                                Collections.singletonList(longWaveId)));
     }
 
     @Test

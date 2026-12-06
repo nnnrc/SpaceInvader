@@ -44,38 +44,38 @@ class CampaignFormationIntegrationTest {
                 "Update the placement fixtures when the campaign stage count changes");
         // Keep these multipliers in sync with GameplayConfig without accessing preferences.
         return Stream.of(stages).flatMap(stage -> Stream.of(
-                placementCase(stage[0], stage[1], stage[2], stage[3], stage[4], "Easy", 1.25),
-                placementCase(stage[0], stage[1], stage[2], stage[3], stage[4], "Normal", 1.0),
-                placementCase(stage[0], stage[1], stage[2], stage[3], stage[4], "Hard", 0.8)));
+                                placementCase(stage[0], stage[1], stage[2], stage[3], stage[4], "Easy", 1.25),
+                                placementCase(stage[0], stage[1], stage[2], stage[3], stage[4], "Normal", 1.0),
+                                placementCase(stage[0], stage[1], stage[2], stage[3], stage[4], "Hard", 0.8)));
     }
 
     private DynamicTest placementCase(int stage, int columns, int rows,
             int initialX, int initialY, String difficulty, double multiplier) {
         return dynamicTest("Stage " + stage + " / " + difficulty, () -> {
-            // These expectations come from the agreed stage layout, not its getters.
-            Set<Point> expected = new HashSet<>();
-            for (int column = 0; column < columns; column++) {
-                for (int row = 0; row < rows; row++) {
-                    expected.add(new Point(initialX + column * SPACING,
+                    // These expectations come from the agreed stage layout, not its getters.
+                    Set<Point> expected = new HashSet<>();
+                    for (int column = 0; column < columns; column++) {
+                        for (int row = 0; row < rows; row++) {
+                            expected.add(new Point(initialX + column * SPACING,
                             initialY + row * SPACING));
-                }
-            }
+                        }
+                    }
 
-            for (int[] size : SCREEN_SIZES) {
-                Screen screen = new Screen(size[0], size[1], 60);
-                String context = "Stage " + stage + " / " + difficulty
-                        + " / screen " + size[0] + "x" + size[1];
-                GameSettings configured = CampaignStageData.getStageSettings(stage);
-                Set<Point> before = positions(new EnemyShipFormation(configured),
-                        screen, columns * rows, context + " before difficulty");
-                GameSettings adjusted = Core.applyDifficulty(configured, multiplier);
-                Set<Point> after = positions(new EnemyShipFormation(adjusted),
-                        screen, columns * rows, context + " after difficulty");
+                    for (int[] size : SCREEN_SIZES) {
+                        Screen screen = new Screen(size[0], size[1], 60);
+                        String context = "Stage " + stage + " / " + difficulty
+                                        + " / screen " + size[0] + "x" + size[1];
+                        GameSettings configured = CampaignStageData.getStageSettings(stage);
+                        Set<Point> before = positions(new EnemyShipFormation(configured),
+                                        screen, columns * rows, context + " before difficulty");
+                        GameSettings adjusted = Core.applyDifficulty(configured, multiplier);
+                        Set<Point> after = positions(new EnemyShipFormation(adjusted),
+                                        screen, columns * rows, context + " after difficulty");
 
-                assertEquals(expected, before, context + " configured grid");
-                assertEquals(expected, after, context + " adjusted grid");
-            }
-        });
+                        assertEquals(expected, before, context + " configured grid");
+                        assertEquals(expected, after, context + " adjusted grid");
+                    }
+                });
     }
 
     private Set<Point> positions(EnemyShipFormation formation, Screen screen,

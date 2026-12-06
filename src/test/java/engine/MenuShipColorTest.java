@@ -49,7 +49,7 @@ class MenuShipColorTest {
         assertTrue(assets.restore(new PlayerAssetsState(0,
                 Collections.emptySet(), Collections.emptyMap())));
         shopField.set(null, ShopTestFixtures.upgradeController(assets,
-                new ShopTestFixtures.SaveFile(Core.getFileManager(),
+                        new ShopTestFixtures.SaveFile(Core.getFileManager(),
                         temp.resolve("assets.properties"))));
     }
 
@@ -98,7 +98,7 @@ class MenuShipColorTest {
         int baseline = screen.getHeight() / 3;
 
         assertTrue(hasColor(image, ShipCustomization.getColor(), 0,
-                baseline - 30, screen.getWidth(), 30),
+                        baseline - 30, screen.getWidth(), 30),
                 "The game title is drawn in the chosen color");
         assertFalse(hasColor(image, Color.GREEN, 0, 0, screen.getWidth(),
                 screen.getHeight()), "Nothing on the main menu stays green");
@@ -109,10 +109,10 @@ class MenuShipColorTest {
         BufferedImage image = render(() -> drawing.drawHangarMenu(screen, 0));
 
         assertTrue(hasColor(image, ShipCustomization.getColor(), 0,
-                screen.getHeight() / 5 - 30, screen.getWidth(), 30),
+                        screen.getHeight() / 5 - 30, screen.getWidth(), 30),
                 "The screen title is drawn in the chosen color");
         assertTrue(hasColor(image, ShipCustomization.getColor(), 0,
-                screen.getHeight() / 2 - 20, screen.getWidth(), 20),
+                        screen.getHeight() / 2 - 20, screen.getWidth(), 20),
                 "The selected option is drawn in the chosen color");
         assertFalse(hasColor(image, Color.GREEN, 0, 0, screen.getWidth(),
                 screen.getHeight()), "Nothing on the Hangar menu stays green");

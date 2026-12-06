@@ -39,7 +39,7 @@ public final class JsonLevelReader implements LevelReader {
         // Accept one leading UTF-8 BOM from text editors, never inside JSON.
         if (json.startsWith("\ufeff")) json = json.substring(1);
         Map<?, ?> root = object(new LevelJsonParser(json).parse(), "$",
-                "schemaVersion", "id", "name", "waves");
+                        "schemaVersion", "id", "name", "waves");
         int version = integer(root.get("schemaVersion"), "schemaVersion");
         if (version != LevelDefinition.SCHEMA_VERSION) {
             throw new LevelFormatException("schemaVersion: unsupported version " + version);
@@ -107,9 +107,9 @@ public final class JsonLevelReader implements LevelReader {
         int y = range(formation.get("initialY"), placement + ".initialY", 0, Integer.MAX_VALUE);
         EnemyCell[][] grid = grid(formation.get("grid"), placement + ".grid");
         int movement = range(wave.get("movementBaseFrames"), path + ".movementBaseFrames",
-                0, policy.getMaxMovementBaseFrames());
+                        0, policy.getMaxMovementBaseFrames());
         int shooting = range(wave.get("shootingIntervalMs"), path + ".shootingIntervalMs",
-                policy.getMinShootingIntervalMs(), policy.getMaxShootingIntervalMs());
+                        policy.getMinShootingIntervalMs(), policy.getMaxShootingIntervalMs());
         try {
             return new WaveDefinition(id, grid, x, y, movement, shooting);
         } catch (IllegalArgumentException failure) {

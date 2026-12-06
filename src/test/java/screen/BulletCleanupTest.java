@@ -18,72 +18,72 @@ import entity.BulletPool;
  */
 public final class BulletCleanupTest {
 
-	private static void check(final boolean condition, final String message) {
-		if (!condition)
-			throw new AssertionError(message);
-	}
+    private static void check(final boolean condition, final String message) {
+        if (!condition)
+            throw new AssertionError(message);
+    }
 
-	@Test
-	void offscreenBulletsAreRetired() throws Exception {
-		checkHorizontalShotIsRetired(4, "rightwards");
-		checkHorizontalShotIsRetired(-4, "leftwards");
-		checkBulletOnScreenIsKept();
-	}
+    @Test
+    void offscreenBulletsAreRetired() throws Exception {
+        checkHorizontalShotIsRetired(4, "rightwards");
+        checkHorizontalShotIsRetired(-4, "leftwards");
+        checkBulletOnScreenIsKept();
+    }
 
-	/**
-	 * A shot with no vertical speed never meets the vertical bounds. Before
-	 * the X axis was checked it stayed in the set for the rest of the level,
-	 * drawn and collision-checked every frame and never returned to the pool.
-	 */
-	private static void checkHorizontalShotIsRetired(final int speedX,
-			final String label) throws Exception {
-		GameScreen game = newGame();
-		Set<Bullet> bullets = bulletsOf(game);
-		bullets.clear();
+    /**
+     * A shot with no vertical speed never meets the vertical bounds. Before
+     * the X axis was checked it stayed in the set for the rest of the level,
+     * drawn and collision-checked every frame and never returned to the pool.
+     */
+    private static void checkHorizontalShotIsRetired(final int speedX,
+            final String label) throws Exception {
+        GameScreen game = newGame();
+        Set<Bullet> bullets = bulletsOf(game);
+        bullets.clear();
 
-		Bullet shot = BulletPool.getBullet(220, 300, 0, speedX,
-				Bullet.Owner.ENEMY);
-		bullets.add(shot);
+        Bullet shot = BulletPool.getBullet(220, 300, 0, speedX,
+                Bullet.Owner.ENEMY);
+        bullets.add(shot);
 
-		// Far more frames than it takes to cross a 448 pixel screen.
-		for (int i = 0; i < 400 && !bullets.isEmpty(); i++)
-			clean(game);
+        // Far more frames than it takes to cross a 448 pixel screen.
+        for (int i = 0; i < 400 && !bullets.isEmpty(); i++)
+            clean(game);
 
-		check(bullets.isEmpty(),
-				"A " + label + " shot is retired once it leaves the screen");
-	}
+        check(bullets.isEmpty(),
+                "A " + label + " shot is retired once it leaves the screen");
+    }
 
-	/** A bullet still inside the playfield must not be retired. */
-	private static void checkBulletOnScreenIsKept() throws Exception {
-		GameScreen game = newGame();
-		Set<Bullet> bullets = bulletsOf(game);
-		bullets.clear();
+    /** A bullet still inside the playfield must not be retired. */
+    private static void checkBulletOnScreenIsKept() throws Exception {
+        GameScreen game = newGame();
+        Set<Bullet> bullets = bulletsOf(game);
+        bullets.clear();
 
-		bullets.add(BulletPool.getBullet(220, 300, 0, 0,
-				Bullet.Owner.ENEMY));
-		clean(game);
+        bullets.add(BulletPool.getBullet(220, 300, 0, 0,
+                Bullet.Owner.ENEMY));
+        clean(game);
 
-		check(bullets.size() == 1, "A bullet on screen is kept");
-	}
+        check(bullets.size() == 1, "A bullet on screen is kept");
+    }
 
-	private static GameScreen newGame() {
-		GameScreen game = new GameScreen(new GameState(1, 0, 3, 0, 0),
-				new GameSettings(5, 4, 60, 2000), false, 448, 520, 60);
-		game.initialize();
-		return game;
-	}
+    private static GameScreen newGame() {
+        GameScreen game = new GameScreen(new GameState(1, 0, 3, 0, 0),
+                        new GameSettings(5, 4, 60, 2000), false, 448, 520, 60);
+        game.initialize();
+        return game;
+    }
 
-	private static void clean(final GameScreen game) throws Exception {
-		Method method = GameScreen.class.getDeclaredMethod("cleanBullets");
-		method.setAccessible(true);
-		method.invoke(game);
-	}
+    private static void clean(final GameScreen game) throws Exception {
+        Method method = GameScreen.class.getDeclaredMethod("cleanBullets");
+        method.setAccessible(true);
+        method.invoke(game);
+    }
 
-	@SuppressWarnings("unchecked")
-	private static Set<Bullet> bulletsOf(final GameScreen game)
-			throws Exception {
-		Field field = GameScreen.class.getDeclaredField("bullets");
-		field.setAccessible(true);
-		return (Set<Bullet>) field.get(game);
-	}
+    @SuppressWarnings("unchecked")
+    private static Set<Bullet> bulletsOf(final GameScreen game)
+            throws Exception {
+        Field field = GameScreen.class.getDeclaredField("bullets");
+        field.setAccessible(true);
+        return (Set<Bullet>) field.get(game);
+    }
 }

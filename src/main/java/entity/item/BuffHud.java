@@ -26,7 +26,7 @@ public final class BuffHud {
         long slowLeft = playerStatus.getSlowRemainingMillis();
         if (slowLeft > 0)
             statuses.add(new BuffStatus(SLOW_NAME, slowLeft,
-                    PlayerStatus.getSlowDuration(), BuffStatus.Kind.DEBUFF));
+                            PlayerStatus.getSlowDuration(), BuffStatus.Kind.DEBUFF));
 
         return statuses;
     }
@@ -54,7 +54,7 @@ public final class BuffHud {
     private static boolean isBlinkedOut(final BuffStatus status,
                                         final long now) {
         boolean blinking = status.totalMillis() > BLINK_THRESHOLD_MS
-                && status.remainingMillis() <= BLINK_THRESHOLD_MS;
+                        && status.remainingMillis() <= BLINK_THRESHOLD_MS;
         return blinking && (now / BLINK_PERIOD_MS) % 2 != 0;
     }
 }

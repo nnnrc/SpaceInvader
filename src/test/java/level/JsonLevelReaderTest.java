@@ -48,8 +48,8 @@ class JsonLevelReaderTest {
     @Test
     void acceptsEditorBomCrLfAndExactIntegralNumberNotation() throws Exception {
         String input = "\ufeff" + fixture().replace("\n", "\r\n")
-                .replace("\"initialX\": 40", "\"initialX\": 4e1")
-                .replace("\"initialY\": 120", "\"initialY\": 120.0");
+                                .replace("\"initialX\": 40", "\"initialX\": 4e1")
+                                .replace("\"initialY\": 120", "\"initialY\": 120.0");
         assertEquals(40, reader.read(write(input)).getWaves().get(0).getInitialX());
     }
 

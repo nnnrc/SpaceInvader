@@ -94,7 +94,7 @@ class ShopControllerTest {
     @Test
     void legacyItemDataIsPreservedButCannotBePurchased() throws Exception {
         assets.restore(new PlayerAssetsState(1000, Collections.<String>emptySet(),
-                Collections.singletonMap("legacy.item", Integer.MAX_VALUE)));
+                        Collections.singletonMap("legacy.item", Integer.MAX_VALUE)));
         assertEquals(PurchaseResult.CATEGORY_MISMATCH, shop.purchase("legacy.item"));
         assertFalse(Files.exists(save));
 

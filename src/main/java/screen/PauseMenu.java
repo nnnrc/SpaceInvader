@@ -81,37 +81,37 @@ public final class PauseMenu {
      */
     public Action update(final InputManager input) {
         Action action = handleKeys(input.isKeyDown(KeyEvent.VK_ESCAPE),
-                input.isKeyDown(KeyEvent.VK_UP)
+                        input.isKeyDown(KeyEvent.VK_UP)
                         || input.isKeyDown(KeyEvent.VK_W),
-                input.isKeyDown(KeyEvent.VK_DOWN)
+                        input.isKeyDown(KeyEvent.VK_DOWN)
                         || input.isKeyDown(KeyEvent.VK_S),
-                input.isKeyDown(KeyEvent.VK_SPACE)
+                        input.isKeyDown(KeyEvent.VK_SPACE)
                         || input.isKeyDown(KeyEvent.VK_ENTER));
         switch (action) {
-        case PAUSE:
-            GameClock.pause();
-            AudioManager.pauseBGM();
-            AudioManager.playSFX("audio/sfx/menu_select.wav");
-            break;
-        case MOVE:
-            AudioManager.playSFX("audio/sfx/menu_move.wav");
-            break;
-        case RESUME:
-            GameClock.resume();
-            AudioManager.resumeBGM();
-            AudioManager.playSFX("audio/sfx/menu_select.wav");
-            break;
-        case SETTINGS:
-            AudioManager.playSFX("audio/sfx/menu_select.wav");
-            break;
-        case QUIT:
-            GameClock.resume();
-            AudioManager.stopBGM();
-            AudioManager.resumeBGM();
-            AudioManager.playSFX("audio/sfx/menu_back.wav");
-            break;
-        default:
-            break;
+            case PAUSE:
+                GameClock.pause();
+                AudioManager.pauseBGM();
+                AudioManager.playSFX("audio/sfx/menu_select.wav");
+                break;
+            case MOVE:
+                AudioManager.playSFX("audio/sfx/menu_move.wav");
+                break;
+            case RESUME:
+                GameClock.resume();
+                AudioManager.resumeBGM();
+                AudioManager.playSFX("audio/sfx/menu_select.wav");
+                break;
+            case SETTINGS:
+                AudioManager.playSFX("audio/sfx/menu_select.wav");
+                break;
+            case QUIT:
+                GameClock.resume();
+                AudioManager.stopBGM();
+                AudioManager.resumeBGM();
+                AudioManager.playSFX("audio/sfx/menu_back.wav");
+                break;
+            default:
+                break;
         }
         return action;
     }

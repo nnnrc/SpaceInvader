@@ -3,7 +3,6 @@ package engine;
 import level.*;
 import org.junit.jupiter.api.Test;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -37,8 +36,8 @@ class LevelGameplayAdapterTest {
     @Test
     void validatesLaterWavesBeforeReturningAnyPreparedLevel() {
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> LevelGameplayAdapter.prepare(level(wave("first", "A", 20, 100, 60, 2000),
-                        wave("second", "boss", 20, 100, 60, 2000)), 448, 520, 1));
+                        () -> LevelGameplayAdapter.prepare(level(wave("first", "A", 20, 100, 60, 2000),
+                                                wave("second", "boss", 20, 100, 60, 2000)), 448, 520, 1));
         assertTrue(error.getMessage().contains("waves[1]"));
         assertTrue(error.getMessage().contains("boss"));
     }
@@ -46,13 +45,13 @@ class LevelGameplayAdapterTest {
     @Test
     void rejectsUnsupportedGeometryAndUnsafeTimingWithoutInventingBalanceCaps() {
         for (WaveDefinition invalid : Arrays.asList(
-                wave("bad-x", "A", 19, 100, 60, 2000),
-                wave("bad-y", "A", 20, 101, 60, 2000),
-                wave("hud", "A", 20, 20, 60, 2000),
-                wave("right", "A", Integer.MAX_VALUE, 100, 60, 2000),
-                wave("bottom", "A", 20, 440, 60, 2000),
-                wave("movement", "A", 20, 100, Integer.MAX_VALUE, 2000),
-                wave("shooting", "A", 20, 100, 60, Integer.MAX_VALUE))) {
+                        wave("bad-x", "A", 19, 100, 60, 2000),
+                        wave("bad-y", "A", 20, 101, 60, 2000),
+                        wave("hud", "A", 20, 20, 60, 2000),
+                        wave("right", "A", Integer.MAX_VALUE, 100, 60, 2000),
+                        wave("bottom", "A", 20, 440, 60, 2000),
+                        wave("movement", "A", 20, 100, Integer.MAX_VALUE, 2000),
+                        wave("shooting", "A", 20, 100, 60, Integer.MAX_VALUE))) {
             assertThrows(IllegalArgumentException.class,
                     () -> LevelGameplayAdapter.prepare(level(invalid), 448, 520, 1));
         }
@@ -67,7 +66,7 @@ class LevelGameplayAdapterTest {
     @Test
     void rejectsInvalidMultiplierAndKeepsWaveOrder() {
         LevelDefinition level = level(wave("second", "B", 20, 100, 60, 2000),
-                wave("first", "A", 60, 120, 90, 3000));
+                        wave("first", "A", 60, 120, 90, 3000));
         for (double invalid : new double[] {0, -1, Double.NaN, Double.POSITIVE_INFINITY})
             assertThrows(IllegalArgumentException.class,
                     () -> LevelGameplayAdapter.prepare(level, 448, 520, invalid));

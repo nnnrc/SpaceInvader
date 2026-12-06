@@ -23,6 +23,7 @@ spotless {
     lineEndings = 'UNIX'
 
     java {
+        leadingTabsToSpaces(4)
         trimTrailingWhitespace()
         endWithNewline()
     }

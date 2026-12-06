@@ -16,9 +16,9 @@ public final class ShopProducts {
         for (PermanentUpgrade upgrade : PermanentUpgrade.values()) {
             for (int level = 1; level <= upgrade.getMaxLevel(); level++) {
                 products.add(new ShopProduct(upgrade.getProductId(level),
-                        upgrade.getName() + " " + level + "/" + upgrade.getMaxLevel(),
-                        Category.UPGRADE, upgrade.getPrice(level),
-                        description(upgrade, level), upgrade.getRequiredUnlockId(level)));
+                                upgrade.getName() + " " + level + "/" + upgrade.getMaxLevel(),
+                                Category.UPGRADE, upgrade.getPrice(level),
+                                description(upgrade, level), upgrade.getRequiredUnlockId(level)));
             }
         }
         for (ShipType ship : ShipType.values()) {
@@ -42,8 +42,8 @@ public final class ShopProducts {
             if (!product.getId().equals(upgrade.getProductId(next))) continue;
             if (owned == upgrade.getMaxLevel()) {
                 product = new ShopProduct(product.getId(), upgrade.getName() + " MAX",
-                        product.getCategory(), product.getPrice(), product.getDescription(),
-                        product.getRequiredUnlockId());
+                                product.getCategory(), product.getPrice(), product.getDescription(),
+                                product.getRequiredUnlockId());
             }
             visible.add(product);
         }
@@ -53,10 +53,10 @@ public final class ShopProducts {
     private static String description(PermanentUpgrade upgrade, int level) {
         int bonus = upgrade.getBonus(level);
         switch (upgrade) {
-        case HULL: return "+" + bonus + " max lives. Campaign.";
-        case ENGINE: return "+" + bonus + " move speed. Campaign.";
-        case RELOADER: return "Shot interval -" + bonus + "%. Campaign.";
-        default: throw new IllegalArgumentException("Unknown upgrade.");
+            case HULL: return "+" + bonus + " max lives. Campaign.";
+            case ENGINE: return "+" + bonus + " move speed. Campaign.";
+            case RELOADER: return "Shot interval -" + bonus + "%. Campaign.";
+            default: throw new IllegalArgumentException("Unknown upgrade.");
         }
     }
 }

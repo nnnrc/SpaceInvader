@@ -25,7 +25,7 @@ class AvailableShipsTest {
         ShopTestFixtures.SaveFile save = save();
         ShopController shop = ShopTestFixtures.upgradeController(assets, save);
         List<ShopProduct> ships = shop.getProducts().stream()
-                .filter(product -> product.getCategory() == Category.UNLOCKABLE).toList();
+                        .filter(product -> product.getCategory() == Category.UNLOCKABLE).toList();
 
         assertEquals(ShipType.values().length, ships.size());
         for (int index = 0; index < ships.size(); index++) {
@@ -96,7 +96,7 @@ class AvailableShipsTest {
     void existingOwnershipSurvivesWhileDefaultAvailabilityIsNeverWritten() throws Exception {
         PlayerAssets assets = new PlayerAssets();
         assets.restore(new PlayerAssetsState(1000, Collections.singleton("ship.tank"),
-                Collections.singletonMap("legacy.item", 4)));
+                        Collections.singletonMap("legacy.item", 4)));
         ShopTestFixtures.SaveFile save = save();
         save.save(assets.snapshot());
         byte[] before = Files.readAllBytes(save.getPath());
@@ -124,8 +124,8 @@ class AvailableShipsTest {
         assets.restore(new PlayerAssetsState(500, Collections.singleton("ship.tank"), null));
         ShopTestFixtures.SaveFile save = save();
         List<ShopProduct> definitions = Arrays.asList(
-                ShopProduct.ship(ShipType.SPEEDSTER, false, 200),
-                ShopProduct.ship(ShipType.TANK, false, 300));
+                        ShopProduct.ship(ShipType.SPEEDSTER, false, 200),
+                        ShopProduct.ship(ShipType.TANK, false, 300));
         ShopController shop = ShopTestFixtures.controller(assets, save, definitions);
 
         assertTrue(shop.isShipAvailable(ShipType.TANK));
@@ -153,10 +153,10 @@ class AvailableShipsTest {
         assertThrows(IllegalArgumentException.class,
                 () -> ShopProduct.ship(ShipType.STANDARD, false, 0));
         assertThrows(IllegalArgumentException.class, () -> ShopTestFixtures.controller(
-                new PlayerAssets(), save(), Arrays.asList(available, available)));
+                                new PlayerAssets(), save(), Arrays.asList(available, available)));
         assertThrows(IllegalArgumentException.class, () -> ShopTestFixtures.controller(
-                new PlayerAssets(), save(), Arrays.asList(available,
-                        ShopProduct.ship(ShipType.STANDARD, false, 100))));
+                                new PlayerAssets(), save(), Arrays.asList(available,
+                                        ShopProduct.ship(ShipType.STANDARD, false, 100))));
     }
 
     private ShopTestFixtures.SaveFile save() {

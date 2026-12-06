@@ -39,7 +39,7 @@ public class Entity {
      *            Color of the entity.
      */
     public Entity(final int positionX, final int positionY, final int width,
-                  final int height, final Color color) {
+            final int height, final Color color) {
         this.positionX = positionX;
         this.positionY = positionY;
         this.width = width;

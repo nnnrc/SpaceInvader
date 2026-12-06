@@ -15,10 +15,10 @@ import static org.junit.jupiter.api.Assertions.*;
 class CustomFormationTest {
     private WaveDefinition wave() {
         return new WaveDefinition("wave-01", new EnemyCell[][] {
-            {null, new EnemyCell("C", 2), null, null},
-            {null, null, null, null},
-            {null, new EnemyCell("A", 1), null, new EnemyCell("B", 3)}
-        }, 20, 100, 60, 2000);
+                    {null, new EnemyCell("C", 2), null, null},
+                    {null, null, null, null},
+                    {null, new EnemyCell("A", 1), null, new EnemyCell("B", 3)}
+                }, 20, 100, 60, 2000);
     }
 
     private EnemyShipFormation formation() {
@@ -93,7 +93,7 @@ class CustomFormationTest {
         for (EnemyShip enemy : formation) {
             int row = (enemy.getPositionY() - 100) / 40;
             assertEquals(row == 0 ? SpriteType.EnemyShipC1
-                    : row < 3 ? SpriteType.EnemyShipB1 : SpriteType.EnemyShipA1,
+                            : row < 3 ? SpriteType.EnemyShipB1 : SpriteType.EnemyShipA1,
                     enemy.getSpriteType());
             assertEquals(1, enemy.getHealth());
             count++;
@@ -129,9 +129,9 @@ class CustomFormationTest {
     @Test
     void sparseHudCountsAndPromotedShooterRetainCurrentGameplayBehavior() throws Exception {
         WaveDefinition wave = new WaveDefinition("sparse", new EnemyCell[][] {
-            {null, new EnemyCell("C", 1), null},
-            {null, new EnemyCell("A", 2), null}
-        }, 20, 100, 60, 2000);
+                            {null, new EnemyCell("C", 1), null},
+                            {null, new EnemyCell("A", 2), null}
+                        }, 20, 100, 60, 2000);
         EnemyShipFormation formation = new EnemyShipFormation(
                 new GameSettings(3, 2, 60, 2000, 20, 100), wave);
         formation.attach(new Screen(448, 520, 60));

@@ -202,13 +202,13 @@ public class ShopScreen extends Screen {
     static String resultMessage(PurchaseResult result) {
         if (result == null) return "";
         switch (result) {
-        case SUCCESS: return "Purchase complete.";
-        case INSUFFICIENT_FUNDS: return "Not enough credits.";
-        case ALREADY_UNLOCKED: return "Already owned. No credits spent.";
-        case INVALID_ITEM_ID: return "Invalid product. Nothing purchased.";
-        case CATEGORY_MISMATCH: return "Unknown product or wrong category.";
-        case ITEM_NOT_AVAILABLE: return "This product is unavailable.";
-        default: return "Purchase could not be completed.";
+            case SUCCESS: return "Purchase complete.";
+            case INSUFFICIENT_FUNDS: return "Not enough credits.";
+            case ALREADY_UNLOCKED: return "Already owned. No credits spent.";
+            case INVALID_ITEM_ID: return "Invalid product. Nothing purchased.";
+            case CATEGORY_MISMATCH: return "Unknown product or wrong category.";
+            case ITEM_NOT_AVAILABLE: return "This product is unavailable.";
+            default: return "Purchase could not be completed.";
         }
     }
 }

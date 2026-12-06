@@ -8,23 +8,23 @@ package screen;
  */
 final class LifeLossTracker {
 
-	/** Whether a life was lost since the last start. */
-	private boolean lifeLost;
+    /** Whether a life was lost since the last start. */
+    private boolean lifeLost;
 
-	/** Starts counting again from now. */
-	void start() {
-		this.lifeLost = false;
-	}
+    /** Starts counting again from now. */
+    void start() {
+        this.lifeLost = false;
+    }
 
-	/** Records that the player lost a life. */
-	void onLifeLost() {
-		this.lifeLost = true;
-	}
+    /** Records that the player lost a life. */
+    void onLifeLost() {
+        this.lifeLost = true;
+    }
 
-	/**
-	 * @return Whether no life was lost since the last start.
-	 */
-	boolean isFlawless() {
-		return !this.lifeLost;
-	}
+    /**
+     * @return Whether no life was lost since the last start.
+     */
+    boolean isFlawless() {
+        return !this.lifeLost;
+    }
 }

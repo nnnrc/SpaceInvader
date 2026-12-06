@@ -22,7 +22,7 @@ public final class ShopTestFixtures {
     public static PlayerAssets fundedAssets() {
         PlayerAssets assets = new PlayerAssets();
         assets.restore(new PlayerAssetsState(1000, Collections.<String>emptySet(),
-                Collections.<String, Integer>emptyMap()));
+                        Collections.<String, Integer>emptyMap()));
         return assets;
     }
 

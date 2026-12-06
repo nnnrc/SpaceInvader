@@ -136,7 +136,7 @@ public final class LevelModelTest {
             });
         }
         LevelFormatException formatError = new LevelFormatException(
-                "waves[0]: invalid grid", new IllegalArgumentException("ragged"));
+                        "waves[0]: invalid grid", new IllegalArgumentException("ragged"));
         assertTrue(formatError instanceof java.io.IOException && formatError.getCause() != null,
                 "Format error lost its IO contract or cause");
     }

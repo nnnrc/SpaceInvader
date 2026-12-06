@@ -42,7 +42,7 @@ class ShipSelectionUnlockTest {
         PlayerAssets assets = new PlayerAssets();
         assertTrue(assets.restore(new PlayerAssetsState(200, null, null)));
         shop = ShopTestFixtures.upgradeController(assets,
-                new ShopTestFixtures.SaveFile(Core.getFileManager(), temp.resolve("assets.properties")));
+                        new ShopTestFixtures.SaveFile(Core.getFileManager(), temp.resolve("assets.properties")));
         shopField = Core.class.getDeclaredField("shopController");
         shopField.setAccessible(true);
         previousShop = shopField.get(null);
@@ -115,7 +115,7 @@ class ShipSelectionUnlockTest {
                 0, 0, 224, y, 0, false));
         key(code, true);
         Core.getInputManager().mousePressed(new MouseEvent(inputSource, MouseEvent.MOUSE_PRESSED,
-                0, 0, 224, y, 1, false, MouseEvent.BUTTON1));
+                                0, 0, 224, y, 1, false, MouseEvent.BUTTON1));
         screen.update();
 
         assertFalse(screen.isRunning);
@@ -162,7 +162,7 @@ class ShipSelectionUnlockTest {
         assertEquals(ShipType.TANK, screen.getSelectedShip());
 
         Core.getInputManager().mousePressed(new MouseEvent(inputSource, MouseEvent.MOUSE_PRESSED,
-                0, 0, 224, screen.getHeight() / 3, 1, false, MouseEvent.BUTTON1));
+                                0, 0, 224, screen.getHeight() / 3, 1, false, MouseEvent.BUTTON1));
         screen.update();
         assertFalse(screen.isRunning);
         assertEquals(ShipSelectionScreen.SHIP_SELECTED, screen.returnCode);
@@ -227,8 +227,8 @@ class ShipSelectionUnlockTest {
 
     private void key(int code, boolean down) {
         KeyEvent event = new KeyEvent(inputSource,
-                down ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED,
-                0, 0, code, KeyEvent.CHAR_UNDEFINED);
+                        down ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED,
+                        0, 0, code, KeyEvent.CHAR_UNDEFINED);
         if (down) Core.getInputManager().keyPressed(event);
         else Core.getInputManager().keyReleased(event);
     }

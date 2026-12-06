@@ -22,145 +22,145 @@ import screen.GameScreen;
  */
 public final class FormationMovementSpeedTest {
 
-	/** Pace of a full formation on the opening stage, in pixels per frame. */
-	private static final double REFERENCE_PACE = 2.122;
-	/** How far a measurement may drift before it counts as a change. */
-	private static final double TOLERANCE = 0.05;
-	/** Frames to average a measurement over. */
-	private static final int SAMPLE_FRAMES = 600;
-	/** MAX_STEP / STEP_INTERVAL, the fastest the pattern goes. */
-	private static final double MAXIMUM_PACE = 16.0 / 2.0;
+    /** Pace of a full formation on the opening stage, in pixels per frame. */
+    private static final double REFERENCE_PACE = 2.122;
+    /** How far a measurement may drift before it counts as a change. */
+    private static final double TOLERANCE = 0.05;
+    /** Frames to average a measurement over. */
+    private static final int SAMPLE_FRAMES = 600;
+    /** MAX_STEP / STEP_INTERVAL, the fastest the pattern goes. */
+    private static final double MAXIMUM_PACE = 16.0 / 2.0;
 
-	private static void check(final boolean condition, final String message) {
-		if (!condition)
-			throw new AssertionError(message);
-	}
+    private static void check(final boolean condition, final String message) {
+        if (!condition)
+            throw new AssertionError(message);
+    }
 
-	/**
-	 * The anchor. Making the pattern obey the settings must not change how
-	 * the first stage already plays, so this pins the measured pace rather
-	 * than only its direction.
-	 */
-	@Test
-	void checkOpeningStageKeepsThePaceItHasToday()
-			throws Exception {
-		double pace = pace(60, 0);
-		check(Math.abs(pace - REFERENCE_PACE) < TOLERANCE,
-				"A full formation on the opening stage keeps its pace of "
-						+ REFERENCE_PACE + " px/frame (measured " + pace + ")");
-	}
+    /**
+     * The anchor. Making the pattern obey the settings must not change how
+     * the first stage already plays, so this pins the measured pace rather
+     * than only its direction.
+     */
+    @Test
+    void checkOpeningStageKeepsThePaceItHasToday()
+            throws Exception {
+        double pace = pace(60, 0);
+        check(Math.abs(pace - REFERENCE_PACE) < TOLERANCE,
+                "A full formation on the opening stage keeps its pace of "
+                        + REFERENCE_PACE + " px/frame (measured " + pace + ")");
+    }
 
-	/** A stage configured to move slowly must actually move slowly. */
-	@Test
-	void checkStageSettingChangesThePace() throws Exception {
-		double slowest = pace(140, 0);
-		double slow = pace(90, 0);
-		double reference = pace(60, 0);
-		double fast = pace(20, 0);
+    /** A stage configured to move slowly must actually move slowly. */
+    @Test
+    void checkStageSettingChangesThePace() throws Exception {
+        double slowest = pace(140, 0);
+        double slow = pace(90, 0);
+        double reference = pace(60, 0);
+        double fast = pace(20, 0);
 
-		check(slowest < slow && slow < reference && reference < fast,
-				"The pace rises as the base speed setting falls (" + slowest
-						+ " < " + slow + " < " + reference + " < " + fast
-						+ ")");
-		check(slowest < reference / 2,
-				"A much slower stage is markedly slower, not a rounding "
-						+ "difference (" + slowest + " vs " + reference + ")");
-	}
+        check(slowest < slow && slow < reference && reference < fast,
+                "The pace rises as the base speed setting falls (" + slowest
+                        + " < " + slow + " < " + reference + " < " + fast
+                        + ")");
+        check(slowest < reference / 2,
+                "A much slower stage is markedly slower, not a rounding "
+                        + "difference (" + slowest + " vs " + reference + ")");
+    }
 
-	/**
+    /**
      * The formation accelerates as it is thinned out, evenly and no more
      * than EnemyShipFormation.MAX_SPEED_UP times (SCRUM-15). It used to
      * reach about seven times the starting pace.
      */
     @Test
-	private static void checkFormationSpeedsUpAsEnemiesAreDefeated()
+    private static void checkFormationSpeedsUpAsEnemiesAreDefeated()
             throws Exception {
-		double full = pace(60, 0);
-		double half = pace(60, 50);
-		double nearlyCleared = pace(60, 90);
-		double maxSpeedUp = EnemyShipFormation.MAX_SPEED_UP;
+        double full = pace(60, 0);
+        double half = pace(60, 50);
+        double nearlyCleared = pace(60, 90);
+        double maxSpeedUp = EnemyShipFormation.MAX_SPEED_UP;
 
-		check(full < half && half < nearlyCleared,
-				"The pace rises as enemies are defeated (" + full + " < "
-						+ half + " < " + nearlyCleared + ")");
-		// The measured path also bends at the corners of the diamond, so the
-		// exact per-kill speed-up is checked on the step itself, in
-		// FormationSpeedUpTest. Here it only has to stay within the cap.
-		check(nearlyCleared <= full * maxSpeedUp * 1.05,
-				"A nearly cleared formation is at most " + maxSpeedUp
-						+ "x faster (" + full + " to " + nearlyCleared + ")");
-	}
+        check(full < half && half < nearlyCleared,
+                "The pace rises as enemies are defeated (" + full + " < "
+                        + half + " < " + nearlyCleared + ")");
+        // The measured path also bends at the corners of the diamond, so the
+        // exact per-kill speed-up is checked on the step itself, in
+        // FormationSpeedUpTest. Here it only has to stay within the cap.
+        check(nearlyCleared <= full * maxSpeedUp * 1.05,
+                "A nearly cleared formation is at most " + maxSpeedUp
+                        + "x faster (" + full + " to " + nearlyCleared + ")");
+    }
 
-	/** A nearly cleared formation must not jump across the screen. */
-	@Test
-	void checkPaceIsCapped() throws Exception {
-		double fastest = pace(20, 90);
-		check(fastest <= MAXIMUM_PACE,
-				"The pace stays within its cap of " + MAXIMUM_PACE
-						+ " px/frame (measured " + fastest + ")");
-	}
+    /** A nearly cleared formation must not jump across the screen. */
+    @Test
+    void checkPaceIsCapped() throws Exception {
+        double fastest = pace(20, 90);
+        check(fastest <= MAXIMUM_PACE,
+                "The pace stays within its cap of " + MAXIMUM_PACE
+                        + " px/frame (measured " + fastest + ")");
+    }
 
-	/**
-	 * Measures how far the formation travels per frame, averaged over a
-	 * sample long enough to cover several steps.
-	 *
-	 * @param baseSpeed
-	 *            Base speed the stage is configured with.
-	 * @param killedPercent
-	 *            Share of the formation destroyed before measuring.
-	 * @return Pixels travelled per frame.
-	 */
-	private static double pace(final int baseSpeed, final int killedPercent)
-			throws Exception {
-		EnemyShipFormation formation = formation(baseSpeed);
-		destroyShare(formation, killedPercent);
+    /**
+     * Measures how far the formation travels per frame, averaged over a
+     * sample long enough to cover several steps.
+     *
+     * @param baseSpeed
+     *            Base speed the stage is configured with.
+     * @param killedPercent
+     *            Share of the formation destroyed before measuring.
+     * @return Pixels travelled per frame.
+     */
+    private static double pace(final int baseSpeed, final int killedPercent)
+            throws Exception {
+        EnemyShipFormation formation = formation(baseSpeed);
+        destroyShare(formation, killedPercent);
 
-		int lastX = readInt(formation, "positionX");
-		int lastY = readInt(formation, "positionY");
-		double travelled = 0;
+        int lastX = readInt(formation, "positionX");
+        int lastY = readInt(formation, "positionY");
+        double travelled = 0;
 
-		for (int frame = 0; frame < SAMPLE_FRAMES; frame++) {
-			formation.update();
-			int x = readInt(formation, "positionX");
-			int y = readInt(formation, "positionY");
-			travelled += Math.hypot(x - lastX, y - lastY);
-			lastX = x;
-			lastY = y;
-		}
-		return travelled / SAMPLE_FRAMES;
-	}
+        for (int frame = 0; frame < SAMPLE_FRAMES; frame++) {
+            formation.update();
+            int x = readInt(formation, "positionX");
+            int y = readInt(formation, "positionY");
+            travelled += Math.hypot(x - lastX, y - lastY);
+            lastX = x;
+            lastY = y;
+        }
+        return travelled / SAMPLE_FRAMES;
+    }
 
-	private static void destroyShare(final EnemyShipFormation formation,
-			final int killedPercent) {
-		if (killedPercent <= 0)
-			return;
+    private static void destroyShare(final EnemyShipFormation formation,
+            final int killedPercent) {
+        if (killedPercent <= 0)
+            return;
 
-		int total = 0;
-		for (Iterator<EnemyShip> it = formation.iterator(); it.hasNext();) {
-			it.next();
-			total++;
-		}
+        int total = 0;
+        for (Iterator<EnemyShip> it = formation.iterator(); it.hasNext();) {
+            it.next();
+            total++;
+        }
 
-		int toKill = total * killedPercent / 100;
-		int killed = 0;
-		for (Iterator<EnemyShip> it = formation.iterator();
-				it.hasNext() && killed < toKill; killed++)
-			formation.destroy(it.next());
-	}
+        int toKill = total * killedPercent / 100;
+        int killed = 0;
+        for (Iterator<EnemyShip> it = formation.iterator();
+                it.hasNext() && killed < toKill; killed++)
+            formation.destroy(it.next());
+    }
 
-	/**
-	 * Builds a formation attached to a real screen. GameScreen owns that
-	 * wiring, so it is borrowed rather than rebuilt here.
-	 */
+    /**
+     * Builds a formation attached to a real screen. GameScreen owns that
+     * wiring, so it is borrowed rather than rebuilt here.
+     */
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
     private static EnemyShipFormation formation(final int baseSpeed)
             throws Exception {
 
         GameScreen game = new GameScreen(
-                new GameState(1, 0, 3, 0, 0),
-                new GameSettings(5, 4, baseSpeed, 2000),
-                false, 448, 520, 60);
+                        new GameState(1, 0, 3, 0, 0),
+                        new GameSettings(5, 4, baseSpeed, 2000),
+                        false, 448, 520, 60);
 
         game.initialize();
 

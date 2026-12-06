@@ -35,7 +35,7 @@ public final class GameplayEventPublisher {
             Logger.getLogger(GameplayEventPublisher.class.getName());
 
     private final Map<Class<? extends GameplayEvent>,
-            Set<GameplayEventListener<? extends GameplayEvent>>> listeners;
+                    Set<GameplayEventListener<? extends GameplayEvent>>> listeners;
 
     public GameplayEventPublisher() {
         this.listeners =
@@ -120,7 +120,7 @@ public final class GameplayEventPublisher {
                 notifyListener(listener, event);
             } catch (RuntimeException exception) {
                 LOGGER.log(
-                    Level.SEVERE, "Gameplay event listener failed for "
+                        Level.SEVERE, "Gameplay event listener failed for "
                     + event.getClass().getName(), exception);
             }
         }

@@ -39,45 +39,45 @@ class CustomLevelSessionIntegrationTest {
         AtomicReference<LevelDefinition> playedDefinition = new AtomicReference<>();
         final double multiplier = 0.8;
         CustomLevelSession session = new CustomLevelSession(448, 520,
-                new JsonLevelReader(), new JsonLevelWriter(), () -> multiplier,
-                definition -> {
-                    playedDefinition.set(definition);
-                    return Core.runCustomLevel(definition, multiplier, 448, 520, 60, screen -> {
-                        boolean wasMuted = AudioManager.isMuted();
-                        try {
-                            AudioManager.setMuted(true);
-                            screen.initialize();
-                            Field formationField = GameScreen.class.getDeclaredField("enemyShipFormation");
-                            formationField.setAccessible(true);
-                            Method completion = GameScreen.class.getDeclaredMethod("advanceStageIfReady");
-                            completion.setAccessible(true);
-                            for (WaveDefinition wave : definition.getWaves()) {
-                                assertFalse(screen.isStageCleared());
-                                EnemyShipFormation formation = (EnemyShipFormation) formationField.get(screen);
-                                int occupied = 0;
-                                for (EnemyShip enemy : formation) {
-                                    int row = (enemy.getPositionY() - wave.getInitialY()) / 40;
-                                    int column = (enemy.getPositionX() - wave.getInitialX()) / 40;
-                                    assertNotNull(wave.getCell(row, column));
-                                    assertEquals(wave.getCell(row, column).getHealth(), enemy.getHealth());
-                                    assertEquals(EnemyShipFormation.spriteFor(
-                                            wave.getCell(row, column).getEnemyType()), enemy.getSpriteType());
-                                    occupied++;
-                                    formation.destroy(enemy);
-                                }
-                                assertEquals(wave.getEnemyCount(), occupied);
-                                playedWaves.incrementAndGet();
-                                completion.invoke(screen);
-                            }
-                            assertTrue(screen.isStageCleared());
-                        } catch (ReflectiveOperationException failure) {
-                            throw new AssertionError(failure);
-                        } finally {
-                            AudioManager.stopBGM();
-                            AudioManager.setMuted(wasMuted);
-                        }
-                    });
-                });
+                        new JsonLevelReader(), new JsonLevelWriter(), () -> multiplier,
+                        definition -> {
+                            playedDefinition.set(definition);
+                            return Core.runCustomLevel(definition, multiplier, 448, 520, 60, screen -> {
+                                        boolean wasMuted = AudioManager.isMuted();
+                                        try {
+                                            AudioManager.setMuted(true);
+                                            screen.initialize();
+                                            Field formationField = GameScreen.class.getDeclaredField("enemyShipFormation");
+                                            formationField.setAccessible(true);
+                                            Method completion = GameScreen.class.getDeclaredMethod("advanceStageIfReady");
+                                            completion.setAccessible(true);
+                                            for (WaveDefinition wave : definition.getWaves()) {
+                                                assertFalse(screen.isStageCleared());
+                                                EnemyShipFormation formation = (EnemyShipFormation) formationField.get(screen);
+                                                int occupied = 0;
+                                                for (EnemyShip enemy : formation) {
+                                                    int row = (enemy.getPositionY() - wave.getInitialY()) / 40;
+                                                    int column = (enemy.getPositionX() - wave.getInitialX()) / 40;
+                                                    assertNotNull(wave.getCell(row, column));
+                                                    assertEquals(wave.getCell(row, column).getHealth(), enemy.getHealth());
+                                                    assertEquals(EnemyShipFormation.spriteFor(
+                                                                    wave.getCell(row, column).getEnemyType()), enemy.getSpriteType());
+                                                    occupied++;
+                                                    formation.destroy(enemy);
+                                                }
+                                                assertEquals(wave.getEnemyCount(), occupied);
+                                                playedWaves.incrementAndGet();
+                                                completion.invoke(screen);
+                                            }
+                                            assertTrue(screen.isStageCleared());
+                                        } catch (ReflectiveOperationException failure) {
+                                            throw new AssertionError(failure);
+                                        } finally {
+                                            AudioManager.stopBGM();
+                                            AudioManager.setMuted(wasMuted);
+                                        }
+                                    });
+                        });
 
         LevelDefinition original = session.load(source);
         assertEquals(2, original.getWaves().size());

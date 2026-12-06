@@ -83,21 +83,21 @@ class EndlessRewardIntegrationTest {
         InfiniteGameScreen game = screen("endless");
         AssetHudSnapshot before = Core.getAssetHudSnapshot();
         Core.runEndless(game, endless, current -> {
-            current.initialize();
-            killEnemy(current);
-            assertEquals(1, current.getGameState().getShipsDestroyed());
-            assertTrue(current.getGameState().getScore() > 1, "Currency is not the score.");
-            assertEquals(201, Core.getAssetHudSnapshot().getCredits());
-            assertEquals(200, before.getCredits());
-            assertEquals(200, assets.getBalance());
-            assertFalse(Files.exists(save), "HUD reads do not settle or save live kills.");
-            Ship ship = (Ship) get(current, "ship");
-            bullets(current, "enemyBullets").add(BulletPool.getBullet(
-                    ship.getPositionX() + 4, ship.getPositionY() + 4, 4, Bullet.Owner.ENEMY));
-            call(current, "manageCollisions");
-            assertEquals(0, current.getGameState().getLivesRemaining());
-            assertEquals(1, endless.getPendingCurrency());
-        });
+                    current.initialize();
+                    killEnemy(current);
+                    assertEquals(1, current.getGameState().getShipsDestroyed());
+                    assertTrue(current.getGameState().getScore() > 1, "Currency is not the score.");
+                    assertEquals(201, Core.getAssetHudSnapshot().getCredits());
+                    assertEquals(200, before.getCredits());
+                    assertEquals(200, assets.getBalance());
+                    assertFalse(Files.exists(save), "HUD reads do not settle or save live kills.");
+                    Ship ship = (Ship) get(current, "ship");
+                    bullets(current, "enemyBullets").add(BulletPool.getBullet(
+                                            ship.getPositionX() + 4, ship.getPositionY() + 4, 4, Bullet.Owner.ENEMY));
+                    call(current, "manageCollisions");
+                    assertEquals(0, current.getGameState().getLivesRemaining());
+                    assertEquals(1, endless.getPendingCurrency());
+                });
         assertEquals(201, assets.getBalance());
         assertEquals(0, endless.getPendingCurrency());
         assertEquals(201, files.loadPlayerAssets(save).getBalance());
@@ -109,28 +109,28 @@ class EndlessRewardIntegrationTest {
     void quittingKeepsEarnedCreditsEvenThoughTheRunIsAbandonedForRecords() throws Exception {
         InfiniteGameScreen game = screen("escape");
         Core.runEndless(game, endless, current -> {
-            current.initialize();
-            killEnemy(current);
-            set(current, "inputDelay", Core.getCooldown(0));
-            set(current, "isRunning", true);
-            for (int code : new int[] { KeyEvent.VK_ESCAPE, KeyEvent.VK_DOWN,
-                    KeyEvent.VK_DOWN, KeyEvent.VK_SPACE, KeyEvent.VK_DOWN,
-                    KeyEvent.VK_SPACE }) {
-                key(code, true);
-                try {
+                    current.initialize();
+                    killEnemy(current);
+                    set(current, "inputDelay", Core.getCooldown(0));
+                    set(current, "isRunning", true);
+                    for (int code : new int[] { KeyEvent.VK_ESCAPE, KeyEvent.VK_DOWN,
+                                KeyEvent.VK_DOWN, KeyEvent.VK_SPACE, KeyEvent.VK_DOWN,
+                                KeyEvent.VK_SPACE }) {
+                        key(code, true);
+                        try {
+                            call(current, "update");
+                        } finally {
+                            key(code, false);
+                        }
+                        if (Boolean.TRUE.equals(get(current, "isRunning")))
                     call(current, "update");
-                } finally {
-                    key(code, false);
-                }
-                if (Boolean.TRUE.equals(get(current, "isRunning")))
-                    call(current, "update");
-                if (code == KeyEvent.VK_ESCAPE)
+                        if (code == KeyEvent.VK_ESCAPE)
                     assertTrue(GameClock.isPaused());
-            }
-            assertTrue(current.isAbandoned());
-            assertFalse(GameClock.isPaused());
-            assertEquals(Boolean.FALSE, get(current, "isRunning"));
-        });
+                    }
+                    assertTrue(current.isAbandoned());
+                    assertFalse(GameClock.isPaused());
+                    assertEquals(Boolean.FALSE, get(current, "isRunning"));
+                });
         assertEquals(201, files.loadPlayerAssets(save).getBalance());
         assertEquals(0, endless.getPendingCurrency());
     }
@@ -139,10 +139,10 @@ class EndlessRewardIntegrationTest {
     void exceptionalScreenExitSettlesAndUnsubscribes() throws Exception {
         InfiniteGameScreen game = screen("interrupted");
         assertThrows(IllegalStateException.class, () -> Core.runEndless(game, endless, current -> {
-            current.initialize();
-            killEnemy(current);
-            throw new IllegalStateException("screen stopped");
-        }));
+                                    current.initialize();
+                                    killEnemy(current);
+                                    throw new IllegalStateException("screen stopped");
+                                }));
         game.getGameplayEvents().publish(new EnemyDefeatedEvent("interrupted", "late"));
         assertEquals(201, files.loadPlayerAssets(save).getBalance());
         assertEquals(0, endless.getPendingCurrency());
@@ -151,18 +151,18 @@ class EndlessRewardIntegrationTest {
     @Test
     void offscreenRemovalAndContactWithoutADefeatEventDoNotPay() {
         Core.runEndless(screen("removal"), endless, current -> {
-            current.initialize();
-            List<ZigzagEnemyShip> enemies = enemies(current);
-            enemies.add(EndlessEnemyFactory.create(100, 600, DrawManager.SpriteType.EnemyShipA1, 1));
-            call(current, "moveEnemies");
-            assertTrue(enemies.isEmpty());
-            Ship ship = (Ship) get(current, "ship");
-            enemies.add(EndlessEnemyFactory.create(ship.getPositionX(), ship.getPositionY(),
-                    DrawManager.SpriteType.EnemyShipA1, 1));
-            call(current, "manageCollisions");
-            assertEquals(0, current.getGameState().getShipsDestroyed());
-            assertEquals(0, endless.getPendingCurrency());
-        });
+                    current.initialize();
+                    List<ZigzagEnemyShip> enemies = enemies(current);
+                    enemies.add(EndlessEnemyFactory.create(100, 600, DrawManager.SpriteType.EnemyShipA1, 1));
+                    call(current, "moveEnemies");
+                    assertTrue(enemies.isEmpty());
+                    Ship ship = (Ship) get(current, "ship");
+                    enemies.add(EndlessEnemyFactory.create(ship.getPositionX(), ship.getPositionY(),
+                                    DrawManager.SpriteType.EnemyShipA1, 1));
+                    call(current, "manageCollisions");
+                    assertEquals(0, current.getGameState().getShipsDestroyed());
+                    assertEquals(0, endless.getPendingCurrency());
+                });
         assertEquals(200, assets.getBalance());
         assertFalse(Files.exists(save));
     }
@@ -170,9 +170,9 @@ class EndlessRewardIntegrationTest {
     @Test
     void aPurchaseAndReloadKeepBothModesOnTheSameWallet() throws Exception {
         Core.runEndless(screen("purchase"), endless, current -> {
-            current.initialize();
-            killEnemy(current);
-        });
+                    current.initialize();
+                    killEnemy(current);
+                });
         assertEquals(PurchaseResult.SUCCESS, shop.purchase(PermanentUpgrade.HULL.getProductId(1)));
         assertEquals(101, Core.getAssetHudSnapshot().getCredits());
         PlayerAssets restored = new PlayerAssets();
@@ -195,9 +195,9 @@ class EndlessRewardIntegrationTest {
             events.publish(new EnemyDefeatedEvent("campaign", "one", DefeatedEnemyType.A));
         }
         Core.runEndless(screen("endless"), endless, current -> {
-            current.initialize();
-            killEnemy(current);
-        });
+                    current.initialize();
+                    killEnemy(current);
+                });
         assertEquals(SettlementResult.SAVE_FAILED, campaign.getLastResult());
         assertEquals(SettlementResult.SAVE_FAILED, endless.getLastResult());
         assertEquals(211, assets.getBalance());
@@ -224,9 +224,9 @@ class EndlessRewardIntegrationTest {
             campaignEvents.publish(new EnemyDefeatedEvent("campaign", "one", DefeatedEnemyType.A));
         }
         Core.runEndless(screen("endless"), endless, current -> {
-            current.getGameplayEvents().publish(new EnemyDefeatedEvent("endless", "one"));
-            current.getGameplayEvents().publish(new EnemyDefeatedEvent("endless", "one"));
-        });
+                    current.getGameplayEvents().publish(new EnemyDefeatedEvent("endless", "one"));
+                    current.getGameplayEvents().publish(new EnemyDefeatedEvent("endless", "one"));
+                });
         assertEquals((long) Integer.MAX_VALUE + 11, Core.getAssetHudSnapshot().getCredits());
         assertEquals(10, campaign.getPendingCurrency());
         assertEquals(1, endless.getPendingCurrency());
@@ -261,7 +261,7 @@ class EndlessRewardIntegrationTest {
 
     private static void key(int code, boolean pressed) {
         KeyEvent event = new KeyEvent(new Canvas(), pressed ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED,
-                System.currentTimeMillis(), 0, code, KeyEvent.CHAR_UNDEFINED);
+                        System.currentTimeMillis(), 0, code, KeyEvent.CHAR_UNDEFINED);
         if (pressed) Core.getInputManager().keyPressed(event);
         else Core.getInputManager().keyReleased(event);
     }

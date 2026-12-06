@@ -33,12 +33,12 @@ public final class FloatingScoreHud {
 
         // Store coordinates once. Moving ships will not move this text.
         popups.add(new ScorePopup(
-                ship.getPositionX() + ship.getWidth() / 2,
-                ship.getPositionY() - 7,
-                "+" + points,
-                points >= 100 ? BONUS : NORMAL,
-                DURATION_MS,
-                System.currentTimeMillis()));
+                        ship.getPositionX() + ship.getWidth() / 2,
+                        ship.getPositionY() - 7,
+                        "+" + points,
+                        points >= 100 ? BONUS : NORMAL,
+                        DURATION_MS,
+                        System.currentTimeMillis()));
     }
 
     /**
@@ -124,8 +124,8 @@ public final class FloatingScoreHud {
         final long createdAt;
 
         ScorePopup(final int centerX, final int baselineY, final String label,
-                   final Color color, final long durationMs,
-                   final long createdAt) {
+                final Color color, final long durationMs,
+                final long createdAt) {
             this.centerX = centerX;
             this.baselineY = baselineY;
             this.label = label;

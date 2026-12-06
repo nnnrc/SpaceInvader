@@ -101,8 +101,8 @@ class EndlessRewardsTest {
     @Test
     void anEmptyRunDoesNotCreateASave() {
         try (EndlessRewards.RunSubscription run = rewards.subscribe(new GameplayEventPublisher(), "empty")) {
-            assertEquals(0, rewards.getPendingCurrency());
-        }
+    assertEquals(0, rewards.getPendingCurrency());
+}
         assertEquals(SettlementResult.SUCCESS, rewards.retryPendingRewards());
         assertFalse(Files.exists(save));
     }
