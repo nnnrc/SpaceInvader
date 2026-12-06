@@ -1,0 +1,42 @@
+name: CD - Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Grant execute permission
+        run: chmod +x gradlew
+
+      - name: Build and Test
+        run: ./gradlew clean build
+
+      - name: Publish Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mv build/libs/*.jar "SpaceInvaders-$GITHUB_REF_NAME.jar"
+
+          gh release create "$GITHUB_REF_NAME" \
+            "SpaceInvaders-$GITHUB_REF_NAME.jar" \
+            --title "Space Invaders $GITHUB_REF_NAME" \
+            --verify-tag \
+            --generate-notes \
+            --draft
