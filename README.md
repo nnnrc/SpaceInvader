@@ -1,44 +1,138 @@
-# Space Invaders
+# Space Invaders · Team Chanyoung
 
-> Course: Software Development Practices (CSE2024) · 2026-2 · Section 24592
+> Course: Software Development Practices (CSE2024) · 2026-2 · Section 24592 · Final project
 
-This IC-PBL course project extends and improves the Java [Space Invaders](https://en.wikipedia.org/wiki/Space_Invaders) clone from [RobertoIA/Invaders](https://github.com/RobertoIA/Invaders). Students apply software engineering practices through requirements engineering, team development, code review, and pull-request-based integration into a shared codebase.
+This is Team Chanyoung's final project. We continued the Java Space Invaders game that the class built together in the midterm project ([nnnrc/Invaders-SDP-24592](https://github.com/nnnrc/Invaders-SDP-24592)), based on [RobertoIA/Invaders](https://github.com/RobertoIA/Invaders).
 
-## Team Registration and Project Requirements
+For the final project, our nine members worked as one team in this repository. The goal was to practice team collaboration: plan work in Jira, discuss it in Slack, and bring every change into `main` through a pull request with two reviews.
 
-Register your team by adding one row to the table below and submitting the change through a pull request.
+## Team
 
-- In the **Name** column, link to your team's fork of this repository.
-- In the **Members** column, link each team member to their GitHub profile.
-- In the **Requirements** column, link to your team's document in the `teams/` directory, such as `teams/Instructors.md`.
-- Name the team document `teams/<team_name>.md`. Include the team introduction and member roles, the overall requirements assigned to the team, at least five detailed requirements, and up to three dependencies on other teams.
+| Name | Role | GitHub |
+| --- | --- | --- |
+| Chanyoung Lee | Team Leader (TL): collaboration rules, sprint planning, Level 3 review | [@leechanyoung0710](https://github.com/leechanyoung0710) |
+| Sihoon Kim | Collaborator: codebase, build and CI, Level 3 review | [@nnnrc](https://github.com/nnnrc) |
+| Hyeonmin Jeon | Teammate | [@oihsie](https://github.com/oihsie) |
+| Jaesung Yoo | Teammate | [@jaesung-rtp](https://github.com/jaesung-rtp) |
+| Jisuk Byeon | Teammate | [@jisuk24](https://github.com/jisuk24) |
+| Taesu Park | Teammate | [@ptsoo0602-dev](https://github.com/ptsoo0602-dev) |
+| Eunji Park | Teammate | [@ej040320](https://github.com/ej040320) |
+| Lana MANGIN | Teammate | [@LanaMANGIN](https://github.com/LanaMANGIN) |
+| Chloé DESCAMPS | Teammate | [@DescampsC](https://github.com/DescampsC) |
 
-| No. | Name | Members | Requirements |
-| ---: | --- | --- | --- |
-| 0 | [Instructors](teams/Instructors.md) | [Scott Uk-Jin Lee](https://github.com/scottukjinlee/scottukjinlee), [Seungho Kim](https://github.com/oh-gnues/oh-gnues), [Elkarmy Salma](https://github.com/salma5-cpu), [Eric Zhang](https://github.com/Eric-Zhang37) | [Course guidance](teams/Instructors.md#responsibilities) |
-| 1 | [Frenchies](https://github.com/greg-hue/Invaders-SDP-24592.git) | [Grégoire NOGIER](https://github.com/greg-hue), [Eloi GAILLARD](https://github.com/eloi-kgg), [Samuel KUTCHUKIAN](https://github.com/SamZTU), [Alexis BIHOUR](https://github.com/Alex0xB), [Arthur NEVANT](https://github.com/Arthurnev), [Loane GOSSELIN](https://github.com/Loanegosselin), [Lyanh RENKIN](https://github.com/renlahh), [Evangeline VUCHOT](https://github.com/EvangelineVuchot), [Chiara BICHON](https://github.com/Lawsiel)| [Frenchies.md](teams/Frenchies.md) |
-| 2 | [HanCode](https://github.com/HyunseungJe/Invaders-SDP-24592) | [Seyun Oh](https://github.com/ogaji), [Khuvituguldur](https://github.com/tuugy-rvn), [Isaac de Jesus Rojas Torres](https://github.com/isaacrt54), [Joshua Hernández Ruiz](https://github.com/Jperf0), [Anukhishig](https://github.com/Anukhishig), [Byambakhishig Khishigjin](https://github.com/hishigjinb-svg), [Hyunseung Je](https://github.com/HyunseungJe), [Minkyung Yeo](https://github.com/yeominkyung) | [Currency System](teams/HanCode.md#2-team-requirements) |
-| 3 | [Octopus](https://github.com/331leoUniv/Invaders-SDP-24592) | [Donghyun Kim](https://github.com/331leo), [Donghyeok Kang](https://github.com/hye6k), [Doyu Lee](https://github.com/ddy105), [Sehwan Cheon](https://github.com/iamsehwan), [Hanheum Lee](https://github.com/snowinsummer1), [Seongmin Lee](https://github.com/LetsCubeSpin), [Seongmin Lee](https://github.com/coldfarmer10), [KyungJun Park](https://github.com/rudwnssla123-ux), [Hyunjin Hwang](https://github.com/taeyanggye88-sys) | [Level Design System](teams/Octopus.md#team-requirements) |
-| 4 | [Best French](https://github.com/leoenaux/Invaders-SDP-24592/tree/main) | [Matheo SUHR](https://github.com/Matheo92i), [Brieuc VIOUGEAT](https://github.com/BrieucVio), [Clarisse Majourau](https://github.com/clarissemajourau), [Raphaelle Amar](https://github.com/Raphaelle94), [Inès Safir](https://github.com/ines-saphir), [Manel Belfedhal](https://github.com/belfedhal-manel), [Aurele Ouary](https://github.com/aureleouaryPro), [Leo_Enaux](https://github.com/leoenaux), | [Item System](teams/Best-French.md) |
-| 5 | [The Diversity Hires](https://github.com/AymericGe/The-Diversity-Hires) | [Aymeric Geron](https://github.com/AymericGe/AymericGe), [Junlin Chan](https://github.com/jiyurin), [Helena Ding](https://github.com/helena-ding), [ZHUMAKHMETOV MIKHAIL](https://github.com/mdsn13), [Oluwadamilola Tinubu](https://github.com/DamiT123) [Liya Aklil](https://github.com/aklil24) [Zhang ZEWEI](http://github.com/qingjiu-hash)| [Visual Effect System](teams/the-diversity-hires.md) 
-| 6 | [Chanyoung](https://github.com/nnnrc/Invaders-SDP-24592) | [Chanyoung Lee](https://github.com/leechanyoung0710), [Hyeonmin Jeon](https://github.com/oihsie), [Sihoon Kim](https://github.com/nnnrc), [Jaesung Yoo](https://github.com/jaesung-rtp), [Jisuk Byeon](https://github.com/jisuk24), [Taesu Park](https://github.com/ptsoo0602-dev), [Eunji Park](https://github.com/ej040320), [Lana MANGIN](https://github.com/LanaMANGIN), [Chloe DESCAMPS](https://github.com/DescampsC) | [Sound Effects/BGM](teams/chanyoung.md) |
-| 7 | [Chinese can fly](https://github.com/clover0409/Invaders-SDP-24592) | [Chen Huiqing](https://github.com/clover0409), [Wei Junjie](https://github.com/arjen12138), [Tan Zhaokun](https://github.com/wrxtzk), [Sun Chendi](https://github.com/sunchendi), [He Hanjun](https://github.com/Godovo666), [Xu Linhao](https://github.com/woshi777), [Yang Tianshi](https://github.com/MiooYoung) | [Records & Achievements System](teams/Chinese_can_fly.md#2-team-requirements) |
-| 8 | [Friends](https://github.com/Choi-kwan-u/Invaders-SDP-24592) | [Kim Doyoon](https://github.com/kdymong064-design), [Choi Kwanwoo](https://github.com/choi-kwan-u), [Kim Minhyeong](https://github.com/love4kmh1023), [Kim Jiwoo](https://github.com/konjiwoo), [Lee Chaehyeon](https://github.com/chaechae44), [Son Donghyeon](https://github.com/vepormilk), [Lee Seungwoo](https://github.com/zis1089-sudo), [Eom Jeongin](https://github.com/jungini1123), [Lee Yunhwan](https://github.com/YH1031) | [Gameplay HUD](teams/friends.md) |
-| 9 | [KimchiBaguette](https://github.com/YitWub/KimchiBaguette) | [Julie Znaor](https://github.com/JulieZnaor), [Felicie Pene](https://github.com/feliciepene), [Lena Matejic](https://github.com/Lenamtj), [BRAMI Édouard](https://github.com/EdouardBrami), [Yongwon Kim](https://github.com/YitWub), [Chaemin Oh](https://github.com/Littlecocoa), [Jiye Kwon](https://github.com/kwon-jiye), [Yoon-ah Ji](https://github.com/jiyoonah), [Junah noh](https://github.com/noh1216) | [Player & Enemy Ship Variety](teams/KimchiBaguette.md) |
-## Screenshots
-| Title Screen | Game Screen | Score Screen |
-| :---: | :---: | :---: |
-| ![Space Invaders title screen](https://user-images.githubusercontent.com/69495129/136980139-7ad6adab-3f11-4711-b0a6-341080aa3361.png) | ![Space Invaders game screen](https://user-images.githubusercontent.com/69495129/136980236-c5d9ef85-f09a-47a7-b9d9-948f7b624002.png) | ![Space Invaders score screen](https://user-images.githubusercontent.com/69495129/136980681-93dcadaf-08cb-48d8-90c9-68c651a115c9.png) |
+Teammates implement features, fix bugs, and review each other's work. See [Roles & Ownership](https://github.com/nnnrc/SpaceInvader/wiki/Roles-and-Ownership) for details.
 
-## Development
-- Recommended IDE: IntelliJ IDEA
-- Runtime requirement: Java 17 or later. Development JDKs: 17, 21, or 25; keep the language level at Java 17.
-- Before implementing a feature, build and run the baseline game and analyze the relevant source code.
+## How we work
 
-Open the repository as a Gradle project in IntelliJ IDEA and select **Invaders - Run**. From the command line, use `./gradlew run` on macOS/Linux or `.\gradlew.bat run` on Windows. See [Building and testing](docs/BUILDING.md) for setup and test commands.
+| Tool | What we use it for |
+| --- | --- |
+| [Jira](https://chanyoung2.atlassian.net/jira/software/projects/SCRUM/boards/1) (`SCRUM`) | Every task is an issue with a priority from P1 to P5, planned in weekly sprints. Issues move automatically when a branch, PR, or merge mentions their key. |
+| GitHub | Branches, pull requests, reviews, and CI. The [wiki](https://github.com/nnnrc/SpaceInvader/wiki) holds our rules and guides. |
+| Slack | Announcements, daily standups, questions, and bot alerts for PRs, CI, and urgent issues. |
+
+Every change follows the same path:
+
+```
+Jira issue (P1–P5)
+  └─ Level 1  Author: branch type/SCRUM-n-short-name → pull request (template filled in, CI green)
+       └─ Level 2  Peer review: any other teammate approves → "Level 2: OK"
+            └─ Level 3  TL or Collaborator approves → merge commit → branch deleted → Jira issue Done
+```
+
+- Branch names and PR titles include the Jira key, such as `feat/SCRUM-24-campaign-continue` and `feat: add New Game and Continue to the campaign menu (SCRUM-24)`.
+- Each PR covers one Jira issue. Only the TL or the Collaborator merges into `main`.
+- Shared records (Jira, GitHub, Slack channels, wiki) are written in English so that every member can read them.
+
+| Wiki page | What it covers |
+| --- | --- |
+| [Working Agreement](https://github.com/nnnrc/SpaceInvader/wiki/Working-Agreement) | Team rules, decision authority, weekly cycle, response times |
+| [Priority Guide](https://github.com/nnnrc/SpaceInvader/wiki/Priority-Guide) | How we choose P1–P5 |
+| [Roles & Ownership](https://github.com/nnnrc/SpaceInvader/wiki/Roles-and-Ownership) | Roles and the 3-level review |
+| [Review Checklist](https://github.com/nnnrc/SpaceInvader/wiki/Review-Checklist) | What Level 2 and Level 3 reviewers check |
+| [Definition of Done](https://github.com/nnnrc/SpaceInvader/wiki/Definition-of-Done) | When an issue counts as done |
+| [Git & PR Guide](https://github.com/nnnrc/SpaceInvader/wiki/Git-and-PR-Guide) · [Jira Guide](https://github.com/nnnrc/SpaceInvader/wiki/Jira-Guide) · [Slack Guide](https://github.com/nnnrc/SpaceInvader/wiki/Slack-Guide) | How to use each tool |
+| [Setup](https://github.com/nnnrc/SpaceInvader/wiki/Setup) | Setting up the project on your computer |
+
+## What we added
+
+**Gameplay**
+- Pause menu during gameplay that freezes game timers and opens the Settings screen (SCRUM-16, SCRUM-31, SCRUM-32)
+- Continuous laser weapon on the `L` key (SCRUM-57)
+- The ship can carry up to two grenades instead of one (SCRUM-43)
+- The remaining enemies speed up evenly as the formation shrinks (SCRUM-15)
+- Remaining time of buffs and debuffs in the HUD (SCRUM-18)
+- Floating popups for score and item pickups (SCRUM-58)
+
+**Boss**
+- Boss health bar and a hit reaction when the boss takes damage (SCRUM-29, SCRUM-30)
+- The boss is drawn and hit at three times its size (SCRUM-44)
+- Perfect Clear bonus and boss no-damage bonus (SCRUM-52, SCRUM-53)
+
+**Modes**
+- Campaign menu with New Game and Continue from the last reached stage (SCRUM-24)
+- Endless Mode uses the selected ship, shows enemy speed progression, and gives each enemy type its own movement pattern (SCRUM-26, SCRUM-47, SCRUM-56)
+
+**Ship and menus**
+- The Hangar shows the equipped ship and keeps the chosen ship and color between sessions (SCRUM-54, SCRUM-55)
+- Menus use the chosen ship color (SCRUM-63)
+- Korean and English name input for high scores, up to 10 characters (SCRUM-12)
+- How to Play guide for new players and a reset option for control settings (SCRUM-17, SCRUM-25)
+
+**Audio**
+- Sound effects for items and buffs, and voice announcements (SCRUM-19, SCRUM-23)
+
+**Project and process**
+- PR template with the 3-level review checklist and Jira automation rules (SCRUM-41, SCRUM-48)
+- Standard Gradle project layout with all tests on JUnit (SCRUM-28)
+- Music credits moved to [CREDITS.md](CREDITS.md) at the repository root (SCRUM-36)
+
+## Controls
+
+| Key | Action |
+| --- | --- |
+| `←` `→` | Move |
+| `Space` | Shoot |
+| `G` | Launch a grenade |
+| `L` | Fire the continuous laser |
+| `Esc` | Pause |
+
+You can change the move and shoot keys in **Settings → Controls**.
+
+## Build and run
+
+- Use JDK 17, 21, or 25. The project targets Java 17 and includes the Gradle Wrapper, so you don't need to install Gradle.
+- In IntelliJ IDEA, open the repository as a Gradle project and select **Invaders - Run**.
+- From the command line:
+
+```bash
+# macOS / Linux
+sh ./gradlew run          # start the game
+sh ./gradlew clean build  # compile, run tests and format checks, package
+```
+
+```powershell
+# Windows PowerShell
+.\gradlew.bat run
+.\gradlew.bat clean build
+```
+
+GitHub Actions runs `clean build` with Java 17 on Ubuntu and Windows for every pull request and every push to `main`. See [Building and testing](docs/BUILDING.md) for IDE setup, tasks, and reports.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `src/main/java` | Game code, by package: `engine`, `screen`, `entity`, `boss`, `level`, `campaign`, `audio`, `hud`, `vfx`, `shop`, `currency`, `records`, `event` |
+| `src/main/resources` | Fonts, sounds, and music |
+| `src/test/java` | JUnit tests, in the same packages as the game code |
+| `docs/` | Build guide and design notes from the midterm project |
+| `teams/` | Team documents from the midterm project |
+| `.github/` | Pull request template and CI workflow |
 
 ## Attribution and Licensing
 
 This course project is based on [RobertoIA/Invaders](https://github.com/RobertoIA/Invaders). The upstream repository does not currently declare an open-source license. This repository therefore does not assert a new open-source license over the upstream code or third-party assets. Any permission or licensing terms confirmed by the relevant rights holders should be documented here before redistribution beyond the permissions provided through GitHub.
 
 The bundled `src/main/resources/font.ttf` is **Space Invaders** by [kylemaoin](https://fontstruct.com/fontstructions/show/282751/space_invaders_9) (© 2010), shared under [Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/). It came from the [official FontStruct download](https://fontstruct.com/fontstructions/download/282751); its font data is unchanged, and its filename was changed from `space-invaders.ttf` to `font.ttf` to match the game's resource lookup. The accompanying [license](src/main/resources/font-license/license.txt) and [readme](src/main/resources/font-license/readme.txt) are included as required by that download. This license applies to the font, not to the upstream game code or other assets. Verify those assets' licenses separately before redistributing them.
+
+Background music and the Galmuri14 font are credited in [CREDITS.md](CREDITS.md), and sound effects in [src/main/resources/audio/sfx/CREDITS.md](src/main/resources/audio/sfx/CREDITS.md).
