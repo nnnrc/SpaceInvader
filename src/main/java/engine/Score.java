@@ -8,57 +8,57 @@ package engine;
  */
 public class Score implements Comparable<Score> {
 
-	/** Player's name. */
-	private String name;
-	/** Score points. */
-	private int score;
+    /** Player's name. */
+    private String name;
+    /** Score points. */
+    private int score;
 
-	/**
-	 * Constructor.
-	 *
-	 * @param name
-	 *            Player name, up to 10 characters (Hangul, English
-	 *            letters or digits; validated by the caller, e.g.
-	 *            screen.NameInputFilter).
-	 * @param score
-	 *            Player score.
-	 */
-	public Score(final String name, final int score) {
-		this.name = name;
-		this.score = score;
-	}
+    /**
+     * Constructor.
+     *
+     * @param name
+     *            Player name, up to 10 characters (Hangul, English
+     *            letters or digits; validated by the caller, e.g.
+     *            screen.NameInputFilter).
+     * @param score
+     *            Player score.
+     */
+    public Score(final String name, final int score) {
+        this.name = name;
+        this.score = score;
+    }
 
-	/**
-	 * Getter for the player's name.
-	 *
-	 * @return Name of the player.
-	 */
-	public final String getName() {
-		return this.name;
-	}
+    /**
+     * Getter for the player's name.
+     *
+     * @return Name of the player.
+     */
+    public final String getName() {
+        return this.name;
+    }
 
-	/**
-	 * Getter for the player's score.
-	 *
-	 * @return High score.
-	 */
-	public final int getScore() {
-		return this.score;
-	}
+    /**
+     * Getter for the player's score.
+     *
+     * @return High score.
+     */
+    public final int getScore() {
+        return this.score;
+    }
 
-	/**
-	 * Orders the scores descending by score.
-	 *
-	 * @param score
-	 *            Score to compare the current one with.
-	 * @return Comparison between the two scores. Positive if the current one is
-	 *         smaller, positive if its bigger, zero if its the same.
-	 */
-	@Override
-	public final int compareTo(final Score score) {
-		int comparison = this.score < score.getScore() ? 1 : this.score > score
-				.getScore() ? -1 : 0;
-		return comparison;
-	}
+    /**
+     * Orders the scores descending by score.
+     *
+     * @param score
+     *            Score to compare the current one with.
+     * @return Comparison between the two scores. Positive if the current one is
+     *         smaller, positive if its bigger, zero if its the same.
+     */
+    @Override
+    public final int compareTo(final Score score) {
+        int comparison = this.score < score.getScore() ? 1 : this.score > score
+                .getScore() ? -1 : 0;
+        return comparison;
+    }
 
 }
