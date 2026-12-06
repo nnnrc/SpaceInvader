@@ -12,7 +12,7 @@ public abstract class Item extends Entity {
     protected boolean isCollected;
 
     public Item(final int positionX, final int positionY, final int width, final int height,
-            final DrawManager.SpriteType spriteType) {
+                final DrawManager.SpriteType spriteType) {
         super(positionX, positionY, width, height, java.awt.Color.WHITE);
         this.spriteType = spriteType;
         this.speed = 2;

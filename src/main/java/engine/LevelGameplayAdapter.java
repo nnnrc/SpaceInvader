@@ -34,7 +34,7 @@ public final class LevelGameplayAdapter {
                 if (movement > Integer.MAX_VALUE - 10 || shooting > Integer.MAX_VALUE / 2)
                     throw new IllegalArgumentException("Timing exceeds safe runtime integer range");
                 settings.add(new GameSettings(wave.getColumns(), wave.getRows(),
-                                (int) movement, (int) shooting, wave.getInitialX(), wave.getInitialY()));
+                        (int) movement, (int) shooting, wave.getInitialX(), wave.getInitialY()));
             } catch (IllegalArgumentException invalid) {
                 throw new IllegalArgumentException("waves[" + index + "] (" + wave.getId()
                         + "): " + invalid.getMessage(), invalid);

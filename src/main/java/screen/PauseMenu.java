@@ -81,11 +81,11 @@ public final class PauseMenu {
      */
     public Action update(final InputManager input) {
         Action action = handleKeys(input.isKeyDown(KeyEvent.VK_ESCAPE),
-                        input.isKeyDown(KeyEvent.VK_UP)
+                input.isKeyDown(KeyEvent.VK_UP)
                         || input.isKeyDown(KeyEvent.VK_W),
-                        input.isKeyDown(KeyEvent.VK_DOWN)
+                input.isKeyDown(KeyEvent.VK_DOWN)
                         || input.isKeyDown(KeyEvent.VK_S),
-                        input.isKeyDown(KeyEvent.VK_SPACE)
+                input.isKeyDown(KeyEvent.VK_SPACE)
                         || input.isKeyDown(KeyEvent.VK_ENTER));
         switch (action) {
             case PAUSE:

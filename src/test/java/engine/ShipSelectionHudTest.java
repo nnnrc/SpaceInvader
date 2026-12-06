@@ -38,7 +38,7 @@ class ShipSelectionHudTest {
         assertTrue(assets.restore(new PlayerAssetsState(0,
                                 Collections.singleton("ship.speedster"), Collections.emptyMap())));
         shopField.set(null, ShopTestFixtures.upgradeController(assets,
-                        new ShopTestFixtures.SaveFile(Core.getFileManager(), temp.resolve("assets.properties"))));
+                new ShopTestFixtures.SaveFile(Core.getFileManager(), temp.resolve("assets.properties"))));
     }
 
     @AfterEach
@@ -60,7 +60,7 @@ class ShipSelectionHudTest {
         assertPreview(image, equippedShip, false);
         assertPreview(image, browsedShip, true);
         assertTrue(hasColor(image, Color.WHITE, screen.getWidth() / 4,
-                        baseline - 14, screen.getWidth() / 2, 14), "The equipped name must stay white");
+                baseline - 14, screen.getWidth() / 2, 14), "The equipped name must stay white");
     }
 
     @Test
@@ -86,7 +86,7 @@ class ShipSelectionHudTest {
             final boolean visible) {
         int baseline = screen.getHeight() / 3 + ship.ordinal() * 85;
         boolean hasPreview = hasColor(image, ShipCustomization.getColor(), screen.getWidth() / 2 - 13,
-                        baseline - 40, 26, 16);
+                baseline - 40, 26, 16);
         assertEquals(visible, hasPreview, "Only the highlighted ship should have a preview: " + ship);
     }
 

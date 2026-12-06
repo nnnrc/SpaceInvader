@@ -52,7 +52,7 @@ class ShopScreenTest {
 
     private void key(int code, boolean down) {
         KeyEvent event = new KeyEvent(keySource,
-                        down ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED, 0, 0, code, KeyEvent.CHAR_UNDEFINED);
+                down ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED, 0, 0, code, KeyEvent.CHAR_UNDEFINED);
         if (down) Core.getInputManager().keyPressed(event);
         else Core.getInputManager().keyReleased(event);
     }
@@ -305,7 +305,7 @@ class ShopScreenTest {
     @Test
     void missingShelfIsSkippedAndHorizontalNavigationNeverPurchasesAnEmptySlot() throws Exception {
         controller = ShopTestFixtures.controller(assets, saveFile,
-                        java.util.Collections.singletonList(ShopTestFixtures.products().get(1)));
+                java.util.Collections.singletonList(ShopTestFixtures.products().get(1)));
         screen = new ShopScreen(448, 520, 60, controller);
         screen.initialize();
         assertEquals(1, state("selectedSection"));
@@ -334,7 +334,7 @@ class ShopScreenTest {
     @Test
     void lowerSectionAcceptsGenericPermanentContentWithoutShipSpecificRules() throws Exception {
         shop.ShopProduct bgm = new shop.ShopProduct("TEST_BGM", "BGM sample",
-                        currency.ShopCatalog.Category.UNLOCKABLE, 250, "Sample permanent unlock.");
+                currency.ShopCatalog.Category.UNLOCKABLE, 250, "Sample permanent unlock.");
         controller = ShopTestFixtures.controller(assets, saveFile, java.util.Arrays.asList(
                 ShopTestFixtures.products().get(0), bgm));
         screen = new ShopScreen(448, 520, 60, controller);

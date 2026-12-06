@@ -158,10 +158,10 @@ public final class ProfileStore {
                 throw new IOException("Duplicate run ID in profile.");
             try {
                 records.add(new RunRecord(id,
-                                Integer.parseInt(required(properties, prefix + "score")),
-                                Integer.parseInt(required(properties, prefix + "enemies")),
-                                Long.parseLong(required(properties, prefix + "duration")),
-                                Long.parseLong(required(properties, prefix + "completed"))));
+                        Integer.parseInt(required(properties, prefix + "score")),
+                        Integer.parseInt(required(properties, prefix + "enemies")),
+                        Long.parseLong(required(properties, prefix + "duration")),
+                        Long.parseLong(required(properties, prefix + "completed"))));
             } catch (IllegalArgumentException exception) {
                 throw new IOException("Invalid run record in profile.", exception);
             }

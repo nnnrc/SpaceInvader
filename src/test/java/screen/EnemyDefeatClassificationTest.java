@@ -220,8 +220,8 @@ class EnemyDefeatClassificationTest {
         Set<GrenadeFragment> fragments =
                 (Set<GrenadeFragment>) get(game, "fragments");
         fragments.addAll(GrenadeFragment.explode(
-                        target.getPositionX() + target.getWidth() / 2,
-                        target.getPositionY() + target.getHeight() / 2));
+                target.getPositionX() + target.getWidth() / 2,
+                target.getPositionY() + target.getHeight() / 2));
 
         call(game, "manageGrenades");
 
@@ -280,8 +280,8 @@ class EnemyDefeatClassificationTest {
     void laterWavesAndRunsStayDistinguishable() throws Exception {
         GameSettings single = new GameSettings(1, 1, 1, 100000);
         GameScreen game = new GameScreen(new GameState(1, 0, 3, 0, 0),
-                        Arrays.asList(single, single), false, 448, 520, 60,
-                        new RunSession("two-waves"));
+                Arrays.asList(single, single), false, 448, 520, 60,
+                new RunSession("two-waves"));
         game.initialize();
         Defeats defeats = watch(game);
 
@@ -313,12 +313,12 @@ class EnemyDefeatClassificationTest {
     @Test
     void theLastDefeatArrivesBeforeTheCompletionEvent() throws Exception {
         GameScreen game = new GameScreen(new GameState(1, 0, 3, 0, 0),
-                        new GameSettings(1, 1, 1, 100000), false, 448, 520, 60,
-                        new RunSession("completion-order"));
+                new GameSettings(1, 1, 1, 100000), false, 448, 520, 60,
+                new RunSession("completion-order"));
         game.initialize();
         final List<String> order = new ArrayList<String>();
         game.getGameplayEvents().subscribe(EnemyDefeatedEvent.class,
-                        event -> order.add("defeat:" + event.getEnemyType()));
+                event -> order.add("defeat:" + event.getEnemyType()));
         game.getGameplayEvents().subscribe(LevelCompletedEvent.class,
                 event -> order.add("completed"));
 
@@ -428,8 +428,8 @@ class EnemyDefeatClassificationTest {
     /** Starts one recorded campaign stage with a three-by-five formation. */
     private static GameScreen campaign(final int stage, final String runId) {
         GameScreen game = new GameScreen(new GameState(stage, 0, 3, 0, 0),
-                        new GameSettings(3, 5, 1, 100000), false, 448, 520, 60,
-                        new RunSession(runId));
+                new GameSettings(3, 5, 1, 100000), false, 448, 520, 60,
+                new RunSession(runId));
         game.initialize();
         return game;
     }

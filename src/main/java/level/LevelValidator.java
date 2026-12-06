@@ -27,7 +27,7 @@ public final class LevelValidator {
             if (shooting < policy.getMinShootingIntervalMs()
                     || shooting > policy.getMaxShootingIntervalMs()) {
                 throw new LevelFormatException(path + ".shootingIntervalMs: expected "
-                                + policy.getMinShootingIntervalMs() + ".." + policy.getMaxShootingIntervalMs());
+                        + policy.getMinShootingIntervalMs() + ".." + policy.getMaxShootingIntervalMs());
             }
             for (int row = 0; row < wave.getRows(); row++) {
                 for (int column = 0; column < wave.getColumns(); column++) {

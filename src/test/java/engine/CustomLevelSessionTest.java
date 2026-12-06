@@ -103,7 +103,7 @@ class CustomLevelSessionTest {
         CustomLevelSession session = session();
         LevelDefinition previous = session.load(write("good.json", level("Previous")));
         LevelDefinition incompatible = new LevelDefinition(1, "invalid-stage", "Invalid",
-                        Arrays.asList(wave("valid", 20, 100, "A"), wave("invalid", 20, 101, "A")));
+                Arrays.asList(wave("valid", 20, 100, "A"), wave("invalid", 20, 101, "A")));
         Path source = write("incompatible.json", incompatible);
         // Prove this is a gameplay rejection, not a JSON/reader failure.
         assertEquals(2, new JsonLevelReader().read(source).getWaves().size());
@@ -119,12 +119,12 @@ class CustomLevelSessionTest {
         JsonLevelReader reader = new JsonLevelReader(LevelImportPolicy.builder()
                                 .enemyTypes(Arrays.asList("A", "B", "C", "boss")).build());
         CustomLevelSession session = new CustomLevelSession(448, 520, reader,
-                        new JsonLevelWriter(), () -> 1.0, definition -> {
+                new JsonLevelWriter(), () -> 1.0, definition -> {
                             fail("Incompatible level must not run"); return null;
                         });
         LevelDefinition previous = session.load(write("good.json", level("Previous")));
         LevelDefinition unsupported = new LevelDefinition(1, "boss-stage", "Boss",
-                        Collections.singletonList(wave("wave", 20, 100, "boss")));
+                Collections.singletonList(wave("wave", 20, 100, "boss")));
         Path source = write("boss.json", unsupported);
         assertEquals("boss", reader.read(source).getWaves().get(0).getCell(0, 1).getEnemyType());
         assertThrows(IllegalArgumentException.class, () -> session.load(source));
@@ -165,7 +165,7 @@ class CustomLevelSessionTest {
     @Test
     void failedPlayerKeepsTheLoadedDefinition() throws IOException {
         CustomLevelSession session = new CustomLevelSession(448, 520, new JsonLevelReader(),
-                        new JsonLevelWriter(), () -> 1.0, definition -> {
+                new JsonLevelWriter(), () -> 1.0, definition -> {
                             throw new IllegalStateException("Simulated unavailable game window");
                         });
         LevelDefinition loaded = session.load(write("source.json", level("Previous")));

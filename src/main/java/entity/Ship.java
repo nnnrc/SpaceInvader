@@ -79,7 +79,7 @@ public class Ship extends Entity {
     private boolean isShieldActive = false;
 
     private static final Color[] CHAMELEON_COLORS = {
-        Color.CYAN,
+            Color.CYAN,
             Color.MAGENTA,
             Color.YELLOW,
             Color.ORANGE,

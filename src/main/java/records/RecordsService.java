@@ -147,7 +147,7 @@ public final class RecordsService {
                 if (scoreOrder != 0)
                     return scoreOrder;
                 int timeOrder = Long.compare(first.getCompletionTimeMillis(),
-                                second.getCompletionTimeMillis());
+                        second.getCompletionTimeMillis());
                 return timeOrder != 0 ? timeOrder
                         : first.getRunId().compareTo(second.getRunId());
             }

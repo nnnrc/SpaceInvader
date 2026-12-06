@@ -13,7 +13,7 @@ class PermanentUpgradeTest {
     @EnumSource(PermanentUpgrade.class)
     void readsOnlyConsecutiveOwnedTiers(PermanentUpgrade upgrade) {
         PlayerAssetsState incomplete = new PlayerAssetsState(42,
-                        new HashSet<String>(Arrays.asList(upgrade.getProductId(1),
+                new HashSet<String>(Arrays.asList(upgrade.getProductId(1),
                                         upgrade.getProductId(3), "other.content")), null);
         assertEquals(1, upgrade.getLevel(incomplete));
         assertEquals(0, upgrade.getLevel(new PlayerAssetsState(42,

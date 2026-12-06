@@ -188,9 +188,9 @@ class NameInputFilterTest {
             final String text, final int committed) {
         AttributedString attributed = new AttributedString(text);
         field.dispatchEvent(new InputMethodEvent(field,
-                        InputMethodEvent.INPUT_METHOD_TEXT_CHANGED,
-                        attributed.getIterator(), committed,
-                        TextHitInfo.leading(text.length() - committed), null));
+                InputMethodEvent.INPUT_METHOD_TEXT_CHANGED,
+                attributed.getIterator(), committed,
+                TextHitInfo.leading(text.length() - committed), null));
     }
 
     private static JTextField newFilteredField() {

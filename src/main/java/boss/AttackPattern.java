@@ -43,8 +43,8 @@ public interface AttackPattern {
         public List<BossBullet> fire(final int originX, final int originY,
                 final int targetX, final int targetY, final int damage) {
             double angle = this.aimed
-                            ? BossBullet.angleTo(originX, originY, targetX, targetY)
-                            : this.fixedAngle;
+                    ? BossBullet.angleTo(originX, originY, targetX, targetY)
+                    : this.fixedAngle;
             double adjustedSpeed = DifficultyAdjustWhilePlaying.getInstance()
                     .adjustEnemyBulletSpeed(this.speed);
             List<BossBullet> bullets = new ArrayList<BossBullet>();

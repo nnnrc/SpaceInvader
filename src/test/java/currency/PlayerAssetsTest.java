@@ -165,8 +165,8 @@ class PlayerAssetsTest {
     void restoreAcceptsMaximumBalanceAndQuantity() {
         PlayerAssets assets = new PlayerAssets();
         PlayerAssetsState maximum = new PlayerAssetsState(Integer.MAX_VALUE,
-                        Collections.singleton("BGM_01"),
-                        Collections.singletonMap("BOMB", Integer.MAX_VALUE));
+                Collections.singleton("BGM_01"),
+                Collections.singletonMap("BOMB", Integer.MAX_VALUE));
         assertTrue(assets.restore(maximum));
         assertStateEquals(maximum, assets.snapshot());
         assertFalse(assets.addCurrency(1));

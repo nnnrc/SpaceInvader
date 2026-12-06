@@ -50,8 +50,8 @@ class GameScreenPauseTest {
      */
     private static GameScreen stage() {
         GameScreen screen = new GameScreen(new GameState(1, 0, 3, 0, 0),
-                        Arrays.asList(new GameSettings(1, 1, 60, 2000)), false, 448,
-                        520, 60);
+                Arrays.asList(new GameSettings(1, 1, 60, 2000)), false, 448,
+                520, 60);
         screen.initialize();
         screen.inputDelay = Core.getCooldown(0);
         screen.isRunning = true;
@@ -87,8 +87,8 @@ class GameScreenPauseTest {
      */
     private static void key(final int code, final boolean pressed) {
         KeyEvent event = new KeyEvent(KEY_SOURCE,
-                        pressed ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED,
-                        System.currentTimeMillis(), 0, code, KeyEvent.CHAR_UNDEFINED);
+                pressed ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED,
+                System.currentTimeMillis(), 0, code, KeyEvent.CHAR_UNDEFINED);
         if (pressed)
             Core.getInputManager().keyPressed(event);
         else
@@ -114,7 +114,7 @@ class GameScreenPauseTest {
     void choosingNoKeepsTheStageRunning() {
         GameScreen screen = stage();
         for (int code : new int[] { KeyEvent.VK_ESCAPE, KeyEvent.VK_DOWN,
-                    KeyEvent.VK_DOWN, KeyEvent.VK_SPACE, KeyEvent.VK_SPACE })
+                KeyEvent.VK_DOWN, KeyEvent.VK_SPACE, KeyEvent.VK_SPACE })
             tap(screen, code);
         assertTrue(screen.isPaused());
         assertFalse(screen.isQuit());
@@ -125,8 +125,8 @@ class GameScreenPauseTest {
     void confirmedQuitEndsTheStageWithoutClearingIt() {
         GameScreen screen = stage();
         for (int code : new int[] { KeyEvent.VK_ESCAPE, KeyEvent.VK_DOWN,
-                    KeyEvent.VK_DOWN, KeyEvent.VK_SPACE, KeyEvent.VK_DOWN,
-                    KeyEvent.VK_SPACE })
+                KeyEvent.VK_DOWN, KeyEvent.VK_SPACE, KeyEvent.VK_DOWN,
+                KeyEvent.VK_SPACE })
             tap(screen, code);
         assertTrue(screen.isQuit());
         assertFalse(GameClock.isPaused());

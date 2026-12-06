@@ -67,10 +67,10 @@ public final class DrawManager {
         int titleToAccuracy = bigHeight + regularHeight * 8;
 
         return (promptY
-                        - fontRegularMetrics.getAscent()
-                        - titleToAccuracy
-                        - fontRegularMetrics.getDescent()
-                        + fontBigMetrics.getAscent()) / 2;
+                - fontRegularMetrics.getAscent()
+                - titleToAccuracy
+                - fontRegularMetrics.getDescent()
+                + fontBigMetrics.getAscent()) / 2;
     }
 
     /**
@@ -237,18 +237,18 @@ public final class DrawManager {
             // because it is not part of the graphics file.
             boolean[][] hyperfireSprite = new boolean[8][12];
             String[] lightning = {
-                "....##..",
-                "...###..",
-                "...##...",
-                "..###...",
-                "..##....",
-                ".######.",
-                "...##...",
-                "...##...",
-                "..##....",
-                "..##....",
-                ".##.....",
-                ".#......"
+                    "....##..",
+                    "...###..",
+                    "...##...",
+                    "..###...",
+                    "..##....",
+                    ".######.",
+                    "...##...",
+                    "...##...",
+                    "..##....",
+                    "..##....",
+                    ".##.....",
+                    ".#......"
             };
             for (int y = 0; y < lightning.length; y++)
                 for (int x = 0; x < lightning[y].length(); x++)
@@ -264,7 +264,7 @@ public final class DrawManager {
                 fontKorean = fileManager.loadFont(14f, "Galmuri14.ttf");
             } catch (IOException | FontFormatException e) {
                 logger.warning("Korean fallback font could not be loaded; "
-                                + "Hangul characters will not display correctly.");
+                        + "Hangul characters will not display correctly.");
             }
             logger.info("Finished loading the fonts.");
 
@@ -442,7 +442,7 @@ public final class DrawManager {
         String text = shortenCredits(credits);
         // Ends 8px left of the score icon drawn by drawScore().
         int textX = screen.getWidth() - 60 - Icon.SCORE.getWidth() * 2 - 14
-                        - backBufferGraphics.getFontMetrics().stringWidth(text);
+                - backBufferGraphics.getFontMetrics().stringWidth(text);
         drawIcon(Icon.COIN, textX - 4 - Icon.COIN.getWidth() * 2, 12, 2);
         backBufferGraphics.drawString(text, textX, 25);
     }
@@ -665,8 +665,8 @@ public final class DrawManager {
     private void drawMenuIcon(final Screen screen, final Icon icon,
             final String label, final int labelY, final boolean selected) {
         int iconX = screen.getWidth() / 2
-                        - fontRegularMetrics.stringWidth(label) / 2
-                        - icon.getWidth() * 2 - 8;
+                - fontRegularMetrics.stringWidth(label) / 2
+                - icon.getWidth() * 2 - 8;
         int iconY = labelY - 5 - icon.getHeight();
         if (selected)
             drawIcon(icon, iconX, iconY + (int) Math.round(
@@ -858,8 +858,8 @@ public final class DrawManager {
         int shipX = screen.getWidth() / 2 - Icon.TITLE_SHIP.getWidth()
                 * scale / 2;
         int shipY = screen.getHeight() / 3 - 40
-                        - (Icon.TITLE_SHIP.getHeight() + 3) * scale
-                        + (int) Math.round(Math.sin(time / 400.0) * 3);
+                - (Icon.TITLE_SHIP.getHeight() + 3) * scale
+                + (int) Math.round(Math.sin(time / 400.0) * 3);
         // The hull is drawn in the color chosen in the Hangar.
         drawIcon(Icon.TITLE_SHIP, shipX, shipY, scale, GameColors.ICON_UI,
                 ShipCustomization.getColor());
@@ -899,8 +899,8 @@ public final class DrawManager {
             resultsY = screen.getHeight() / 4;
         else
             resultsY = getNormalGameOverTitleY(screen)
-                            + fontBigMetrics.getHeight()
-                            + fontRegularMetrics.getHeight() * 2;
+                    + fontBigMetrics.getHeight()
+                    + fontRegularMetrics.getHeight() * 2;
 
         backBufferGraphics.setColor(Color.WHITE);
 
@@ -951,8 +951,8 @@ public final class DrawManager {
             final boolean nameEntryPending) {
         String gameOverString = gameCleared ? "Game Clear" : "Game Over";
         String continueOrExitString = nameEntryPending
-                        ? "Press Escape to cancel"
-                        : "Press Space to play again, Escape to exit";
+                ? "Press Escape to cancel"
+                : "Press Space to play again, Escape to exit";
 
         int gameOverY;
 
@@ -1097,10 +1097,10 @@ public final class DrawManager {
     private void drawHowToPlayItems(final Screen screen,
             final List<Entity> items) {
         String[] names = { "Energy Shield", "Twin Cannon", "Hyperfire",
-            "Chameleon Hull", "Cluster Grenade", "Orbital Annihilator" };
+                "Chameleon Hull", "Cluster Grenade", "Orbital Annihilator" };
         String[] descriptions = { "Blocks bullets (Heavy Tank)", "Fires two shots",
-            "Shoots faster", "Move freely, no shots", "Press G to throw",
-            "Hold Space for a beam" };
+                "Shoots faster", "Move freely, no shots", "Press G to throw",
+                "Hold Space for a beam" };
 
         int iconCenterX = 60;
         int textX = 110;
@@ -1370,7 +1370,7 @@ public final class DrawManager {
         String credits = "Credits: " + assets.getBalance();
         drawCenteredRegularString(screen, credits, 61);
         drawIcon(Icon.COIN, width / 2 - fontRegularMetrics.stringWidth(credits) / 2
-                        - Icon.COIN.getWidth() * 2 - 6, 47, 2);
+                - Icon.COIN.getWidth() * 2 - 6, 47, 2);
 
         int cardSize = Math.max(76, Math.min(120, Math.min((width - 80) / 3, (height - 248) / 2)));
         drawShopShelf(screen, upgrades, assets, "Upgrades", "No upgrades available",
@@ -1388,7 +1388,7 @@ public final class DrawManager {
         backBufferGraphics.setColor(purchaseSucceeded ? Color.GREEN : Color.ORANGE);
         drawShopCentered(screen, feedback, height - 70);
         String saveMessage = saveStatus == SaveStatus.FAILED ? "Save failed. Progress kept this session."
-                        : saveStatus == SaveStatus.SAVED ? "Progress saved." : "";
+                : saveStatus == SaveStatus.SAVED ? "Progress saved." : "";
         backBufferGraphics.setColor(saveStatus == SaveStatus.FAILED ? Color.ORANGE : Color.GRAY);
         drawShopCentered(screen, saveMessage, height - 52);
         backBufferGraphics.setColor(Color.GRAY);
@@ -1554,14 +1554,14 @@ public final class DrawManager {
             final boolean inGame) {
         String[] options = getSettingsMenuOptions(inGame);
         Icon[] icons = inGame
-                        ? new Icon[] { Icon.AUDIO, Icon.CONTROLS, Icon.BACK }
-                        : new Icon[] { Icon.AUDIO, Icon.CONTROLS, Icon.GAMEPLAY, Icon.BACK };
+                ? new Icon[] { Icon.AUDIO, Icon.CONTROLS, Icon.BACK }
+                : new Icon[] { Icon.AUDIO, Icon.CONTROLS, Icon.GAMEPLAY, Icon.BACK };
 
         backBufferGraphics.setColor(accentColor());
         drawCenteredBigString(screen, "Settings", screen.getHeight() / 5);
         drawIcon(Icon.SETTINGS, screen.getWidth() / 2
-                        - fontBigMetrics.stringWidth("Settings") / 2
-                        - Icon.SETTINGS.getWidth() * 3 - 10,
+                - fontBigMetrics.stringWidth("Settings") / 2
+                - Icon.SETTINGS.getWidth() * 3 - 10,
                 screen.getHeight() / 5 - 22, 3, accentColor());
 
         for (int i = 0; i < options.length; i++) {
@@ -2007,8 +2007,8 @@ public final class DrawManager {
             if (graphics != null) {
                 Insets insets = frame.getInsets();
                 Rectangle imageBounds = new Rectangle(insets.left,
-                                insets.top, backBuffer.getWidth(),
-                                backBuffer.getHeight());
+                        insets.top, backBuffer.getWidth(),
+                        backBuffer.getHeight());
                 // Clip out any overlay component's area (e.g. a visible
                 // name-input field) so our blit never paints over it,
                 // leaving Swing free to repaint that area on its own, on
@@ -2207,8 +2207,8 @@ public final class DrawManager {
         y += spacing * 2;
         backBufferGraphics.setColor(Color.WHITE);
         String[] results = { "Score " + score, "Lives remaining " + lives,
-            "Enemies destroyed " + enemies,
-            String.format("Accuracy %.2f%%", accuracy * 100) };
+                "Enemies destroyed " + enemies,
+                String.format("Accuracy %.2f%%", accuracy * 100) };
         if (modeLabel != null)
             results = new String[] { results[0], results[1], results[2], results[3], modeLabel };
         for (String result : results) {
@@ -2230,8 +2230,8 @@ public final class DrawManager {
         }
         backBufferGraphics.setColor(acceptsInput ? accentColor() : Color.GRAY);
         String footer = (isNewRecord && !confirmed)
-                        ? "Enter: save name   Esc: cancel"
-                        : "Space: play again   Esc: menu";
+                ? "Enter: save name   Esc: cancel"
+                : "Space: play again   Esc: menu";
         drawCenteredRegularString(screen, footer, screen.getHeight() - spacing);
     }
 
@@ -2281,7 +2281,7 @@ public final class DrawManager {
             drawCenteredRegularString(screen, achievement.getCondition(), y + fontRegularMetrics.getHeight());
             if (unlocked != null)
                 drawCenteredRegularString(screen, "Unlocked: "
-                                + DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(new Date(unlocked)),
+                        + DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(new Date(unlocked)),
                         y + fontRegularMetrics.getHeight() * 2);
             y += fontRegularMetrics.getHeight() * 3 + 4;
         }
@@ -2289,13 +2289,13 @@ public final class DrawManager {
 
     public void drawMenu(final Screen screen, final int option) {
         String[] labels = {
-            "Play", "Shop", "Hangar", "High scores",
-            "Records & Achievements", "How to Play", "Settings", "Exit"
+                "Play", "Shop", "Hangar", "High scores",
+                "Records & Achievements", "How to Play", "Settings", "Exit"
         };
         int[] codes = { 2, 10, 11, 3, 9, 15, 4, 0 };
         Icon[] icons = {
-            Icon.PLAY, Icon.SHOP, Icon.HANGAR, Icon.HIGH_SCORES,
-            Icon.RECORDS, Icon.HOW_TO_PLAY, Icon.SETTINGS, Icon.EXIT
+                Icon.PLAY, Icon.SHOP, Icon.HANGAR, Icon.HIGH_SCORES,
+                Icon.RECORDS, Icon.HOW_TO_PLAY, Icon.SETTINGS, Icon.EXIT
         };
         int spacing = fontRegularMetrics.getHeight() * 3 / 2;
         int firstY = screen.getHeight() / 2 + fontRegularMetrics.getHeight() * 2;
@@ -2315,8 +2315,8 @@ public final class DrawManager {
             return -1;
 
         String[] labels = {
-            "Play", "Shop", "Hangar", "High scores",
-            "Records & Achievements", "How to Play", "Settings", "Exit"
+                "Play", "Shop", "Hangar", "High scores",
+                "Records & Achievements", "How to Play", "Settings", "Exit"
         };
         int[] codes = { 2, 10, 11, 3, 9, 15, 4, 0 };
         int fontHeight = fontRegularMetrics.getHeight();
@@ -2427,8 +2427,8 @@ public final class DrawManager {
             int baseline = firstOptionY + optionSpacing * i;
             int top = baseline - fontRegularMetrics.getAscent();
             int bottom = i == muteIndex
-                            ? baseline + fontRegularMetrics.getDescent()
-                            : baseline + AUDIO_BAR_GAP + AUDIO_BAR_HEIGHT;
+                    ? baseline + fontRegularMetrics.getDescent()
+                    : baseline + AUDIO_BAR_GAP + AUDIO_BAR_HEIGHT;
 
             if (mouseY >= top && mouseY <= bottom)
                 return i;
@@ -2475,9 +2475,9 @@ public final class DrawManager {
             final boolean waitingForKey) {
         String[] labels = { "Move Left", "Move Right", "Fire", "Reset to Defaults", "Back" };
         String[] keys = {
-            getKeyDisplayText(ControlsConfig.getKey(ControlsConfig.LEFT)),
-            getKeyDisplayText(ControlsConfig.getKey(ControlsConfig.RIGHT)),
-            getKeyDisplayText(ControlsConfig.getKey(ControlsConfig.FIRE))
+                getKeyDisplayText(ControlsConfig.getKey(ControlsConfig.LEFT)),
+                getKeyDisplayText(ControlsConfig.getKey(ControlsConfig.RIGHT)),
+                getKeyDisplayText(ControlsConfig.getKey(ControlsConfig.FIRE))
         };
 
         for (int i = 0; i < keys.length; i++) {
@@ -2526,9 +2526,9 @@ public final class DrawManager {
                 for (RunRecord run : runs) {
                     y += fontRegularMetrics.getHeight();
                     drawCenteredRegularString(screen, String.format(
-                                    "%2d. %d pts  %d enemies  %.1fs", index++,
-                                    run.getScore(), run.getEnemiesDefeated(),
-                                    run.getActiveDurationMillis() / 1000.0), y);
+                            "%2d. %d pts  %d enemies  %.1fs", index++,
+                            run.getScore(), run.getEnemiesDefeated(),
+                            run.getActiveDurationMillis() / 1000.0), y);
                 }
             }
         } else {
@@ -2537,9 +2537,9 @@ public final class DrawManager {
         backBufferGraphics.setColor(Color.GRAY);
         String status = service.getSaveError();
         String message = status == null
-                        ? (service.getLoadWarning() == null ? "Profile ready" : "Profile restored from backup")
-                        : (status.startsWith("Saving") ? "Saving profile..."
-                                : "Profile error - check game log");
+                ? (service.getLoadWarning() == null ? "Profile ready" : "Profile restored from backup")
+                : (status.startsWith("Saving") ? "Saving profile..."
+                        : "Profile error - check game log");
         drawCenteredRegularString(screen, message,
                 screen.getHeight() - fontRegularMetrics.getHeight());
     }
@@ -2607,7 +2607,7 @@ public final class DrawManager {
             final int selectedIndex, final ShipType equippedShip) {
         String titleString = "SELECT SHIP";
         String instructionsString = Core.getShopController().isShipAvailable(shipTypes[selectedIndex])
-                        ? "SPACE: SELECT   ESC: BACK" : "UNLOCK IN SHOP   ESC: BACK";
+                ? "SPACE: SELECT   ESC: BACK" : "UNLOCK IN SHOP   ESC: BACK";
 
         backBufferGraphics.setColor(accentColor());
         drawCenteredRegularString(screen, titleString, screen.getHeight() / 6);
@@ -2634,9 +2634,9 @@ public final class DrawManager {
             }
 
             String name = (isSelected ? "> " : "") + type.getName()
-                            + (available ? "" : " [LOCKED]") + (isSelected ? " <" : "");
+                    + (available ? "" : " [LOCKED]") + (isSelected ? " <" : "");
             String stats = String.format("SPEED: %d | HP: %d | RELOAD: %dMS",
-                            type.getSpeed(), type.getMaxLives(), type.getShootingInterval());
+                    type.getSpeed(), type.getMaxLives(), type.getShootingInterval());
 
             if (isEquipped) {
                 drawEquippedShipName(screen, name, startY + i * spacing, isSelected);

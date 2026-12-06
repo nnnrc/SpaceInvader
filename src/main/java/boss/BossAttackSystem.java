@@ -244,7 +244,7 @@ public final class BossAttackSystem {
      */
     private void markSpecialDueIfEnabled() {
         this.specialDueAtPhaseStart = this.config.getSpecialAttack() != null
-                        && this.config.getPhase(this.phase).isSpecialEnabled();
+                && this.config.getPhase(this.phase).isSpecialEnabled();
     }
 
     /** Starts waiting for the next attack with the current interval. */

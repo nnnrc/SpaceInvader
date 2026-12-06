@@ -158,9 +158,9 @@ public final class FormationMovementSpeedTest {
             throws Exception {
 
         GameScreen game = new GameScreen(
-                        new GameState(1, 0, 3, 0, 0),
-                        new GameSettings(5, 4, baseSpeed, 2000),
-                        false, 448, 520, 60);
+                new GameState(1, 0, 3, 0, 0),
+                new GameSettings(5, 4, baseSpeed, 2000),
+                false, 448, 520, 60);
 
         game.initialize();
 

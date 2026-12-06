@@ -22,7 +22,7 @@ class CustomLevelHandoffTest {
     void officialLookingIdStillCannotUnlockOfficialCampaign() throws Exception {
         int unlocked = CampaignManager.getMaxCampaignStage();
         LevelDefinition definition = new LevelDefinition(1, "campaign-stage-07", "Official-looking",
-                        Collections.singletonList(wave("last", "A")));
+                Collections.singletonList(wave("last", "A")));
         // Importer remains separately owned: a stub reader supplies the agreed model.
         LevelReader reader = path -> definition;
         LevelDefinition loaded = reader.read(java.nio.file.Paths.get("not-read-by-stub.json"));
@@ -52,7 +52,7 @@ class CustomLevelHandoffTest {
     @Test
     void invalidLaterWaveDoesNotInvokeRunnerOrChangeActiveScreen() throws Exception {
         LevelDefinition definition = new LevelDefinition(1, "bad-stage", "Bad",
-                        Arrays.asList(wave("valid", "A"), wave("invalid", "boss")));
+                Arrays.asList(wave("valid", "A"), wave("invalid", "boss")));
         AtomicBoolean invoked = new AtomicBoolean();
         Field active = Core.class.getDeclaredField("currentScreen");
         active.setAccessible(true);

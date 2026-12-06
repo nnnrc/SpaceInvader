@@ -160,11 +160,11 @@ public final class BossAttackConfig {
         PhaseConfig phase1 = new PhaseConfig(1.0, false)
                 .add(new AttackPattern.SingleShot(3), 1);
         PhaseConfig phase2 = new PhaseConfig(0.75, false)
-                        .add(new AttackPattern.MultiShot(3, 60, 90, 120), 3)
-                        .add(new AttackPattern.SingleShot(4), 1);
+                .add(new AttackPattern.MultiShot(3, 60, 90, 120), 3)
+                .add(new AttackPattern.SingleShot(4), 1);
         PhaseConfig phase3 = new PhaseConfig(0.5, true)
-                        .add(new AttackPattern.SpreadShot(3.5, 7, 90), 3)
-                        .add(new AttackPattern.MultiShot(3.5, 45, 70, 90, 110, 135), 1);
+                .add(new AttackPattern.SpreadShot(3.5, 7, 90), 3)
+                .add(new AttackPattern.MultiShot(3.5, 45, 70, 90, 110, 135), 1);
         return new BossAttackConfig(2000, 1,
                 new PhaseConfig[] { phase1, phase2, phase3 },
                 new SpecialAttack.RingBurst(12000, 1500, 16, 2.0));
@@ -177,14 +177,14 @@ public final class BossAttackConfig {
      */
     private static BossAttackConfig createBossB() {
         PhaseConfig phase1 = new PhaseConfig(1.0, false)
-                        .add(new AttackPattern.SingleShot(4), 2)
-                        .add(new AttackPattern.MultiShot(4, 75, 90, 105), 1);
+                .add(new AttackPattern.SingleShot(4), 2)
+                .add(new AttackPattern.MultiShot(4, 75, 90, 105), 1);
         PhaseConfig phase2 = new PhaseConfig(0.7, false)
-                        .add(new AttackPattern.MultiShot(4, 60, 75, 90, 105, 120), 3)
-                        .add(new AttackPattern.SpreadShot(4, 5, 60), 1);
+                .add(new AttackPattern.MultiShot(4, 60, 75, 90, 105, 120), 3)
+                .add(new AttackPattern.SpreadShot(4, 5, 60), 1);
         PhaseConfig phase3 = new PhaseConfig(0.5, true)
-                        .add(new AttackPattern.SpreadShot(4.5, 9, 120), 3)
-                        .add(new AttackPattern.SingleShot(6), 1);
+                .add(new AttackPattern.SpreadShot(4.5, 9, 120), 3)
+                .add(new AttackPattern.SingleShot(6), 1);
         return new BossAttackConfig(1500, 1,
                 new PhaseConfig[] { phase1, phase2, phase3 },
                 new SpecialAttack.RapidFire(10000, 800, 0.4, 3000));

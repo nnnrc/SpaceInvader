@@ -28,7 +28,7 @@ class JsonLevelWriterTest {
         LevelDefinition level = definition("한글 \"stage\"\\\n\b\f\r\t\u0000\u001f\ud83d\ude80");
         byte[] expected;
         try (InputStream resource = JsonLevelWriterTest.class.getResourceAsStream(
-                        "/level/fixtures/export-expected.json")) {
+                "/level/fixtures/export-expected.json")) {
             assertNotNull(resource, "Include test/ as a test resource root on the classpath");
             try (BufferedReader reader = new BufferedReader(
                     new InputStreamReader(resource, StandardCharsets.UTF_8))) {
@@ -73,7 +73,7 @@ class JsonLevelWriterTest {
         Files.write(output, previous);
         for (String name : new String[] { "Bad\ud800", "Bad\udc00", "Bad\ud800X" }) {
             LevelFormatException error = assertThrows(LevelFormatException.class,
-                            () -> writer.write(output, definition(name)));
+                    () -> writer.write(output, definition(name)));
             assertTrue(error.getMessage().startsWith("name:"));
             assertTrue(error.getMessage().contains("character index 3"));
             assertArrayEquals(previous, Files.readAllBytes(output));
@@ -85,8 +85,8 @@ class JsonLevelWriterTest {
     void invalidEnemyIdentifierReportsItsGridLocation() throws IOException {
         Path output = directory.resolve("stage.json");
         WaveDefinition wave = new WaveDefinition("wave-01",
-                        new EnemyCell[][] { { null, new EnemyCell("Bad\ud800", 1) } },
-                        20, 100, 60, 2000);
+                new EnemyCell[][] { { null, new EnemyCell("Bad\ud800", 1) } },
+                20, 100, 60, 2000);
         LevelDefinition level = new LevelDefinition(1, "stage", "Stage",
                 Collections.singletonList(wave));
         LevelFormatException error = assertThrows(LevelFormatException.class,

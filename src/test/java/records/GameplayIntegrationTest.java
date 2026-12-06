@@ -68,7 +68,7 @@ public final class GameplayIntegrationTest {
         assertTrue((Integer)get(title,"returnCode")==8,"I shortcut retains upstream infinite route 8");
         for (boolean infinite : new boolean[]{false,true}) {
             ScoreScreen score = new ScoreScreen(448,520,60,new GameState(1,100,0,1,1),
-                            infinite,Arrays.asList(Achievement.FIRST_ENEMY));
+                    infinite,Arrays.asList(Achievement.FIRST_ENEMY));
             set(score,"inputDelay",Core.getCooldown(0)); set(score,"isNewRecord",false);
             keys()[java.awt.event.KeyEvent.VK_SPACE]=true;
             try { call(score,"update"); }
@@ -79,9 +79,9 @@ public final class GameplayIntegrationTest {
                     "png",outputDirectory.resolve(infinite ? "infinite-results.png" : "campaign-results.png").toFile());
         }
         ScoreScreen cleared = new ScoreScreen(448,520,60,
-                        new GameState(campaign.CampaignStageData.getTotalStages()+1,500,3,0,20),
-                        false,Arrays.asList(Achievement.FIRST_RUN,Achievement.FIRST_ENEMY,Achievement.TWENTY_ENEMIES,
-                                Achievement.SIXTY_SECONDS,Achievement.BEAT_HIGH_SCORE));
+                new GameState(campaign.CampaignStageData.getTotalStages()+1,500,3,0,20),
+                false,Arrays.asList(Achievement.FIRST_RUN,Achievement.FIRST_ENEMY,Achievement.TWENTY_ENEMIES,
+                        Achievement.SIXTY_SECONDS,Achievement.BEAT_HIGH_SCORE));
         call(cleared,"draw");
         assertTrue((Boolean)get(cleared,"gameCleared"),"campaign victory retained with achievement list");
         javax.imageio.ImageIO.write((java.awt.image.BufferedImage)get(Core.getDrawManager(),"backBuffer"),
@@ -102,7 +102,7 @@ public final class GameplayIntegrationTest {
         assertTrue(game.isPaused(),"Escape opens the pause menu");
         assertTrue(session.getActiveDurationMillis(System.nanoTime()+5000000000L)==paused,"Pause stops active timing");
         for (int key : new int[]{java.awt.event.KeyEvent.VK_DOWN,java.awt.event.KeyEvent.VK_DOWN,java.awt.event.KeyEvent.VK_SPACE,
-                    java.awt.event.KeyEvent.VK_DOWN,java.awt.event.KeyEvent.VK_SPACE})
+                java.awt.event.KeyEvent.VK_DOWN,java.awt.event.KeyEvent.VK_SPACE})
             tapKey(game,key);
         long stopped=session.getActiveDurationMillis(System.nanoTime());
         assertTrue(game.isAbandoned(),"Quitting from the pause menu marks infinite run abandoned");
@@ -121,10 +121,10 @@ public final class GameplayIntegrationTest {
     private static void campaign(RecordsService service, String path) throws Exception {
         service.startRun(path);
         GameScreen game = new GameScreen(new GameState(7,0,3,0,0),
-                        new GameSettings(1,1,1000,10000),false,448,520,60,
+                new GameSettings(1,1,1000,10000),false,448,520,60,
                         // Heavy Tank: the shield-absorption check below needs a ship
                         // that can hold the Energy Shield.
-                        ShipType.TANK,new RunSession(path));
+                ShipType.TANK,new RunSession(path));
         game.initialize(); set(game,"inputDelay",Core.getCooldown(0));
         Ship player = (Ship)get(game,"ship");
         EnemyShipFormation formation = (EnemyShipFormation)get(game,"enemyShipFormation");
@@ -134,7 +134,7 @@ public final class GameplayIntegrationTest {
         set(get(game,"bonusEnemyManager"),"bonusShip",special);
         final List<String> events = new ArrayList<String>();
         game.getGameplayEvents().subscribe(event.EnemyDefeatedEvent.class,
-                        new event.GameplayEventListener<event.EnemyDefeatedEvent>() {
+                new event.GameplayEventListener<event.EnemyDefeatedEvent>() {
                             @Override
                             public void onEvent(final event.EnemyDefeatedEvent e) { events.add(e.getEventId()); }
                         });
@@ -174,7 +174,7 @@ public final class GameplayIntegrationTest {
         Set<Bullet> bullets = (Set<Bullet>)get(game,"bullets");
         final List<String> events = new ArrayList<String>();
         game.getGameplayEvents().subscribe(event.EnemyDefeatedEvent.class,
-                        new event.GameplayEventListener<event.EnemyDefeatedEvent>() {
+                new event.GameplayEventListener<event.EnemyDefeatedEvent>() {
                             @Override
                             public void onEvent(final event.EnemyDefeatedEvent e) { events.add(e.getEventId()); }
                         });

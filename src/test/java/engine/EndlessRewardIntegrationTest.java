@@ -114,8 +114,8 @@ class EndlessRewardIntegrationTest {
                     set(current, "inputDelay", Core.getCooldown(0));
                     set(current, "isRunning", true);
                     for (int code : new int[] { KeyEvent.VK_ESCAPE, KeyEvent.VK_DOWN,
-                                KeyEvent.VK_DOWN, KeyEvent.VK_SPACE, KeyEvent.VK_DOWN,
-                                KeyEvent.VK_SPACE }) {
+                            KeyEvent.VK_DOWN, KeyEvent.VK_SPACE, KeyEvent.VK_DOWN,
+                            KeyEvent.VK_SPACE }) {
                         key(code, true);
                         try {
                             call(current, "update");
@@ -158,7 +158,7 @@ class EndlessRewardIntegrationTest {
                     assertTrue(enemies.isEmpty());
                     Ship ship = (Ship) get(current, "ship");
                     enemies.add(EndlessEnemyFactory.create(ship.getPositionX(), ship.getPositionY(),
-                                    DrawManager.SpriteType.EnemyShipA1, 1));
+                            DrawManager.SpriteType.EnemyShipA1, 1));
                     call(current, "manageCollisions");
                     assertEquals(0, current.getGameState().getShipsDestroyed());
                     assertEquals(0, endless.getPendingCurrency());
@@ -261,7 +261,7 @@ class EndlessRewardIntegrationTest {
 
     private static void key(int code, boolean pressed) {
         KeyEvent event = new KeyEvent(new Canvas(), pressed ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED,
-                        System.currentTimeMillis(), 0, code, KeyEvent.CHAR_UNDEFINED);
+                System.currentTimeMillis(), 0, code, KeyEvent.CHAR_UNDEFINED);
         if (pressed) Core.getInputManager().keyPressed(event);
         else Core.getInputManager().keyReleased(event);
     }

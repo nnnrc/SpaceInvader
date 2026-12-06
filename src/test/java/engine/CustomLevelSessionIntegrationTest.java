@@ -39,8 +39,8 @@ class CustomLevelSessionIntegrationTest {
         AtomicReference<LevelDefinition> playedDefinition = new AtomicReference<>();
         final double multiplier = 0.8;
         CustomLevelSession session = new CustomLevelSession(448, 520,
-                        new JsonLevelReader(), new JsonLevelWriter(), () -> multiplier,
-                        definition -> {
+                new JsonLevelReader(), new JsonLevelWriter(), () -> multiplier,
+                definition -> {
                             playedDefinition.set(definition);
                             return Core.runCustomLevel(definition, multiplier, 448, 520, 60, screen -> {
                                         boolean wasMuted = AudioManager.isMuted();
@@ -61,7 +61,7 @@ class CustomLevelSessionIntegrationTest {
                                                     assertNotNull(wave.getCell(row, column));
                                                     assertEquals(wave.getCell(row, column).getHealth(), enemy.getHealth());
                                                     assertEquals(EnemyShipFormation.spriteFor(
-                                                                    wave.getCell(row, column).getEnemyType()), enemy.getSpriteType());
+                                                            wave.getCell(row, column).getEnemyType()), enemy.getSpriteType());
                                                     occupied++;
                                                     formation.destroy(enemy);
                                                 }

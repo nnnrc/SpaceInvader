@@ -107,7 +107,7 @@ class JsonLevelReaderValidationTest {
         String many = "{\"schemaVersion\":1,\"id\":\"stage\",\"name\":\"Stage\",\"waves\":[" + waves + "]}";
         invalid(many, "waves");
         assertEquals(11, new JsonLevelReader(LevelImportPolicy.builder().maxWaves(11).build())
-                        .read(write(many)).getWaves().size());
+                .read(write(many)).getWaves().size());
     }
 
     @Test

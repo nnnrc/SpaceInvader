@@ -43,8 +43,8 @@ class PermanentUpgradeCampaignTest {
     private GameScreen stage(ShipType type, CampaignUpgrades upgrades,
             int level, int lives, boolean bonusLife) {
         GameScreen screen = new GameScreen(new GameState(level, 0, lives, 0, 0),
-                        CampaignStageData.getStageSettings(level), bonusLife,
-                        448, 520, 60, type, null, upgrades);
+                CampaignStageData.getStageSettings(level), bonusLife,
+                448, 520, 60, type, null, upgrades);
         screen.initialize();
         return screen;
     }
@@ -80,7 +80,7 @@ class PermanentUpgradeCampaignTest {
     @EnumSource(ShipType.class)
     void existingConstructorsKeepUnmodifiedStats(ShipType type) throws Exception {
         GameScreen screen = new GameScreen(new GameState(1, 0, 20, 0, 0),
-                        CampaignStageData.getStageSettings(1), false, 448, 520, 60, type, null);
+                CampaignStageData.getStageSettings(1), false, 448, 520, 60, type, null);
         screen.initialize();
         assertEquals(type.getMaxLives(), screen.getPlayerStatus().getMaxLives());
         assertEquals(type.getMaxLives(), screen.getGameState().getLivesRemaining());

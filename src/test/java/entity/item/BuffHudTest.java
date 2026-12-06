@@ -25,7 +25,7 @@ class BuffHudTest {
     @Test
     void effectEndingSoonestIsListedFirst() {
         List<BuffStatus> shown = BuffHud.visible(
-                        List.of(buff("Hyperfire", 8000), buff("Twin Cannon", 4000)),
+                List.of(buff("Hyperfire", 8000), buff("Twin Cannon", 4000)),
                 SHOWN_PHASE);
 
         assertEquals("Twin Cannon", shown.get(0).name());

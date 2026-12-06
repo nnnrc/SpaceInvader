@@ -64,13 +64,13 @@ class CampaignFormationIntegrationTest {
                     for (int[] size : SCREEN_SIZES) {
                         Screen screen = new Screen(size[0], size[1], 60);
                         String context = "Stage " + stage + " / " + difficulty
-                                        + " / screen " + size[0] + "x" + size[1];
+                                + " / screen " + size[0] + "x" + size[1];
                         GameSettings configured = CampaignStageData.getStageSettings(stage);
                         Set<Point> before = positions(new EnemyShipFormation(configured),
-                                        screen, columns * rows, context + " before difficulty");
+                                screen, columns * rows, context + " before difficulty");
                         GameSettings adjusted = Core.applyDifficulty(configured, multiplier);
                         Set<Point> after = positions(new EnemyShipFormation(adjusted),
-                                        screen, columns * rows, context + " after difficulty");
+                                screen, columns * rows, context + " after difficulty");
 
                         assertEquals(expected, before, context + " configured grid");
                         assertEquals(expected, after, context + " adjusted grid");

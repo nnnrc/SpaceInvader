@@ -459,7 +459,7 @@ public final class RecordsSmokeTest {
         try {
             service.startRun("adapter");
             screen.GameScreen game = new screen.GameScreen(new engine.GameState(1,0,3,0,0),
-                            new engine.GameSettings(2,2,40,1000),false,432,490,60,new RunSession("adapter"));
+                    new engine.GameSettings(2,2,40,1000),false,432,490,60,new RunSession("adapter"));
             java.lang.reflect.Method defeated = screen.GameScreen.class.getDeclaredMethod("recordEnemyDefeat",entity.EnemyShip.class);
             defeated.setAccessible(true);
             entity.EnemyShip first = new entity.EnemyShip();

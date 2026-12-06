@@ -36,13 +36,13 @@ public final class InfiniteGameScreenControlsTest {
         List<String> command = new ArrayList<>();
         command.add(Path.of(System.getProperty("java.home"), "bin", executable).toString());
         command.addAll(List.of("-Djava.awt.headless=true", "-Dfile.encoding=UTF-8",
-                        "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-cp",
-                        System.getProperty("java.class.path"),
-                        InfiniteGameScreenControlsTest.class.getName()));
+                "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-cp",
+                System.getProperty("java.class.path"),
+                InfiniteGameScreenControlsTest.class.getName()));
 
         Path log = directory.resolve("controls.log");
         Process child = new ProcessBuilder(command).redirectErrorStream(true)
-                        .redirectOutput(log.toFile()).start();
+                .redirectOutput(log.toFile()).start();
         try {
             assertTrue(child.waitFor(30, TimeUnit.SECONDS), "Infinite Mode controls test timed out");
             assertEquals(0, child.exitValue(), Files.readString(log));
@@ -80,7 +80,7 @@ public final class InfiniteGameScreenControlsTest {
         Ship customShip = ship(custom);
         x = customShip.getPositionX();
         for (int key : new int[] { KeyEvent.VK_LEFT, KeyEvent.VK_RIGHT,
-                    KeyEvent.VK_A, KeyEvent.VK_D, KeyEvent.VK_SPACE }) {
+                KeyEvent.VK_A, KeyEvent.VK_D, KeyEvent.VK_SPACE }) {
             press(custom, key);
             assertTrue(customShip.getPositionX() == x,
                     "Old movement binding still active: " + key);
@@ -175,8 +175,8 @@ public final class InfiniteGameScreenControlsTest {
     private static void key(final InfiniteGameScreen screen, final int code,
             final boolean pressed) {
         KeyEvent event = new KeyEvent(KEY_SOURCE,
-                        pressed ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED,
-                        System.currentTimeMillis(), 0, code, KeyEvent.CHAR_UNDEFINED);
+                pressed ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED,
+                System.currentTimeMillis(), 0, code, KeyEvent.CHAR_UNDEFINED);
         if (pressed) {
             screen.inputManager.keyPressed(event);
         } else {

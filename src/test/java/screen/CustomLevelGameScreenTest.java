@@ -17,8 +17,8 @@ class CustomLevelGameScreenTest {
 
     private GameScreen screen() {
         WaveDefinition first = new WaveDefinition("first",
-                        new EnemyCell[][] {{null, new EnemyCell("B", 2), null}, {null, null, null}},
-                        20, 100, 60, 2000);
+                new EnemyCell[][] {{null, new EnemyCell("B", 2), null}, {null, null, null}},
+                20, 100, 60, 2000);
         WaveDefinition second = new WaveDefinition("second",
                 new EnemyCell[][] {{new EnemyCell("C", 1)}}, 80, 120, 90, 3000);
         LevelDefinition level = new LevelDefinition(1, "campaign-stage-07", "Custom", Arrays.asList(first, second));
@@ -121,8 +121,8 @@ class CustomLevelGameScreenTest {
     void officialStageStillWaitsForTheBossAndStopsItsRunTimer() throws Exception {
         records.RunSession session = new records.RunSession("restored-stage");
         GameScreen screen = new GameScreen(new GameState(3, 0, 3, 0, 0),
-                        new engine.GameSettings(1, 1, 60, 2000), false,
-                        448, 520, 60, ShipType.TANK, session);
+                new engine.GameSettings(1, 1, 60, 2000), false,
+                448, 520, 60, ShipType.TANK, session);
         audio.AudioManager.setMuted(true);
         screen.initialize();
         for (EnemyShip enemy : formation(screen)) formation(screen).destroy(enemy);

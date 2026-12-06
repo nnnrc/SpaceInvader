@@ -105,11 +105,11 @@ public class ScoreScreen extends Screen {
 
         this.infiniteMode = infiniteMode;
         this.modeLabel = infiniteMode ? "infinite mode"
-                        : "mode: " + difficultyName(GameplayConfig.getDifficulty());
+                : "mode: " + difficultyName(GameplayConfig.getDifficulty());
         this.level = gameState.getLevel();
         this.stageFailed = gameState.getLivesRemaining() == 0;
         this.gameCleared = !this.infiniteMode && !this.stageFailed
-                        && gameState.getLevel() > CampaignStageData.getTotalStages();
+                && gameState.getLevel() > CampaignStageData.getTotalStages();
         this.score = gameState.getScore();
         this.livesRemaining = gameState.getLivesRemaining();
         this.bulletsShot = gameState.getBulletsShot();

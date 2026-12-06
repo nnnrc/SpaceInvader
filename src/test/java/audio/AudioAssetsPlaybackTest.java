@@ -45,10 +45,10 @@ class AudioAssetsPlaybackTest {
             List<Path> files;
             try (Stream<Path> paths = Files.walk(directory)) {
                 files = paths.filter(Files::isRegularFile)
-                                .filter(path -> path.getFileName().toString()
+                        .filter(path -> path.getFileName().toString()
                                                 .toLowerCase(Locale.ROOT).endsWith(".wav"))
-                                .sorted()
-                                .collect(Collectors.toList());
+                        .sorted()
+                        .collect(Collectors.toList());
             }
             assertFalse(files.isEmpty(), "No WAV assets found under " + folder);
 

@@ -15,7 +15,7 @@ public final class JsonLevelWriter implements LevelWriter {
 
     public JsonLevelWriter() {
         this((temporary, target) -> Files.move(temporary, target,
-                        StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING));
+                StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING));
     }
 
     // Allows deterministic filesystem-failure checks without changing permissions.
@@ -43,7 +43,7 @@ public final class JsonLevelWriter implements LevelWriter {
         Path target = path.toAbsolutePath();
         Path parent = target.getParent();
         if (parent == null || (Files.exists(target, LinkOption.NOFOLLOW_LINKS)
-                        && !Files.isRegularFile(target, LinkOption.NOFOLLOW_LINKS))) {
+                && !Files.isRegularFile(target, LinkOption.NOFOLLOW_LINKS))) {
             throw new IOException("Export target must be a regular file: " + path);
         }
         Path temporary = Files.createTempFile(parent, ".level-export-", ".tmp");
@@ -87,7 +87,7 @@ public final class JsonLevelWriter implements LevelWriter {
                     } else {
                         json.append("{\n              \"enemyType\": ");
                         string(json, cell.getEnemyType(), "waves[" + index
-                                        + "].formation.grid[" + row + "][" + column + "].enemyType");
+                                + "].formation.grid[" + row + "][" + column + "].enemyType");
                         json.append(",\n              \"health\": ")
                                 .append(cell.getHealth()).append("\n            }");
                     }

@@ -15,9 +15,9 @@ import static org.junit.jupiter.api.Assertions.*;
 class CustomFormationTest {
     private WaveDefinition wave() {
         return new WaveDefinition("wave-01", new EnemyCell[][] {
-                    {null, new EnemyCell("C", 2), null, null},
-                    {null, null, null, null},
-                    {null, new EnemyCell("A", 1), null, new EnemyCell("B", 3)}
+            {null, new EnemyCell("C", 2), null, null},
+            {null, null, null, null},
+            {null, new EnemyCell("A", 1), null, new EnemyCell("B", 3)}
                 }, 20, 100, 60, 2000);
     }
 
@@ -93,7 +93,7 @@ class CustomFormationTest {
         for (EnemyShip enemy : formation) {
             int row = (enemy.getPositionY() - 100) / 40;
             assertEquals(row == 0 ? SpriteType.EnemyShipC1
-                            : row < 3 ? SpriteType.EnemyShipB1 : SpriteType.EnemyShipA1,
+                    : row < 3 ? SpriteType.EnemyShipB1 : SpriteType.EnemyShipA1,
                     enemy.getSpriteType());
             assertEquals(1, enemy.getHealth());
             count++;

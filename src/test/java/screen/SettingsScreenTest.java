@@ -62,8 +62,8 @@ class SettingsScreenTest {
      */
     private static void key(final int code, final boolean pressed) {
         KeyEvent event = new KeyEvent(KEY_SOURCE,
-                        pressed ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED,
-                        System.currentTimeMillis(), 0, code, KeyEvent.CHAR_UNDEFINED);
+                pressed ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED,
+                System.currentTimeMillis(), 0, code, KeyEvent.CHAR_UNDEFINED);
         if (pressed)
             Core.getInputManager().keyPressed(event);
         else

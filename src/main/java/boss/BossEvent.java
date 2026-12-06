@@ -172,13 +172,13 @@ public final class BossEvent implements GameplayEvent {
     @Override
     public String toString() {
         StringBuilder text = new StringBuilder(this.type.getEventName())
-                        .append(" [").append(this.bossType)
-                        .append(", HP ").append(this.currentHealth).append('/')
-                        .append(this.maxHealth)
-                        .append(", phase ").append(this.phase)
-                        .append(", state ").append(this.state)
-                        .append(", at ").append(this.positionX).append(',')
-                        .append(this.positionY);
+                .append(" [").append(this.bossType)
+                .append(", HP ").append(this.currentHealth).append('/')
+                .append(this.maxHealth)
+                .append(", phase ").append(this.phase)
+                .append(", state ").append(this.state)
+                .append(", at ").append(this.positionX).append(',')
+                .append(this.positionY);
         if (this.type == Type.DAMAGED)
             text.append(", damage ").append(this.damageAmount);
         if (this.type == Type.PHASE_CHANGED)

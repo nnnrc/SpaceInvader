@@ -30,11 +30,11 @@ public final class CustomLevelDemo {
         try {
             Core.getDrawManager().setFrame(frame);
             GameScreen screen = GameScreen.forCustomLevel(new GameState(1, 0, 3, 0, 0),
-                            definition, 1.0, frame.getWidth(), frame.getHeight(), 60);
+                    definition, 1.0, frame.getWidth(), frame.getHeight(), 60);
             frame.setScreen(screen);
             System.out.println("Custom stage cleared: " + screen.isStageCleared());
             System.out.println("Official unlock unchanged: "
-                            + (unlocked == CampaignManager.getMaxCampaignStage()));
+                    + (unlocked == CampaignManager.getMaxCampaignStage()));
         } finally {
             AudioManager.stopBGM();
             frame.dispose();

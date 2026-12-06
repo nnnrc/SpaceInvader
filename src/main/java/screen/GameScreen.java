@@ -829,7 +829,7 @@ public class GameScreen extends Screen {
         this.particleSystem.update();
         long nowNanos = System.nanoTime();
         double deltaSeconds = Math.min(0.1,
-                        Math.max(0.0, (nowNanos - this.lastFloatingTextUpdateNanos) / 1_000_000_000.0));
+                Math.max(0.0, (nowNanos - this.lastFloatingTextUpdateNanos) / 1_000_000_000.0));
         this.lastFloatingTextUpdateNanos = nowNanos;
         updateFloatingTexts(deltaSeconds);
         draw();
@@ -1203,8 +1203,8 @@ public class GameScreen extends Screen {
                                 );
                                 this.shieldDroppedThisLevel = true;
                                 this.logger.info("Shield item dropped from enemy ship at ("
-                                                + enemyShip.getPositionX() + ", "
-                                                + enemyShip.getPositionY() + ").");
+                                        + enemyShip.getPositionX() + ", "
+                                        + enemyShip.getPositionY() + ").");
                             }
                         }
                         break;
@@ -1353,8 +1353,8 @@ public class GameScreen extends Screen {
     private float getLaserGauge() {
         long now = GameClock.now();
         float value = this.laserActive
-                        ? 1f - (now - this.laserStartedAt) / (float) LASER_MAX_DURATION
-                        : 1f - (this.laserReadyAt - now) / (float) LASER_COOLDOWN;
+                ? 1f - (now - this.laserStartedAt) / (float) LASER_MAX_DURATION
+                : 1f - (this.laserReadyAt - now) / (float) LASER_COOLDOWN;
         return Math.max(0f, Math.min(1f, value));
     }
 
@@ -1955,7 +1955,7 @@ public class GameScreen extends Screen {
                         >= TwinCanon.SPAWN_KILLS) {
             this.twinCanonSpawned = true;
             this.twinCanonItem = new TwinCanon(
-                            30 + (int) (Math.random() * (this.width - 60)),
+                    30 + (int) (Math.random() * (this.width - 60)),
                     SEPARATION_LINE_HEIGHT);
         }
 
@@ -2007,7 +2007,7 @@ public class GameScreen extends Screen {
                 && this.level == OrbitalAnnihilator.REQUIRED_LEVEL
                 && Math.random() < ANNIHILATOR_DROP_CHANCE) {
             this.itemManager.spawnItem(new AnnihilatorItem(
-                            enemyShip.getPositionX(), enemyShip.getPositionY(),
+                    enemyShip.getPositionX(), enemyShip.getPositionY(),
                     this.annihilator));
             this.annihilatorDroppedThisLevel = true;
             this.logger.info("Orbital Annihilator dropped from enemy ship.");
