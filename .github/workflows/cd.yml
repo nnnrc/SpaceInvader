@@ -32,8 +32,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          mv build/libs/*.jar "SpaceInvaders-$GITHUB_REF_NAME.jar"
+
           gh release create "$GITHUB_REF_NAME" \
-            build/libs/*.jar \
+            "SpaceInvaders-$GITHUB_REF_NAME.jar" \
+            --title "Space Invaders $GITHUB_REF_NAME" \
             --verify-tag \
             --generate-notes \
             --draft
